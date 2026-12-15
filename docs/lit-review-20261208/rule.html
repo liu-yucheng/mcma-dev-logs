@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The one rule worth stealing from 41 papers: execute the check, and let an unseen item decide. Two nearest neighbours, one acceptance rule, and six mechanical figure checks.">
+<title>MCMA &mdash; Literature Review &middot; The Rule Worth Stealing</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.cite { color: var(--accent); text-decoration: none; font-size: .82em; }
+.cite:hover { text-decoration: underline; }
+.card h3 { margin-top: 0; }
+.qa-grid { display: grid; gap: 14px; margin: 20px 0; }
+.qa-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.qa-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.qa-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; background: #e1f0f6; color: var(--accent); }
+.qa-src { font-size: .9rem; color: var(--muted); }
+.qa-quote { border-left: 3px solid var(--accent); padding: 6px 14px; margin: 10px 0; color: var(--ink); font-style: italic; }
+.qa-copy { margin: 8px 0; }
+.qa-why { margin: 8px 0 0; font-size: .9rem; color: var(--muted); }
+.list { margin: 10px 0 10px 22px; }
+.list li { margin: 7px 0; }
+.list ul, .list ol { margin: 6px 0 6px 20px; }
+.list ul li, .list ol li { margin: 4px 0; }
+.rule-box { background: #eef4fc; border: 1px solid #b9d8f1; border-radius: 10px; padding: 16px 20px; margin: 20px 0; }
+.rule-box .rule { font-size: 1.08rem; font-weight: 600; margin: 0 0 8px; }
+.pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+.pair-col { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.pair-col h3 { margin-top: 0; }
+.forbids { font-size: .9rem; color: var(--warn); font-weight: 600; margin: 8px 0 0; }
+@media (max-width: 760px) { .pair-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Literature Review &mdash; The Rule</div>
+    <h1>Execute the Check, and Let an Unseen Item Decide</h1>
+    <p class="lede">⭐ Two details, from two papers, one for each half of the project.
+    The topic is interdisciplinary: an agent that tutors multimodal mathematics, and a loop that improves itself.
+    A single neighbour would flatten one half of it, so this page keeps two and then fuses them into one acceptance rule.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Literature review home" aria-label="Literature review home">&#8962;</a>
+    <a href="index.html">Overview</a>
+    <a href="rule.html" aria-current="page">The Rule</a>
+    <a href="loop.html">The Loop</a>
+    <a href="field.html">The Field</a>
+    <a href="benchmarks.html">Benchmarks</a>
+    <a href="claims.html">Claims</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="references.html">References</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="nearest">
+  <h2>◆ Closest neighbour: two details, two papers</h2>
+  <p>🧭 The topic is genuinely two topics.
+  An agent that tutors multimodal mathematics, and a loop that improves itself.
+  Pick one neighbour and you lose one half, so the review keeps two and reads each for a single copyable move.</p>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-head">
+        <span class="qa-badge">① tutoring agent · multimodal math</span>
+        <span class="qa-src">Liu, Xiong, Xia, et al., <em>Agent0-VL</em> <a class="cite" href="references.html#ref-liu2025a0">[22]</a></span>
+      </div>
+      <p class="qa-quote">🧰 Tool usage is not only in the reasoning but in <strong>self-evaluation and self-repair</strong>:
+      the Verifier executes the tool, reads its output, and that tool-grounded critique becomes the fine-grained reward the Solver trains on.</p>
+      <div class="qa-copy">
+        <p><strong>📋 Copy this.</strong> Make the Evaluator re-run <code>part1_step1.py</code> and <code>part1_figure1.py</code>, then score from the outputs it writes into the evidence field.</p>
+      </div>
+      <p class="qa-why">🎯 Why this paper: geometric and visual-scientific problems, one agent holding a Solver role and a Verifier role, and +12.5 % over its base model with no human annotation and no external reward model.</p>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-head">
+        <span class="qa-badge">② RSI agents · prompt-level self-improvement</span>
+        <span class="qa-src">Xia et al., <em>RRSI</em> <a class="cite" href="references.html#ref-xia2026">[34]</a></span>
+      </div>
+      <p class="qa-quote">🗂️ A self-improvement step is kept only when it improves a <strong>held-out stream the search itself cannot see</strong>.
+      The edit is scored twice, once in-distribution and once out, and the out-of-distribution score is the one that decides.</p>
+      <div class="qa-copy">
+        <p><strong>📋 Copy this.</strong> Freeze the eight test items plus four plot tasks, and let <code>/mcma_test</code> &mdash; not the page diff &mdash; decide whether a rule enters the specification.</p>
+      </div>
+      <p class="qa-why">🎯 Why this paper: harness-level recursive self-improvement with an archive of rejected edits, +6.0 points in-distribution against +4.3 out-of-distribution, and the failure mode it names is the one this project exhibits.</p>
+    </div>
+  </div>
+
+  <p class="small">⚖️ Neither detail carries the project alone.
+  An executed check with no unseen item measures craft.
+  An unseen item with no executed check measures a page.
+  The rest of this page combines them.</p>
+</section>
+
+<section id="star">
+  <h2>⭐ What the two details add up to</h2>
+  <p>🧠 The two details are the same rule seen from two sides: <strong>execute</strong> the check, and <strong>let an unseen item decide.</strong>
+  For an agent that draws its mathematics with code, that pair is not a philosophy.
+  It is an afternoon of instrumentation, and it is the difference between a page that looks taught and a page that can be wrong.</p>
+
+  <div class="pair-grid">
+    <div class="pair-col">
+      <h3>① Execute &mdash; Agent0-VL</h3>
+      <p>A rubric point that no execution can contradict is a preference, not a check.
+      The Verifier reads tool output before it rewards <a class="cite" href="references.html#ref-liu2025a0">[22]</a>.</p>
+      <p class="forbids">🚫 Forbids: a similarity score standing in for a correctness judgment.</p>
+    </div>
+    <div class="pair-col">
+      <h3>② Hold out &mdash; RRSI</h3>
+      <p>An edit survives only if a stream the search cannot see improves.
+      The out-of-distribution score decides, not the in-distribution one <a class="cite" href="references.html#ref-xia2026">[34]</a>.</p>
+      <p class="forbids">🚫 Forbids: a specification tuned and scored on the same forty items.</p>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <p class="rule">📐 The combined rule.</p>
+    <p>A rule enters the specification only if an <em>executed</em> check on an item the loop never trained on does not get worse.
+    One sentence, two clauses, and each clause kills a different failure:
+    the first kills decoration, the second kills overfitting.</p>
+  </div>
+
+  <h3>🧩 Why this pair, and not the alternatives</h3>
+  <ul class="list">
+    <li>🎯 <strong>The two clauses cover the two observed failures.</strong>
+      <ul>
+        <li>The session produced a page that could not be checked against its own code &mdash; clause one.</li>
+        <li>It produced a specification grown on the same forty items it was judged against &mdash; clause two.</li>
+        <li>No third instrument is needed to explain either symptom.</li>
+      </ul>
+    </li>
+    <li>📉 <strong>The gain is large enough to matter.</strong>
+      <ul>
+        <li>RRSI reports +6.0 in-distribution against +4.3 out-of-distribution, 30 % fewer policy tokens, and +12.5 % over the strongest prior baseline on held-out environments <a class="cite" href="references.html#ref-xia2026">[34]</a>.</li>
+        <li>Agent0-VL reports +12.5 % over its base model with no external reward <a class="cite" href="references.html#ref-liu2025a0">[22]</a>.</li>
+        <li>Those are the two magnitudes a reviewer will ask about.</li>
+      </ul>
+    </li>
+    <li>🧾 <strong>It is cheap here, because the artifact is code.</strong>
+      <ul>
+        <li>A figure can be re-executed, rasterised, compared, and re-derived from sympy.</li>
+        <li>No judge model, no preference pairs, no new benchmark &mdash; six checks, listed below.</li>
+      </ul>
+    </li>
+    <li>🧱 <strong>It composes with the rest of the corpus.</strong>
+      <ul>
+        <li>DGM archives rejected edits <a class="cite" href="references.html#ref-zhang2025">[40]</a>.</li>
+        <li>DeltaRubric supplies named criteria for a multimodal page <a class="cite" href="references.html#ref-liu2026delta">[23]</a>.</li>
+        <li>Flex-RSI shows that a channel carrying only success or failure holds models back <a class="cite" href="references.html#ref-zhang2026flex">[6]</a>, so put the killing number in the ledger, not a verdict.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>🛠️ How to instantiate it in this pipeline</h3>
+  <ol class="list">
+    <li>🧊 <strong>Freeze the gate.</strong>
+      Eight dataset test items plus four held-out plot tasks &mdash; one surface, one plane region, one polar curve, one piecewise function.
+      Run them through <code>/mcma_test</code>, never <code>/mcma_forward</code>.</li>
+    <li>🧮 <strong>Score the figure against its own code.</strong>
+      Execute <code>part1_figure1.py</code>, rasterise at page resolution, and compare with the PNG embedded in <code>attempt.html</code>.
+      A figure that cannot be reproduced from its code is decoration, not a result.</li>
+    <li>🔑 <strong>Two keys, one of them mathematical.</strong>
+      A rule enters only if the figure checks pass <em>and</em> the numeric pass rate on the gate does not fall.
+      One key rewards exactly the palette conformance the session already produced.</li>
+    <li>🗂️ <strong>Keep the rejects with the number that killed them.</strong>
+      The archive is what lets the next version ask which rules were about mathematics and which were about margins.</li>
+    <li>📊 <strong>Report the pair, not the artefact.</strong>
+      Render each gate task twice at one parameters version, so <code>problemKey@configVersion</code> cells hold two readings and the verdict stops being structurally <code>provisional</code>.</li>
+  </ol>
+
+  <h3>🔬 What a code-generated figure can be checked for, mechanically</h3>
+  <ul class="list">
+    <li>🧮 <strong>Re-execution.</strong>
+      The PNG on the page is the PNG the script draws &mdash; SSIM &ge; 0.98 against a fresh render.
+      Catches pasted art, stale renders, and hand-edited panels.</li>
+    <li>📐 <strong>Window and ticks.</strong>
+      The declared <code>xlim</code>/<code>ylim</code> equal the axes actually drawn, and ticks land on the declared grid rather than on autoscaled ones.</li>
+    <li>📍 <strong>Marker agreement.</strong>
+      Every labelled point equals the sympy-evaluated value: vertex, intercept, critical point, intersection, to three decimals.</li>
+    <li>🎨 <strong>Region sign.</strong>
+      A shaded area corresponds to the integral's orientation: above the axis for a positive integrand, the complement for a negative one, inside versus outside for a polar region.</li>
+    <li>🧩 <strong>Panel grammar.</strong>
+      The panel count and arrangement match the family rule the specification claims for that family, so pages stay comparable across items.</li>
+    <li>🗣️ <strong>Caption equals output.</strong>
+      Numbers in the caption come from the script's return values, not from the prose model's memory of them.</li>
+  </ul>
+
+  <div class="card">
+    <p><strong>⚠️ Honest caveat.</strong>
+    With four novel plot tasks, one item is 25 % of the gate.
+    Use paraphrase variants of the same surface &mdash; new bounds, same geometry &mdash; treat a one-item change as no evidence, and pair the gate with the robustness test in E4.
+    The rule is right; the sample is the constraint.</p>
+  </div>
+
+  <p class="small">🥈 Runner-up, if you weight novelty above tractability: the DeltaRubric joint planning-and-verification reward <a class="cite" href="references.html#ref-liu2026delta">[23]</a>, which scores a multimodal answer against named criteria instead of similarity.
+  It is the better <em>rubric</em>; execution plus holdout is the better <em>decision</em>, and a project that already draws its figures with code needs the decision more than the rubric.</p>
+
+  <p class="small">🤔 Judgement call.
+  Two details rather than one because the topic is genuinely two topics.
+  A reader who wants a single neat citation would keep Agent0-VL and lose the gate, or keep RRSI and lose the execution.
+  Either choice reproduces one of the two failures this review found.</p>
+
+  <p class="small">➡️ Put the rule to work in the <a href="agenda.html">falsification agenda</a>, or test it against the <a href="claims.html">eight claims</a>.</p>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+</body>
+</html>

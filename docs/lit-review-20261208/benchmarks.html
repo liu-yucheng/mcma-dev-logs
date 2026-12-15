@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What multimodal math benchmarks actually measure, three numbers that frame the difficulty, and the five-rung reward ladder that shows where the session sits.">
+<title>MCMA &mdash; Literature Review &middot; Benchmarks and Reward</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.cite { color: var(--accent); text-decoration: none; font-size: .82em; }
+.cite:hover { text-decoration: underline; }
+.card h3 { margin-top: 0; }
+.list { margin: 12px 0 12px 22px; }
+.list li { margin: 8px 0; }
+.list ul, .list ol { margin: 6px 0 6px 20px; }
+.list ul li, .list ol li { margin: 4px 0; }
+.ladder { margin: 20px 0; display: grid; gap: 8px; }
+.rung { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: .95rem; }
+.rung .r { display: inline-block; min-width: 48px; font-weight: 700; color: var(--accent); }
+.rung.active { background: #eef4fc; border: 2px solid var(--accent); }
+.rung.ours { background: #fdf8e8; border-color: #e3c56b; }
+.num-big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
+.num-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.num-card .n { font-size: 1.9rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.num-card .d { font-size: .9rem; color: var(--muted); margin-top: 6px; }
+@media (max-width: 760px) { .num-big { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Literature Review &mdash; Chapter 3</div>
+    <h1>Multimodal Math and the Reward Ladder</h1>
+    <p class="lede">📐 The session&rsquo;s claim is about solving.
+    The field&rsquo;s instruments measure something narrower, and knowing exactly how narrow is the difference between borrowing a baseline and borrowing a fantasy.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Literature review home" aria-label="Literature review home">&#8962;</a>
+    <a href="index.html">Overview</a>
+    <a href="rule.html">The Rule</a>
+    <a href="loop.html">The Loop</a>
+    <a href="field.html">The Field</a>
+    <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+    <a href="claims.html">Claims</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="references.html">References</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="reduction">
+  <h2>📐 3.1 The reduction every benchmark performs</h2>
+  <ul class="list">
+    <li>🔢 <strong>Answer-only.</strong>
+      MathVista, MATH-Vision, OlympiadBench, and CMMU all end in a short answer or a choice.
+      The score is whether the final token string matches <a class="cite" href="references.html#ref-lu2024">[24]</a>, <a class="cite" href="references.html#ref-wang2024mv">[30]</a>, <a class="cite" href="references.html#ref-he2024oly">[12]</a>, <a class="cite" href="references.html#ref-he2024cmmu">[11]</a>.</li>
+    <li>🖼️ <strong>Version-controlled vision.</strong>
+      MathVerse is the exception in design: the same problem is rendered with full diagram, with caption only, with text only, and so on, so the score is a <em>slope</em> against visual information <a class="cite" href="references.html#ref-zhang2024mv">[39]</a>.
+      That slope, not the headline accuracy, is the number that speaks to &ldquo;does the model see&rdquo;.</li>
+    <li>📦 <strong>Evidence-box.</strong>
+      DRAGON requires the model to output the diagram region it used and checks it against annotated boxes over 11,664 instances <a class="cite" href="references.html#ref-iyengar2026">[16]</a>.
+      This is the only benchmark in the corpus where a multimodal <em>artifact</em> is scored rather than a string.</li>
+  </ul>
+</section>
+
+<section id="numbers">
+  <h2>🔢 3.2 Three numbers that frame the difficulty honestly</h2>
+  <div class="num-big">
+    <div class="num-card">
+      <div class="n">17.97 %</div>
+      <div class="d">📉 GPT-4V&rsquo;s average on OlympiadBench: 21.70 % on its math half, 10.74 % on physics <a class="cite" href="references.html#ref-he2024oly">[12]</a>. Olympiad-level multimodal work is close to the floor, so an artifact-level success on forty textbook calculus problems says little about difficulty.</div>
+    </div>
+    <div class="num-card">
+      <div class="n">49.7 vs 94.1</div>
+      <div class="d">🪜 Best model versus adult average on BabyVision, with the model below six-year-old children <a class="cite" href="references.html#ref-chen2026">[4]</a>. Perception, not algebra, is the binding constraint on genuinely visual items.</div>
+    </div>
+    <div class="num-card">
+      <div class="n">up to 65 %</div>
+      <div class="d">🎲 Drop on GSM-Symbolic when an irrelevant clause is inserted <a class="cite" href="references.html#ref-mirzadeh2025">[26]</a>. A specification tuned to forty specific problems is exactly the object this result predicts will be brittle.</div>
+    </div>
+  </div>
+</section>
+
+<section id="borrow">
+  <h2>📋 3.3 What this licenses, and what it does not</h2>
+  <table>
+    <thead><tr><th>Benchmark fact</th><th>Can the session borrow it?</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Headline accuracy on MathVista / MATH-V</td><td>No</td><td>Different scored object: short answer, not page.</td></tr>
+      <tr><td>Visual-ablation slope from MathVerse</td><td>Yes, as a design</td><td>Removing the diagram is a cheap, decisive ablation for any artifact claim.</td></tr>
+      <tr><td>Evidence-box requirement from DRAGON</td><td>Yes, as a rubric row</td><td>&ldquo;Which region of the figure did you read&rdquo; is checkable on a solution page.</td></tr>
+      <tr><td>Paraphrase robustness from GSM-Symbolic</td><td>Yes, as a test</td><td>Re-render the same problem with new numbers and wording.</td></tr>
+      <tr><td>Contamination protocols</td><td>Yes, mandatory</td><td>Textbook problems are in pretraining data <a class="cite" href="references.html#ref-xu2024">[35]</a>; a memorised canonical page is indistinguishable from a learned one without a perturbation test.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <p><strong>😬 The uncomfortable implication.</strong>
+    The session&rsquo;s problems come from standard textbooks, the target page is a published solution, and the specification was written while looking at that page.
+    On the contamination literature&rsquo;s own criteria, a strong result here is <em>expected</em> even with no learning at all <a class="cite" href="references.html#ref-xu2024">[35]</a>.
+    That is a control the session needs before it needs a bigger benchmark.</p>
+  </div>
+</section>
+
+<section id="ladder">
+  <h2>🪜 4. The reward ladder, and where the session sits</h2>
+  <p>🎚️ Five rungs, from cheapest and least faithful to most expensive and most faithful.
+  The session sits between R2.5 and R2.6: the objective it actually optimised is a page diff, and the framework it now owns is a composite harness loss that would make the page diff one aspect among eleven.</p>
+
+  <div class="ladder">
+    <div class="rung"><span class="r">R1</span><b>String match</b> &mdash; exact answer equality. Cheap, brittle, blind to method. <a class="cite" href="references.html#ref-lu2024">[24]</a></div>
+    <div class="rung"><span class="r">R2</span><b>Outcome reward model</b> &mdash; a learned judge over the whole solution. Cheap at inference, optimisable, and the classic Goodhart target. <a class="cite" href="references.html#ref-gao2023">[8]</a></div>
+    <div class="rung ours active"><span class="r">R2.5</span><b>Artifact similarity</b> &mdash; visual diff against a reference page. <em>This is the session.</em> Highest correlation with presentation, lowest with correctness.</div>
+    <div class="rung active"><span class="r">R2.6</span><b>Harness loss</b> &mdash; a composite over the product and the subagents that made it, with a maturity prior and a validation gate. <em>This is the framework.</em> Catches a pass that improves its own paperwork; blind to whether the mathematics is right. <a class="cite" href="references.html#ref-robeyns2025">[28]</a></div>
+    <div class="rung"><span class="r">R3</span><b>Process reward</b> &mdash; step-level labels or a process model. Expensive, and the strongest published lever. <a class="cite" href="references.html#ref-lightman2024">[21]</a>, <a class="cite" href="references.html#ref-wang2025">[32]</a></div>
+    <div class="rung"><span class="r">R4</span><b>Checklist / rubric reward</b> &mdash; explicit criteria, planned then verified. Closest to auditable. <a class="cite" href="references.html#ref-liu2026delta">[23]</a></div>
+  </div>
+</section>
+
+<section id="proxy">
+  <h2>⚠️ 4.1 Why the proxy fails in a predictable way</h2>
+  <ul class="list">
+    <li>📈 <strong>Overoptimisation is functional-form dependent.</strong>
+      Gao et al. show proxy reward rising while gold reward falls, with different curves for RL and best-of-n, and coefficients that scale smoothly with reward-model size <a class="cite" href="references.html#ref-gao2023">[8]</a>.
+      The lesson is not &ldquo;proxies are bad&rdquo;; it is &ldquo;the proxy&rsquo;s <em>shape</em> determines what the optimiser will find&rdquo;.
+      A shape-and-colour proxy yields shape-and-colour solutions.</li>
+    <li>🪞 <strong>The judge was the author.</strong>
+      Where the same model writes the artifact and judges the match, the loop is intrinsic self-correction, which the literature finds ineffective without external signal and sometimes harmful <a class="cite" href="references.html#ref-huang2024">[15]</a>.
+      The session avoided the worst version of this &mdash; the canonical page <em>is</em> external &mdash; but the comparison was delegated back to the author, which reintroduces the problem.</li>
+    <li>🌀 <strong>Self-consumption.</strong>
+      A specification distilled from forty artifacts, then applied to the next forty, is a self-consuming loop; without fresh grounding, precision or recall decays across generations <a class="cite" href="references.html#ref-alemohammad2024">[2]</a>.</li>
+    <li>🧊 <strong>Experience is not read faithfully.</strong>
+      Agents&rsquo; behaviour is insensitive to perturbations of their own condensed experience while remaining dependent on raw experience <a class="cite" href="references.html#ref-zhao2026">[41]</a>.
+      A 1,149-line specification is condensed experience.
+      The paper predicts the agent will follow its <em>shape</em> while ignoring which rules actually mattered.</li>
+  </ul>
+</section>
+
+<section id="cheap">
+  <h2>💡 4.2 The cheapest route to a defensible reward</h2>
+  <ul class="list">
+    <li>🧮 <strong>Route the Python check into the objective.</strong>
+      Numeric agreement is already computed; making it a gate turns R2.5 into &ldquo;artifact that also evaluates correctly&rdquo;, which is a real claim <a class="cite" href="references.html#ref-gou2024">[9]</a>, <a class="cite" href="references.html#ref-wang2024mc">[31]</a>.</li>
+    <li>📋 <strong>Adopt a checklist.</strong>
+      DeltaRubric&rsquo;s plan-then-verify structure is directly transplantable: five to eight binary criteria per family (setup stated, substitution justified, integral limits correct, numeric check shown, figure labelled) <a class="cite" href="references.html#ref-liu2026delta">[23]</a>.</li>
+    <li>🔬 <strong>Add a process model as a second opinion, not the judge.</strong>
+      VisualPRM-class models are cheap enough at 8B and give a step-level signal the checklist cannot <a class="cite" href="references.html#ref-wang2025">[32]</a>, <a class="cite" href="references.html#ref-li2026mprm">[19]</a>.</li>
+    <li>🎯 <strong>Keep the visual diff, demote it.</strong>
+      Presentation is a legitimate secondary criterion; making it primary is what produced a colour-count of thirty-seven.</li>
+    <li>🔌 <strong>Run the ladder inside the loop.</strong>
+      The framework already blends a product loss with a maturity prior and gates the change on a validation split; the missing part is that the product loss must read the artifact the session produced, not a page-diff score kept outside the loss.</li>
+  </ul>
+
+  <p class="small">➡️ Next: the <a href="claims.html">eight claims, tested</a>, and the measurement gap they expose.</p>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+</body>
+</html>

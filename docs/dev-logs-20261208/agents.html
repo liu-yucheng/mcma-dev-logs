@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The 2026-12-08 harness and training: a DSH workspace with a small plotting toolkit, a blind-test rule, a human feedback loop, and the Figure Program that grew from 232 to 1,147 prompt lines.">
+<title>DSH 2026-12-08 &mdash; Harness and Training</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 18px 0; }
+.recipe { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; }
+.recipe.ok { border-left: 5px solid #2f6f4f; }
+.recipe.mid { border-left: 5px solid #e8a33d; }
+.recipe h3 { margin: 0 0 8px; font-size: 1rem; }
+.recipe table { margin: 8px 0 0; font-size: .86rem; }
+.recipe td, .recipe th { padding: 5px 6px; }
+.recipe th { width: 38%; background: #f6f8fa; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+.step { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.step .step-n { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: .78rem; margin-right: 8px; }
+.callout { background: #fff8e6; border: 1px solid #eddcae; border-radius: 10px; padding: 16px 20px; margin: 18px 0; }
+.callout h3 { margin-top: 0; }
+.callout.hard { background: #fdf1ee; border-color: #ecb7a6; }
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+@media (max-width: 860px) { .diff-grid { grid-template-columns: 1fr; } }
+.diff-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; }
+.diff-card.before { border-top: 4px solid #9ec0f0; }
+.diff-card.after { border-top: 4px solid #2f6f4f; }
+.diff-card h3 { margin-top: 0; }
+.diff-card ul { padding-left: 20px; }
+.shot { margin: 20px 0; }
+.shot img { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.shot figcaption { font-size: .84rem; color: var(--muted); margin-top: 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+.two figure { margin: 0; }
+.two img { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.two figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Experiment Report &middot; 2026-12-08</div>
+    <h1>&#128736; Harness and Training</h1>
+    <p class="lede">&#128295; This chapter shows the small DSH harness, the blind-test rule, the human feedback loop, and the instruction that the loop produced. &#128204; The core change is not a new renderer and not a new model. It is a plotting manual, written by a human, that the model follows.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Dev log home" aria-label="Dev log home">&#8962;</a>
+    <a href="index.html">&#128300; Overview</a>
+    <a href="agents.html" aria-current="page">&#128736; Harness</a>
+    <a href="prompt-diff.html">&#128256; Prompt Diff</a>
+    <a href="briefing.html">&#128202; Results Briefing</a>
+    <a href="explorer.html">&#128269; Results Explorer</a>
+    <a href="plans.html">&#128506; Future Plans</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="framework">
+  <h2>&#128295; The harness at a glance</h2>
+  <p>&#128204; The harness is a DSH workspace with one instruction file, one blind problem per folder, and a shared toolkit. It runs one directory at a time, so a failure costs one folder, not a batch.</p>
+  <table>
+    <thead><tr><th>Part</th><th>File or folder</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>&#128196; Task prompt</td><td><code>toolkit/prompt-draft.md</code></td><td>The full instruction that the tutor follows. It is the trained artifact in its final form.</td></tr>
+      <tr><td>&#128203; Agent brief</td><td><code>toolkit/AGENT_BRIEF.md</code></td><td>The per-directory pipeline and the hard blind-test rule.</td></tr>
+      <tr><td>&#127912; Plotting kit</td><td><code>toolkit/figkit.py</code></td><td>Shared helpers for the house style: surfaces, wires, curves, planes, regions, axes, labels, projections, and the layout check.</td></tr>
+      <tr><td>&#128196; Page builder</td><td><code>toolkit/make_page.py</code>, <code>toolkit/pagebuilder.py</code></td><td>Builds the textbook page shell from the per-folder <code>content.py</code>.</td></tr>
+      <tr><td>&#128247; Screenshot</td><td><code>toolkit/shot.py</code></td><td>Renders the page and saves a PNG, so the agent can look at the page as a reader sees it.</td></tr>
+      <tr><td>&#128203; Audit</td><td><code>toolkit/audit.py</code></td><td>Checks the finished HTML for structure and for leftover external references.</td></tr>
+      <tr><td>&#128444; Contact sheet</td><td><code>toolkit/contact_sheet.py</code></td><td>Joins many page shots into one grid, so a human can review the whole run in one look.</td></tr>
+      <tr><td>&#9986; Trim</td><td><code>toolkit/trim_figures.py</code></td><td>Trims the outer white border of a PNG before it is embedded, so the drawing fills its panel.</td></tr>
+      <tr><td>&#128218; KaTeX</td><td><code>toolkit/katex/</code></td><td>A local copy of KaTeX, so every page renders math offline.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; The toolkit is deliberately small. The agent does not invent a renderer on each problem. It calls the same helpers, and the helpers carry the measured colors and the depth cues.</p>
+</section>
+
+<section id="protocol">
+  <h2>&#128260; The training protocol</h2>
+  <p>&#128204; One problem gives one review. The loop is serial. The operator reads the figure, names one defect, and edits the prompt. The next problem runs with the revised prompt.</p>
+  <div class="steps">
+    <div class="step"><span class="step-n">1</span>&#128220; <strong>Derive v0.</strong> Assemble the 232-line prompt from earlier MCMA instructions.</div>
+    <div class="step"><span class="step-n">2</span>&#127919; <strong>Run blind.</strong> Give the agent one <code>problem.png</code>. The agent solves it, verifies it, draws it, and composes the page.</div>
+    <div class="step"><span class="step-n">3</span>&#128064; <strong>Review the figure.</strong> The human looks at the rendered page, not only at the PNG. The question is visual quality: labels, boundaries, panels, camera, closure.</div>
+    <div class="step"><span class="step-n">4</span>&#9999; <strong>Edit the prompt.</strong> Add or sharpen one rule. Prefer a measurable rule: a color value, a panel count, a camera range, or a named check.</div>
+    <div class="step"><span class="step-n">5</span>&#128260; <strong>Repeat.</strong> Run the next training problem with the new prompt. The instruction grows by accretion.</div>
+    <div class="step"><span class="step-n">6</span>&#10052; <strong>Freeze and test.</strong> Freeze the trained prompt and run 8 unseen problems with no feedback and no edits.</div>
+  </div>
+  <div class="callout">
+    <h3>&#129518; The training signal</h3>
+    <p>&#128204; The signal is a human judgement of the figure, plus the agent&rsquo;s own Python checks for the math. The run reports no rubric loss. The manual remarks say the training used iterative human feedback on <em>math plot visual quality</em>.</p>
+    <p>&#128161; A human can see a defect that a scalar score hides: a label on the wrong surface, a solid that reads as flat, a missing projection, or a wireframe that shows no body. The prompt grows from those named defects.</p>
+  </div>
+</section>
+
+<section id="blind">
+  <h2>&#128683; The blind-test rule</h2>
+  <p>&#128204; Each folder holds <code>problem.png</code> and <code>solution.png</code>. The second file is the answer key. The harness brief makes the run blind with one hard rule.</p>
+  <div class="callout hard">
+    <h3>&#128274; Hard rule from <code>AGENT_BRIEF.md</code></h3>
+    <p><code>Never open solution.png. It is the answer key and this run is a blind test. Read only problem.png (and prompt-draft.md).</code></p>
+  </div>
+  <ul>
+    <li>&#9989; <strong>Why it matters.</strong> A page that copies the key cannot show whether the prompt taught the skill. A blind page can.</li>
+    <li>&#128203; <strong>How it is enforced.</strong> The brief is the first file the agent reads in each folder. The pipeline names the only allowed inputs.</li>
+    <li>&#128269; <strong>How a reader checks it.</strong> The explorer keeps the key next to the page. Open both and compare the answer and the figure. The mismatch, if any, is visible.</li>
+    <li>&#128200; <strong>What the test adds.</strong> The 8 test folders also hold the key, and the same rule applies. The test is blind in the same way as the training.</li>
+  </ul>
+</section>
+
+<section id="learned">
+  <h2>&#128220; The learned instruction</h2>
+  <p>&#128204; The instruction is the trained parameter. The raw prompt (v0) is 232 lines and 11,943 characters. The tuned prompt is 1,147 lines and 59,942 characters. The growth is about 5&times; in both measures.</p>
+  <div class="diff-grid">
+    <div class="diff-card before">
+      <h3>&#128196; v0 &mdash; 232 lines</h3>
+      <ul>
+        <li>Read <code>problem.png</code>.</li>
+        <li>Write a standalone <code>attempt.html</code> with KaTeX.</li>
+        <li>Verify each deduction with a Python script.</li>
+        <li>Draw the figures that the solution needs.</li>
+        <li>Explain the symbols.</li>
+        <li>Use ASD-STE100 and the code style.</li>
+        <li>&#10060; No panel table, no ink values, no camera rule, no projection rule.</li>
+      </ul>
+    </div>
+    <div class="diff-card after">
+      <h3>&#127912; Tuned &mdash; 1,147 lines</h3>
+      <ul>
+        <li>&#128203; A Figure Program with five archetypes.</li>
+        <li>&#128208; A panel-layout table by exercise family, with a count for each family.</li>
+        <li>&#127912; Measured visual tokens: exact colors, widths, alphas, and panel widths.</li>
+        <li>&#128247; Camera rules, equal box aspect, and strict data limits.</li>
+        <li>&#127752; Three depth cues: a normal term, a depth term, and a height term.</li>
+        <li>&#128200; A projection panel for every 3D panel, and one color per object.</li>
+        <li>&#128683; A forbidden-choices list and a figure-verification list.</li>
+        <li>&#128196; A Page Shell and a copy-ready plotting module.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">&#128204; The full texts are in the explorer: <code>prompts/prompt-20261208-1-raw.html</code> and <code>prompts/prompt-20261208-1-tuned.html</code>. The <a href="prompt-diff.html">Prompt Diff</a> chapter shows the section-by-section change, the 41 removed lines, and the four new blocks.</p>
+</section>
+
+<section id="figure-program">
+  <h2>&#127912; The Figure Program</h2>
+  <p>&#128204; The program is the compressed form of a survey of the 40 canonical solutions. It answers three questions: which panels an exercise needs, how each panel is drawn, and how the result is checked.</p>
+
+  <h3>&#128208; The five archetypes</h3>
+  <table>
+    <thead><tr><th>Archetype</th><th>Exercise family</th><th>Panels</th><th>What it must show</th></tr></thead>
+    <tbody>
+      <tr><td>&#127760; Surface sketch</td><td>Identify and sketch one surface</td><td>1</td><td>One translucent blue body, three black axes through the origin, a closed cap when the body is bounded.</td></tr>
+      <tr><td>&#127760; Traces on a body</td><td>Use traces to sketch and identify</td><td>1</td><td>A body or a light wireframe, plus two or three thick colored trace curves, one per coordinate plane.</td></tr>
+      <tr><td>&#128208; Plane region</td><td>The projection that the outer limits come from</td><td>1</td><td>An orange region with an orange boundary label, ticks only at the numbers in the limits.</td></tr>
+      <tr><td>&#128230; 3D solid</td><td>The solid that an iterated integral describes</td><td>1</td><td>Upper and lower surfaces, a gray wall or cutting plane, a red intersection curve, labelled corners.</td></tr>
+      <tr><td>&#128421; CAS panel</td><td>A graphing device or a computer algebra system</td><td>1</td><td>A boxed frame, tick labels on the edges, a smooth shaded surface, and the small fonts of the device.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>&#128203; The panel layout by exercise family</h3>
+  <table>
+    <thead><tr><th>Exercise family</th><th class="num">Panels</th><th>Geometry</th></tr></thead>
+    <tbody>
+      <tr><td>Identify and sketch one surface</td><td class="num">1</td><td>One 3D surface with axes through the origin.</td></tr>
+      <tr><td>Use traces to sketch and identify</td><td class="num">1</td><td>A light wireframe plus 2 or 3 colored trace curves.</td></tr>
+      <tr><td>Sketch the solid of an iterated integral</td><td class="num">3</td><td>A 2D projection, then the 3D boundary surfaces, then the 3D solid.</td></tr>
+      <tr><td>Volume, mass, centre of mass, moment of inertia</td><td class="num">2</td><td>A 2D region on the left, about 40 percent of the width, and a 3D solid on the right.</td></tr>
+      <tr><td>Express the integral as six iterated integrals</td><td class="num">4</td><td>One 3D panel on top, one row of three 2D projections below.</td></tr>
+      <tr><td>Use a graphing device or a CAS</td><td class="num">1</td><td>A CAS rendering with a boxed frame and tick labels.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; The prompt adds one warning: a panel count outside this table is wrong. Three quarters of the reference solutions use one or two panels, and none exceeds four.</p>
+
+  <h3>&#127912; The measured tokens</h3>
+  <table>
+    <thead><tr><th>Element</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Canvas</td><td>Pure white <code>#ffffff</code>. No frame, grid, title, caption, legend, or colorbar.</td></tr>
+      <tr><td>Surface fill</td><td><code>#4d5fc0</code> at alpha 0.50.</td></tr>
+      <tr><td>Surface mesh</td><td><code>#1e2a72</code>, line width 0.45, 12 to 25 lines per direction.</td></tr>
+      <tr><td>Sketch wireframe</td><td><code>#9c9c9c</code>, line width 0.45, no fill.</td></tr>
+      <tr><td>Trace curves</td><td>Red <code>#cc2222</code>, blue <code>#1f4fd8</code>, teal <code>#1f8f6f</code>, line width 1.3.</td></tr>
+      <tr><td>2D region</td><td>Fill <code>#f7c9a0</code> at alpha 0.85, border <code>#e08a2e</code>, line width 1.0.</td></tr>
+      <tr><td>Axes</td><td>Black <code>#111111</code>, line width 0.9, through the origin, with a two-stroke arrow head.</td></tr>
+      <tr><td>Axis label</td><td>Italic serif <code>$x$</code>, <code>$y$</code>, <code>$z$</code>, 10 to 11 points, 10 to 14 pixels past the projected tip.</td></tr>
+      <tr><td>Panel width</td><td>300 to 380 pixels for one 3D panel, 560 to 620 for two, about 600 for the four-panel layout.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>&#128247; The camera and the depth cues</h3>
+  <ul>
+    <li>&#128208; <strong>Equal box aspect.</strong> Every 3D panel calls <code>set_box_aspect((1, 1, 1))</code>. A range-proportional box is forbidden, because it flattens a shallow surface into a pancake.</li>
+    <li>&#128208; <strong>Strict limits.</strong> Each limit comes from the data, with at most a 4 percent margin. No padded round numbers.</li>
+    <li>&#128247; <strong>One camera, then labels.</strong> The camera is set before the axis labels. A label placed early sticks to a stale projection.</li>
+    <li>&#128064; <strong>Three shading terms.</strong> A normal term from two lights, a depth term from the view axis, and a height term. The product is clamped to 0.42 through 1.30.</li>
+    <li>&#127752; <strong>One hue per object.</strong> Blue for the body that the sentence is about, orange for the opposing surface, teal for a wall or a second section, red for the traced curve.</li>
+    <li>&#129513; <strong>A hue ramp for one complex body.</strong> A bumpy sphere or a dome uses a six-stop ramp along the view axis. A ramp is forbidden when hue must mark identity.</li>
+    <li>&#128200; <strong>A projection for every 3D panel.</strong> The projection is the same geometry, projected onto a coordinate plane, so the body and its shadow agree.</li>
+  </ul>
+
+  <h3>&#128683; Forbidden choices</h3>
+  <ul>
+    <li>&#10060; A default matplotlib color such as <code>#1f77b4</code>.</li>
+    <li>&#10060; A grid, a pane, or tick numbers on a 3D axis.</li>
+    <li>&#10060; A title, caption, legend, colorbar, or frame around the whole figure.</li>
+    <li>&#10060; A 3D arrow drawn with <code>quiver</code>.</li>
+    <li>&#10060; A curve that leaves its surface, or a surface that stops before its equation does.</li>
+    <li>&#10060; A two-panel figure in which the 3D panel is smaller than the 2D panel.</li>
+    <li>&#10060; A decorative panel that repeats another panel.</li>
+  </ul>
+
+  <h3>&#9989; The verification list</h3>
+  <ol>
+    <li>Evaluate the residual of every highlighted curve in the surface equation. It must be zero to numerical precision.</li>
+    <li>Check that every axis label clears the geometry.</li>
+    <li>Check that the surface reaches the boundary in the prose and that nothing important is clipped.</li>
+    <li>Check the panel order, the aspect, and the width against the layout table.</li>
+    <li>Render the page and look at the figure inside the page, not only at the PNG.</li>
+    <li>Trim the outer white border before embedding, so the drawing fills its panel.</li>
+  </ol>
+</section>
+
+<section id="module">
+  <h2>&#129518; The Reference Plotting Module</h2>
+  <p>&#128204; The trained prompt ends with a copy-ready Python module, and the workspace ships the same ideas in <code>toolkit/figkit.py</code>. The module is the part that makes the rules repeatable.</p>
+  <table>
+    <thead><tr><th>Helper</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>style()</code></td><td>Sets white backgrounds, serif fonts, thin axes, and a high DPI.</td></tr>
+      <tr><td><code>empty_3d()</code></td><td>Returns a 3D axes with panes, ticks, and grid removed, and an equal box aspect.</td></tr>
+      <tr><td><code>surface()</code></td><td>Draws one translucent body with the measured gradient and one mesh.</td></tr>
+      <tr><td><code>wireframe()</code></td><td>Draws a depth-graded wireframe, so a near line never merges with a far line.</td></tr>
+      <tr><td><code>curve()</code></td><td>Draws a highlighted trace in red, blue, or teal.</td></tr>
+      <tr><td><code>plane()</code></td><td>Draws a translucent cutting plane or floor, graded from its near edge.</td></tr>
+      <tr><td><code>region_2d()</code> / <code>axes_2d()</code></td><td>Draw the orange projection region and its labelled axes.</td></tr>
+      <tr><td><code>axes_3d()</code></td><td>Draws the three axes, the arrow heads, and the deferred italic labels.</td></tr>
+      <tr><td><code>add_projection()</code></td><td>Projects the recorded scene onto a coordinate plane and writes the caption.</td></tr>
+      <tr><td><code>finish()</code> / <code>save()</code></td><td>Fit the limits, set the equal box aspect, run the layout check, and flush the labels last.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <h3>&#128161; Why a module, not more prose</h3>
+    <p>&#128204; A rule in prose is easy to read and easy to skip. A helper applies the rule every time it is called. The module keeps the ink and the camera consistent across 40 pages.</p>
+    <p>&#128295; The helpers also record each object, so a projection can redraw the same geometry in the same color. That is how the body and its 2D shadow agree without a second manual drawing.</p>
+  </div>
+</section>
+
+<section id="example">
+  <h2>&#128444; One training page, one test page</h2>
+  <p>&#128204; The training page 15.7.21 and the test page 15.7.32 both use the same shell and the same ink. The first is a two-panel volume; the second is the six-order tetrahedron with a row of projections.</p>
+  <div class="two">
+    <figure>
+      <a href="assets/briefing/train-15.7.21.png" target="_blank" rel="noopener"><img src="assets/briefing/train-15.7.21.png" alt="Training page 15.7.21: an orange region y = x squared and a 3D solid bounded by the parabolic cylinder and the plane y + z = 1."></a>
+      <figcaption>&#128200; Training 15.7.21 &mdash; a 2D region on the left and a 3D solid on the right. The region and the solid share one blue body identity. <a href="explorer/training/calculus-15.7.21/attempt.html">Open the page</a>.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/briefing/test-15.7.32.png" target="_blank" rel="noopener"><img src="assets/briefing/test-15.7.32.png" alt="Test page 15.7.32: a labelled tetrahedron on top and three orange projection regions D1, D2, D3 below."></a>
+      <figcaption>&#128200; Test 15.7.32 &mdash; one 3D panel on top and three labelled 2D projections below. This is the four-panel family that the training learned. <a href="explorer/testing/calculus-15.7.32/attempt.html">Open the page</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="transfer">
+  <h2>&#128260; From training to test</h2>
+  <p>&#128204; The two workspaces share the prompt and the toolkit. They differ in the problems and the feedback.</p>
+  <div class="recipe-grid">
+    <div class="recipe ok">
+      <h3>&#9989; Training workspace</h3>
+      <table>
+        <tbody>
+          <tr><th>&#128193; Folder</th><td><code>dsh-workspace-20261208-1</code></td></tr>
+          <tr><th>&#129514; Problems</th><td>40, all from the training split.</td></tr>
+          <tr><th>&#128260; Feedback</th><td>Yes. Human notes on the figures, applied to the prompt.</td></tr>
+          <tr><th>&#128202; Figure survey</th><td><code>plot-survey.md</code>, the source of the Figure Program.</td></tr>
+          <tr><th>&#128736; Extra</th><td>The toolkit, the renders folder, and the 40-page contact sheet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="recipe mid">
+      <h3>&#127919; Testing workspace</h3>
+      <table>
+        <tbody>
+          <tr><th>&#128193; Folder</th><td><code>dsh-workspace-20261208-2</code></td></tr>
+          <tr><th>&#129514; Problems</th><td>8, none in the training split.</td></tr>
+          <tr><th>&#128260; Feedback</th><td>No. The prompt is frozen.</td></tr>
+          <tr><th>&#128202; Figure survey</th><td>Not present. The agent uses the trained prompt only.</td></tr>
+          <tr><th>&#128736; Extra</th><td>A local <code>plot_style.py</code> copied into each attempt.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="small">&#128204; The test workspace is a clean check. If a rule did not make it into the prompt, the test page cannot use it.</p>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+</body>
+</html>

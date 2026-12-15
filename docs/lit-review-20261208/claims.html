@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Eight claims tested against the corpus with evidence for and against, the observation that would settle each, and the four measurement holes that let a framework win every row except the one that matters.">
+<title>MCMA &mdash; Literature Review &middot; Eight Claims and the Gap</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.cite { color: var(--accent); text-decoration: none; font-size: .82em; }
+.cite:hover { text-decoration: underline; }
+.card h3 { margin-top: 0; }
+.list { margin: 10px 0 10px 22px; }
+.list li { margin: 7px 0; }
+.list ul, .list ol { margin: 6px 0 6px 20px; }
+.list ul li, .list ol li { margin: 4px 0; }
+.claim { border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 18px 0; background: #fff; }
+.claim.ok { border-left-color: #2f6f4f; }
+.claim.warn { border-left-color: #b8860b; }
+.claim.bad { border-left-color: var(--warn); }
+.claim.grey { border-left-color: #5b6b7e; }
+.claim .ch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.claim .ch h3 { margin: 4px 0; font-size: 1.1rem; flex: 1 1 260px; }
+.claim .id { font-weight: 800; color: var(--accent); font-size: 1.05rem; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; background: #eef1f5; color: var(--muted); }
+.badge.good { background: #e1f2e6; color: #2f6f4f; }
+.badge.bad { background: #fbe4de; color: var(--warn); }
+.badge.warn { background: #fdf8e8; color: #7a5c06; }
+td.hl { background: #eef4fc; font-weight: 600; }
+.holes .qa-grid { display: grid; gap: 12px; margin: 18px 0; }
+.holes .qa-card { display: flex; align-items: flex-start; gap: 14px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.holes .qa-ico { font-size: 1.6rem; line-height: 1; }
+.holes .qa-main { font-weight: 600; }
+.holes .qa-sub { margin: 4px 0 0; font-size: .92rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Literature Review &mdash; Chapter 4</div>
+    <h1>Eight Claims, Tested Against the Corpus</h1>
+    <p class="lede">🔎 Each card states a claim as the project implies it, gives the strongest evidence for and against, and names the observation that would settle it.
+    The verdict concerns support in this corpus and in the framework&rsquo;s own numbers &mdash; not whether the idea is interesting.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Literature review home" aria-label="Literature review home">&#8962;</a>
+    <a href="index.html">Overview</a>
+    <a href="rule.html">The Rule</a>
+    <a href="loop.html">The Loop</a>
+    <a href="field.html">The Field</a>
+    <a href="benchmarks.html">Benchmarks</a>
+    <a href="claims.html" aria-current="page">Claims</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="references.html">References</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="claims">
+  <h2>🧾 5. Eight claims, tested</h2>
+
+  <div class="claim warn">
+    <div class="ch"><span class="id">C1</span>
+      <h3>&ldquo;RSI is an established mechanism, so applying it to math tutoring is a safe increment.&rdquo;</h3>
+      <span class="badge warn">🟡 partial</span></div>
+    <ul class="list">
+      <li>🔥 <strong>For.</strong>
+        The mechanism is established at the harness level and now has an archive: DGM, SICA, Gödel Agent, ADAS, STOP <a class="cite" href="references.html#ref-zhang2025">[40]</a>, <a class="cite" href="references.html#ref-robeyns2025">[28]</a>, <a class="cite" href="references.html#ref-yin2024">[36]</a>, <a class="cite" href="references.html#ref-hu2024adas">[13]</a>, <a class="cite" href="references.html#ref-zelikman2024">[38]</a>.</li>
+      <li>💧 <strong>Against.</strong>
+        Every strong result uses an executable or mechanical oracle.
+        The two papers that study harness self-improvement specifically conclude that it overfits without regularisation and carries an approximation gap <a class="cite" href="references.html#ref-xia2026">[34]</a>, <a class="cite" href="references.html#ref-gan2026">[7]</a>.
+        A model judge over a page is neither an oracle nor a regulariser.</li>
+      <li>🧪 <strong>Settling observation.</strong>
+        A held-out batch, scored blind, with the specification frozen.
+        If the gain survives, the increment is safe; if it vanishes, the mechanism was borrowed without its precondition.</li>
+    </ul>
+  </div>
+
+  <div class="claim bad">
+    <div class="ch"><span class="id">C2</span>
+      <h3>&ldquo;The agent learns multimodal advanced math with one-shot or few-shot learning.&rdquo;</h3>
+      <span class="badge bad">🔴 unsupported</span></div>
+    <ul class="list">
+      <li>🔥 <strong>What is true.</strong>
+        <ul>
+          <li>In-context learning is real and scales with the number of demonstrations; many-shot regimes beat few-shot, and both reinforced and unsupervised variants work <a class="cite" href="references.html#ref-agarwal2024">[1]</a>.</li>
+          <li>A 1,147-line specification is a strong in-context prior, and one-shot prompting demonstrably helps <a class="cite" href="references.html#ref-wei2022">[33]</a>.</li>
+        </ul>
+      </li>
+      <li>💧 <strong>Why the label is wrong here.</strong>
+        <ul>
+          <li>&ldquo;One-shot&rdquo; and &ldquo;few-shot&rdquo; presuppose demonstrations inside the context of a single inference: k examples, one new item, a measured effect.</li>
+          <li>The session ran one specification against 40 items and produced one attempt each.</li>
+          <li>Nothing was conditioned on a worked example at inference time, and nothing was varied.</li>
+          <li>What happened is distillation of forty worked solutions into a prompt <a class="cite" href="references.html#ref-fernando2023">[5]</a>, evaluated zero-shot &mdash; a different object with different failure modes and a different literature.</li>
+        </ul>
+      </li>
+      <li>💧 <strong>The framework agrees.</strong>
+        <code>dsh-mcma</code> calls this a parameters version: <code>configs_rw/v&lt;N&gt;</code> holds a prompt, a backward pass writes the next version, and a validation split decides.
+        That is prompt training, not in-context learning, and the project should say so.</li>
+      <li>🧪 <strong>Settling observation.</strong>
+        Three specifications learned from three disjoint ten-problem subsets, each applied to the same eight held-out items.
+        If the three behave alike, the subset did nothing and the gain is the specification&rsquo;s; if they diverge, there is a transfer signal worth the name.</li>
+    </ul>
+  </div>
+
+  <div class="claim bad">
+    <div class="ch"><span class="id">C3</span>
+      <h3>&ldquo;Similarity to the canonical solution page is a valid objective.&rdquo;</h3>
+      <span class="badge bad">🔴 as proxy</span><span class="badge warn">🟡 as prior</span></div>
+    <ul class="list">
+      <li>🔥 <strong>For, narrowly.</strong>
+        Presentation is part of teaching quality; a page that matches a textbook&rsquo;s grammar is easier to read, and rubric-based rewards over multimodal outputs are an active, successful line <a class="cite" href="references.html#ref-liu2026delta">[23]</a>.</li>
+      <li>💧 <strong>Against, decisively.</strong>
+        A proxy that is cheap to satisfy dominates as soon as optimisation pressure is applied, with the collapse depending on the proxy&rsquo;s functional form <a class="cite" href="references.html#ref-gao2023">[8]</a>.
+        The observed artifact distribution &mdash; 37 hex values, 8 &ldquo;never&rdquo; prohibitions, one panel grammar per family &mdash; is that collapse, made visible.</li>
+      <li>💧 <strong>The specification internalised it.</strong>
+        Its second paragraph states that figures decide the quality of the task.
+        A specification that says this and then spends its length on drawing rules is not hiding its objective; it is publishing it.
+        That is unusually easy to audit and unusually hard to defend.</li>
+      <li>🧪 <strong>Settling observation.</strong>
+        Two specifications, identical except that one drops every presentation rule.
+        Compare numeric correctness on the held-out items.
+        If correctness is unchanged, presentation rules were never load-bearing for solving.</li>
+    </ul>
+  </div>
+
+  <div class="claim warn">
+    <div class="ch"><span class="id">C4</span>
+      <h3>&ldquo;Python verification closes the loop.&rdquo;</h3>
+      <span class="badge warn">🟡 numeric only</span></div>
+    <ul class="list">
+      <li>🔥 <strong>For.</strong>
+        Tool-integrated reasoning is the most reliable gain in text math <a class="cite" href="references.html#ref-gou2024">[9]</a>, <a class="cite" href="references.html#ref-wang2024mc">[31]</a>, and code execution catches arithmetic and unit errors that prose hides.
+        The workspace has one verification script per part, which is more than most published pipelines show.</li>
+      <li>💧 <strong>Against.</strong>
+        A numeric check validates the last line, not the derivation.
+        Calculus admits several correct routes and several wrong routes with coincidentally right values, especially on textbook items with small integers.
+        The check also inherits transcription errors from the intake stage, so a mis-read limit can pass a check computed from the same mis-reading.</li>
+      <li>💧 <strong>And it is not in the objective.</strong>
+        The framework declares a <code>code_verification</code> aspect for the tutor, so the instrument exists; the session&rsquo;s reward was a page diff, so the instrument was never read.</li>
+      <li>🧪 <strong>Settling observation.</strong>
+        Independent symbolic verification &mdash; a CAS re-derivation from the transcribed statement, not from the artifact&rsquo;s own code &mdash; on a stratified sample, reported as a pass rate with a confidence interval.</li>
+    </ul>
+  </div>
+
+  <div class="claim grey">
+    <div class="ch"><span class="id">C5</span>
+      <h3>&ldquo;The specification generalises beyond the forty training items.&rdquo;</h3>
+      <span class="badge">⚫ defined, unexercised</span></div>
+    <ul class="list">
+      <li>🔥 <strong>For, structurally.</strong>
+        The split exists and is clean: 40 training items in one tree, 8 test items in another, no attempt on any test item, and the generation protocol already forbids opening the answer key.
+        That is a better holdout discipline than most harness-RSI papers report <a class="cite" href="references.html#ref-ren2026">[27]</a>, <a class="cite" href="references.html#ref-zhang2026flex">[6]</a>.</li>
+      <li>💧 <strong>Against, arithmetically.</strong>
+        90 % of training items sit in two families (20 and 16); the two remaining families contribute two items each.
+        A specification tuned on 12.6 and 15.7, then scored on a test set drawn from the same textbook, is a within-distribution test.
+        RRSI&rsquo;s central finding &mdash; in-distribution gain with smaller out-of-distribution gain <a class="cite" href="references.html#ref-xia2026">[34]</a> &mdash; is the expected shape here too.</li>
+      <li>💧 <strong>And contaminated by construction.</strong>
+        The specification was written while looking at the canonical pages for the training items, which are textbook solutions and plausibly in pretraining data <a class="cite" href="references.html#ref-xu2024">[35]</a>.
+        A memorised reference page is indistinguishable from a learned one without a perturbation test.</li>
+      <li>🧪 <strong>Settling observation.</strong>
+        One blind batch over the eight.
+        Report per-item correctness, the checklist pass rate, and the page-similarity score separately.
+        This is a single command, and it is the only measurement in the project that can fail cleanly.</li>
+    </ul>
+  </div>
+
+  <div class="claim warn">
+    <div class="ch"><span class="id">C6</span>
+      <h3>&ldquo;The bottleneck is multimodal perception, not symbolic bookkeeping.&rdquo;</h3>
+      <span class="badge warn">🟡 partial · testable</span></div>
+    <ul class="list">
+      <li>🔥 <strong>For.</strong>
+        Perception is measurably weak: GPT-4V answers 17.97 % on OlympiadBench <a class="cite" href="references.html#ref-he2024oly">[12]</a>, 22.76 % on MATH-Vision <a class="cite" href="references.html#ref-wang2024mv">[30]</a>, and the best model reaches 49.7 % on visually simple items where humans reach 94.1 % <a class="cite" href="references.html#ref-chen2026">[4]</a>.
+        Diagram-grounded reasoning fails even when the diagram is legible <a class="cite" href="references.html#ref-iyengar2026">[16]</a>.</li>
+      <li>💧 <strong>Against, for this corpus.</strong>
+        The failure modes visible in the attempts are bookkeeping: a wrong limit, a lost factor, a surface drawn for the wrong region.
+        Those are symbolic errors with a visible page, not misread glyphs.
+        And the loop improved the page, not the numbers, which suggests the binding constraint was the objective rather than the encoder.</li>
+      <li>🧪 <strong>Settling observation.</strong>
+        Re-render ten problems as clean LaTeX text with no image.
+        If accuracy is unchanged, perception was not the constraint; if it jumps, the claim is earned and the fix is an OCR-and-diagram stage, not a longer specification.</li>
+    </ul>
+  </div>
+
+  <div class="claim grey">
+    <div class="ch"><span class="id">C7</span>
+      <h3>&ldquo;The artifact teaches, so artifact quality is educational value.&rdquo;</h3>
+      <span class="badge">⚫ untested</span></div>
+    <ul class="list">
+      <li>🔥 <strong>For, as design intent.</strong>
+        The tutor prompt says the goal is that the user learn how to solve the kind of problem they asked, and the framework scores tutorial quality on a five-point rubric &mdash; the right instrument, aimed at the right object <a class="cite" href="references.html#ref-li2026ped">[20]</a>.</li>
+      <li>💧 <strong>Against, as evidence.</strong>
+        No learner ever read a page.
+        A rubric score written by a model in the same team is a judgment about the page, not a measurement of learning; the pedagogical-agent literature is explicit that outcome measures are what distinguish the two <a class="cite" href="references.html#ref-li2026ped">[20]</a>.</li>
+      <li>🧪 <strong>Settling observation.</strong>
+        Twelve pages, twelve readers, one transfer item each, scored before and after.
+        Expensive, and the only design that earns the word &ldquo;tutoring&rdquo;.</li>
+    </ul>
+  </div>
+
+  <div class="claim ok">
+    <div class="ch"><span class="id">C8</span>
+      <h3>&ldquo;The prompt is a reusable asset worth scaling.&rdquo;</h3>
+      <span class="badge good">🟢 supported, with caveats</span></div>
+    <ul class="list">
+      <li>🔥 <strong>For.</strong>
+        A single 60 KB document turns a general model into a house-style solution writer with programmatic figures, verified steps, and a stable page.
+        Reuse is demonstrated forty times over, byte-identically.
+        Prompt-level assets of this kind are the recognised unit of harness improvement <a class="cite" href="references.html#ref-fernando2023">[5]</a>, <a class="cite" href="references.html#ref-zhang2025">[40]</a>.</li>
+      <li>💧 <strong>Caveat one, distribution.</strong>
+        The asset was tuned on two families.
+        Its rules cite panel layouts for surfaces, projections, and iterated integrals; nothing in it addresses the families the corpus barely covers.</li>
+      <li>💧 <strong>Caveat two, size.</strong>
+        The framework&rsquo;s maturity target is 12 statements and 4,000 bytes per subagent prompt; the specification is fifteen times past that.
+        It is out of distribution for the machinery that is supposed to maintain it, and it cannot be diffed as a lesson list.</li>
+      <li>💧 <strong>Caveat three, cost.</strong>
+        Every future pass pays 60 KB of context.
+        At 40 items that is invisible; at 4,000 it is the dominant term <a class="cite" href="references.html#ref-agarwal2024">[1]</a>.
+        Nobody has measured the maintenance side.</li>
+      <li>🧪 <strong>Settling observation.</strong>
+        Ablate the specification to 8 KB by keeping only rules a human marks as load-bearing, then re-run the held-out batch.
+        If the small version matches, the asset is the rules and the rest is archaeology.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="gap">
+  <h2>🕳️ 6. The measurement gap</h2>
+  <p>🔍 The interesting fact about this project is not that it lacks instruments.
+  It is that the instruments exist one layer below the artifacts, unused.
+  The table puts the four available positions side by side.</p>
+
+  <table>
+    <thead><tr><th>Instrument</th><th>Benchmarks</th><th>Harness-RSI papers</th><th>This session</th><th>This framework</th></tr></thead>
+    <tbody>
+      <tr><td>Scored object</td><td>Final answer or choice</td><td>Benchmark score after edits</td><td>Page similarity to a reference</td><td>Rubric per subagent, 0–5 with evidence</td></tr>
+      <tr><td>Held-out split</td><td>Yes, by construction</td><td>Rare; the gap RRSI fills</td><td>8 items, 0 attempts</td><td class="hl"><code>validate</code> and <code>test</code> splits</td></tr>
+      <tr><td>Variance control</td><td>None per item</td><td>Seldom reported</td><td>None; one attempt per item</td><td>Pooled noise floor over repeats</td></tr>
+      <tr><td>Revert rule</td><td>None</td><td>Archive of rejected edits (DGM)</td><td>None</td><td class="hl">3 regressions &rarr; rollback</td></tr>
+      <tr><td>Cost proxy</td><td>Tokens</td><td>Tokens, wall clock</td><td>None</td><td>Prompt bytes; human hours estimated</td></tr>
+    </tbody>
+  </table>
+
+  <p>⚖️ The framework wins every row except the first, and the first is the one the claim depends on.
+  Four holes follow, and each has a name in the source.</p>
+
+  <div class="holes">
+    <div class="qa-grid">
+      <div class="qa-card"><span class="qa-ico">🗃️</span><div><div class="qa-main">Hole 1 &mdash; the product aspect counts files</div><p class="qa-sub"><code>report_product</code> is the share of <code>report.html</code>, <code>grading.json</code>, and one PNG that exist and hold bytes. A wrong page passes; an empty page fails. For a project whose product is a page, the aspect that names the page measures presence only.</p></div></div>
+      <div class="qa-card"><span class="qa-ico">⚖️</span><div><div class="qa-main">Hole 2 &mdash; equal weights over subagents</div><p class="qa-sub">Level one averages the measured subagent readings with weight 1 each. The tutor&rsquo;s teaching quality therefore competes with the evaluator&rsquo;s calibration honesty and the evolver&rsquo;s plan coverage. A pass can lower its loss by writing a tidier plan, and the loss cannot tell you which happened.</p></div></div>
+      <div class="qa-card"><span class="qa-ico">👥</span><div><div class="qa-main">Hole 3 &mdash; the judge is inside the team</div><p class="qa-sub">The Evaluator reads the product and scores it; <code>calibration_honesty</code> then checks that the stated total equals the recomputed total, which is arithmetic self-consistency, not agreement with a human. The literature&rsquo;s answer is inter-rater agreement against an independent judge <a class="cite" href="references.html#ref-liu2026delta">[23]</a>, <a class="cite" href="references.html#ref-khalifa2025">[17]</a>; the framework has the hook and no second rater.</p></div></div>
+      <div class="qa-card"><span class="qa-ico">🔌</span><div><div class="qa-main">Hole 4 &mdash; the session&rsquo;s reward never reached the loss</div><p class="qa-sub">The visual diff lived in the human loop. No <code>evals.json</code> was written, so the noise floor, the verdict, and the rollback rule all had nothing to read. The project&rsquo;s two loops are individually reasonable and jointly inert.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><strong>🎯 What would a single number settle?</strong>
+    The held-out batch, scored three ways on the same eight items: answer correctness, checklist pass rate, page similarity.
+    Two of those three are cheap and already instrumented.
+    The third is the one the current specification optimises, and the gap between them is the size of the claim the project can actually make.</p>
+  </div>
+
+  <p class="small">➡️ Next: the <a href="agenda.html">six falsification experiments</a> that would close these holes.</p>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+</body>
+</html>

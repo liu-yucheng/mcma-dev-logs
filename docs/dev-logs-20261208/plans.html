@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plans after the 2026-12-08 prompt-training run: turn the figure survey into a score, automate the feedback loop, grow the blind test, carry the manual to a second model, and publish the plotting spec.">
+<title>DSH 2026-12-08 &mdash; Future Plans</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.callout { background: #fff8e6; border: 1px solid #eddcae; border-radius: 10px; padding: 16px 20px; margin: 18px 0; }
+.callout h3 { margin-top: 0; }
+.callout.hard { background: #fdf1ee; border-color: #ecb7a6; }
+.plan-tag { display: inline-block; font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; background: #e3f0fc; color: #0f52b0; margin-left: 8px; vertical-align: middle; }
+.plan-tag.week { background: #eee9fb; color: #4c3a7a; }
+.plan-tag.hard { background: #fbe4de; color: #b23a1c; }
+.plan-tag.top { background: #ffe9d6; color: #a23c00; }
+.plan-tag.long { background: #e8f4ea; color: #2f6f4f; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.card ul { margin: 6px 0 6px 0; padding-left: 20px; }
+.card li { margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Experiment Report &middot; 2026-12-08</div>
+    <h1>&#128506; Future Plans</h1>
+    <p class="lede">&#128204; The 2026-12-08 run produced a strong artifact and a small test. &#127919; The next work turns the figure survey into a score that a script can fail, automates the human review, and grows the blind test. &#128295; Then it carries the learned manual to a second model, and publishes the plotting spec as a reusable document.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Dev log home" aria-label="Dev log home">&#8962;</a>
+    <a href="index.html">&#128300; Overview</a>
+    <a href="agents.html">&#128736; Harness</a>
+    <a href="prompt-diff.html">&#128256; Prompt Diff</a>
+    <a href="briefing.html">&#128202; Results Briefing</a>
+    <a href="explorer.html">&#128269; Results Explorer</a>
+    <a href="plans.html" aria-current="page">&#128506; Future Plans</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="priority">
+  <h2>&#127919; Highest priority</h2>
+  <p>&#128204; Two tasks come first. Both fix the weakest part of the run: the figure quality is rated by a human, and the test set is small. The target is a figure score that moves with the learned rules, and a test that separates a math error from a drawing defect.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>&#128203; 1. Make the figure score explicit <span class="plan-tag top">Top priority</span></h3>
+      <p>&#128295; <strong>Turn the survey into checks.</strong> Each rule in the Figure Program becomes a named check with a pass condition and a script.</p>
+      <ul>
+        <li>&#127912; <strong>Ink check.</strong> Read the PNG pixels and confirm the measured colors are present and no default matplotlib color appears.</li>
+        <li>&#128200; <strong>Panel check.</strong> Count the panels against the layout table for the exercise family.</li>
+        <li>&#128204; <strong>Label check.</strong> Confirm that every highlighted curve has a label, and that each label lies on its own surface.</li>
+        <li>&#128208; <strong>Projection check.</strong> Confirm that every 3D panel has at least one labelled 2D projection.</li>
+        <li>&#128230; <strong>Closure check.</strong> Confirm that a bounded body is closed and that no important part is clipped.</li>
+      </ul>
+      <p class="small">&#128204; First check: one command prints a pass or fail for each check on the 48 pages, and the operator can name the failing rule without opening the page.</p>
+    </div>
+    <div class="card">
+      <h3>&#128260; 2. Automate the feedback loop <span class="plan-tag top">Top priority</span></h3>
+      <p>&#128247; <strong>Give the loop a camera.</strong> The harness already has <code>shot.py</code>. Use it on every pass, and compare the shot with a stored baseline.</p>
+      <ul>
+        <li>&#128203; <strong>Diff the shot.</strong> Use a simple image diff and a structured checklist, not a learned judge, so the signal stays explainable.</li>
+        <li>&#129518; <strong>Write a rule from each defect.</strong> Keep a rule ledger: the problem, the defect, the new sentence, and the check that now covers it.</li>
+        <li>&#9989; <strong>Accept a rule only when the check flips.</strong> A rule that does not change a check is prose, not training.</li>
+        <li>&#9201; <strong>Cut the human time.</strong> The human reviews only the failed checks and the new pages, not all 40.</li>
+      </ul>
+      <p class="small">&#128204; First check: one new training problem runs through shot, diff, and rule ledger with no manual step beyond approving the rule.</p>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>&#128161; Why these two come first</h3>
+    <p>&#128204; A manual is only a manual if someone can check it. Right now the rules live in prose, and the operator is the only judge. The two tasks turn the prose into a repeatable test, then shrink the human loop to the cases that the test cannot settle.</p>
+    <p>&#9888; <strong>Do not accept a score that is easy to game.</strong> Score named checks that a script can fail. Keep a human review on the regression anchors: 15.7.18, 15.7.23, and 15.7.32.</p>
+  </div>
+</section>
+
+<section id="test">
+  <h2>&#129514; Plan 3. Grow the blind test <span class="plan-tag week">Next</span></h2>
+  <p>&#128204; Eight test problems is enough to catch a clear regression, not enough to measure a skill. This plan grows the set and splits the result into two numbers: math correctness and figure quality.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>&#127919; Goal</h3>
+      <p>A test set large enough to separate a model change from a prompt change, with one math verdict and one figure verdict per problem.</p>
+    </div>
+    <div class="card">
+      <h3>&#128295; Actions</h3>
+      <ul>
+        <li>&#128218; <strong>Add unseen problems from the same sections.</strong> Keep the four exercise families: surface, projection, solid, and six-order.</li>
+        <li>&#127942; <strong>Keep the regression anchors.</strong> 15.7.18, 15.7.23, 15.7.32, and 15.7.40 stay in every test set.</li>
+        <li>&#9989; <strong>Check the math against the canonical value.</strong> Record a pass or fail, not a prose note.</li>
+        <li>&#127912; <strong>Score the figure with the new checks.</strong> Record the figure pass count beside the math verdict.</li>
+        <li>&#128200; <strong>Report two numbers.</strong> Do not average math and figure quality into one value.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <p>&#128161; <strong>The separation matters.</strong> The 2026-11-24 log showed that a page can pass a structural gate and still fail the plot style. A test that reports one number hides that gap. Two numbers expose it.</p>
+  </div>
+</section>
+
+<section id="transfer">
+  <h2>&#128260; Plan 4. Carry the manual to a second model <span class="plan-tag week">Next</span></h2>
+  <p>&#128204; The 2026-11-24 log found that a learned plot style did not transfer to Qwen3.8-27B. This run wrote the style as an explicit manual. The next test is whether the manual transfers where the prose did not.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>&#127919; Goal</h3>
+      <p>A second model follows the trained prompt and reproduces the house style on the blind test, without a new training run.</p>
+    </div>
+    <div class="card">
+      <h3>&#128295; Actions</h3>
+      <ul>
+        <li>&#129302; <strong>Pick one second model.</strong> Prefer a model with a different decoder speed and a different vendor.</li>
+        <li>&#128220; <strong>Use the trained prompt unchanged.</strong> Keep the model as the only variable on the first pass.</li>
+        <li>&#129514; <strong>Run the same blind test.</strong> Use the four integral problems and the four surface problems.</li>
+        <li>&#128203; <strong>Report math and figure separately.</strong> Use the same two numbers as Plan 3.</li>
+        <li>&#128295; <strong>If the manual fails, fix the manual.</strong> Do not tune the model first. A failure names a rule that the second model could not apply.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">&#128204; The <code>figkit.py</code> module is the part most likely to transfer, because it turns the rules into function calls. A model that can import the module needs less prose, not more.</p>
+</section>
+
+<section id="publish">
+  <h2>&#128218; Plan 5. Publish the plotting spec <span class="plan-tag long">Long</span></h2>
+  <p>&#128204; The Figure Program is a useful document on its own. It is a compact answer to a common question: how should an agent draw a calculus figure that a reader can trust?</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>&#127919; Goal</h3>
+      <p>A short, reusable spec with the archetypes, the token table, the camera rules, the checks, and the reference module, so another team can apply it without the rest of this harness.</p>
+    </div>
+    <div class="card">
+      <h3>&#128295; Actions</h3>
+      <ul>
+        <li>&#128196; <strong>Split prose from code.</strong> Keep the rules in Markdown and the helpers in one importable Python file.</li>
+        <li>&#128203; <strong>Add a before-and-after gallery.</strong> Show a default matplotlib figure and the house-style figure for the same surface.</li>
+        <li>&#129514; <strong>Add a smoke test.</strong> One script that renders a surface, a solid, and a projection, and fails if a token is wrong.</li>
+        <li>&#127760; <strong>License it for reuse.</strong> Use the same AGPL and CC BY-NC-SA split as this log.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="product">
+  <h2>&#128421; Plan 6. The product path <span class="plan-tag hard">Hard</span></h2>
+  <p>&#128204; The operator rated this run very fast, but the log has no per-problem timing table. A tutor product needs a measured latency budget before it can promise a service.</p>
+  <table>
+    <thead><tr><th>Question</th><th>Why it matters</th><th>First measurement</th></tr></thead>
+    <tbody>
+      <tr><td>&#9201; Time per problem</td><td>A tutor must answer inside one study session.</td><td>Wall clock per test problem, split into solve, verify, draw, and compose.</td></tr>
+      <tr><td>&#9889; Tokens per second</td><td>The decode speed sets the floor on latency.</td><td>The provider rate, with the prompt and output sizes.</td></tr>
+      <tr><td>&#128176; Cost per page</td><td>A free tutor needs a sustainable cost.</td><td>Input and output tokens per problem, at the current price.</td></tr>
+      <tr><td>&#128230; Page size</td><td>Every page embeds KaTeX and the images.</td><td>The mean and maximum HTML size over the 48 pages.</td></tr>
+      <tr><td>&#128268; Offline path</td><td>A learner may have no network.</td><td>Open every page with the network off and count the failures.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout hard">
+    <p>&#9888; <strong>Do not ship on the qualitative rating alone.</strong> &ldquo;Very high speed&rdquo; is a useful operator note. It is not a latency budget. Measure first, then promise a service.</p>
+  </div>
+</section>
+
+<section id="status">
+  <h2>&#128203; Plan status</h2>
+  <table>
+    <thead><tr><th>Plan</th><th>Owner</th><th>First check</th></tr></thead>
+    <tbody>
+      <tr><td>&#128203; Explicit figure score</td><td>Experiment</td><td>One command prints a pass or fail for each named figure check on all 48 pages.</td></tr>
+      <tr><td>&#128260; Automated feedback loop</td><td>Experiment</td><td>One training problem runs through shot, diff, and rule ledger with a single human approval.</td></tr>
+      <tr><td>&#129514; Larger blind test</td><td>Experiment</td><td>The test reports a math verdict and a figure verdict for every problem.</td></tr>
+      <tr><td>&#128260; Second-model transfer</td><td>Experiment</td><td>A second model reproduces the house style on the four integral problems and the four surfaces.</td></tr>
+      <tr><td>&#128218; Published spec</td><td>Documentation</td><td>A reader applies the spec to one new surface and passes the smoke test.</td></tr>
+      <tr><td>&#128421; Product measurements</td><td>Platform</td><td>A latency, token, cost, and page-size table for the 8 test problems.</td></tr>
+    </tbody>
+  </table>
+  <p>&#128204; These are plans, not results. This chapter will change when a plan has a measured result.</p>
+</section>
+
+<section id="risks">
+  <h2>&#9888; Risks and controls</h2>
+  <table>
+    <thead><tr><th>Risk</th><th>Effect</th><th>Control</th></tr></thead>
+    <tbody>
+      <tr><td>&#128203; A figure check is too shallow</td><td>A high score on a bad figure.</td><td>Check pixels and geometry, not only the presence of a label. Keep a human review on the three regression anchors.</td></tr>
+      <tr><td>&#129518; The rule ledger drifts</td><td>The prompt grows without a cause for each line.</td><td>Require one problem, one defect, and one check per new rule. Reject a rule with no check.</td></tr>
+      <tr><td>&#129514; The test set is too small</td><td>A lucky pass looks like a skill.</td><td>Grow the set and keep the regression anchors fixed.</td></tr>
+      <tr><td>&#128260; The second model fails the manual</td><td>The transfer gap remains.</td><td>Treat the failure as a named rule defect. Fix the rule or the module, then rerun.</td></tr>
+      <tr><td>&#9889; The speed claim is unmeasured</td><td>A product promise that the model cannot keep.</td><td>Build the timing table before any external promise.</td></tr>
+      <tr><td>&#128230; Pages grow too large</td><td>Slow loading and a heavy repository.</td><td>Track the mean page size, and trim figures before embedding.</td></tr>
+      <tr><td>&#128268; A page needs the network</td><td>An offline learner sees broken math.</td><td>Keep KaTeX and the fonts inline. The audit script already checks for external references.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+</body>
+</html>

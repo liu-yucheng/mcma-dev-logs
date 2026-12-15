@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Forty-one papers sorted by what they update and what they score: self-improvement without gradients, self-improvement with gradients, tool-integrated reasoning, reward design, and benchmarks.">
+<title>MCMA &mdash; Literature Review &middot; The Field, in Five Strands</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.cite { color: var(--accent); text-decoration: none; font-size: .82em; }
+.cite:hover { text-decoration: underline; }
+.card h3 { margin-top: 0; }
+.list { margin: 12px 0 12px 22px; }
+.list li { margin: 8px 0; }
+.list ul, .list ol { margin: 6px 0 6px 20px; }
+.list ul li, .list ol li { margin: 4px 0; }
+.strand { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 18px 0; }
+.strand h2 { margin-top: 0; border-bottom: none; padding-bottom: 0; font-size: 1.35rem; }
+td.hl { background: #eef4fc; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Literature Review &mdash; Chapter 2</div>
+    <h1>The Field, in Five Strands</h1>
+    <p class="lede">🗺️ Forty-one papers, sorted by what they update and what they score.
+    The map matters because the session sits in one cell of it, and the adjacent cells already contain the experiments the session is missing.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Literature review home" aria-label="Literature review home">&#8962;</a>
+    <a href="index.html">Overview</a>
+    <a href="rule.html">The Rule</a>
+    <a href="loop.html">The Loop</a>
+    <a href="field.html" aria-current="page">The Field</a>
+    <a href="benchmarks.html">Benchmarks</a>
+    <a href="claims.html">Claims</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="references.html">References</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="strand-a">
+  <div class="strand">
+    <h2>🔁 2.1 Strand A &mdash; Self-improvement without gradients</h2>
+    <ul class="list">
+      <li>🔁 <strong>What it establishes.</strong>
+        <ul>
+          <li>An agent can rewrite its own prompt, program, or scaffold and keep the rewrite if a score improves.</li>
+          <li>STOP showed a seed improver improving itself under a meta-utility <a class="cite" href="references.html#ref-zelikman2024">[38]</a>.</li>
+          <li>Promptbreeder evolved mutation prompts and beat chain-of-thought on arithmetic and commonsense suites <a class="cite" href="references.html#ref-fernando2023">[5]</a>.</li>
+          <li>ADAS searched a Turing-complete space of agent programs <a class="cite" href="references.html#ref-hu2024adas">[13]</a>.</li>
+          <li>Gödel Agent edited its own code <a class="cite" href="references.html#ref-yin2024">[36]</a>.</li>
+        </ul>
+      </li>
+      <li>🏆 <strong>The strong form.</strong>
+        <ul>
+          <li>Darwin Gödel Machine is the current reference point: an archive of self-modified agents, open-ended search, SWE-bench 20.0% &rarr; 50.0% and Polyglot 14.2% &rarr; 30.7% <a class="cite" href="references.html#ref-zhang2025">[40]</a>.</li>
+          <li>SICA reports 17% &rarr; 53% on a SWE-bench Verified subset by editing its own tools <a class="cite" href="references.html#ref-robeyns2025">[28]</a>.</li>
+        </ul>
+      </li>
+      <li>⚠️ <strong>What it does not establish.</strong>
+        <ul>
+          <li>Gains are reported on coding benchmarks with executable oracles.</li>
+          <li>Where the oracle is a judgement, the strand becomes much weaker, and the two 2026 papers say so explicitly.</li>
+          <li>RRSI shows unregularised harness self-improvement <em>overfits</em> and needs regularisation to hold out-of-distribution (+6.0 in-distribution, +4.3 across five OOD benchmarks, 30% fewer policy tokens) <a class="cite" href="references.html#ref-xia2026">[34]</a>.</li>
+          <li>The learning-theoretic analysis separates approximation, generalisation, and optimisation error and proves a gap between context harnesses and control harnesses <a class="cite" href="references.html#ref-gan2026">[7]</a>.</li>
+        </ul>
+      </li>
+      <li>🎯 <strong>Implication for us.</strong>
+        The strand supplies the mechanism and the vocabulary (<em>harness</em>, <em>archive</em>, <em>regularisation</em>) and one hard warning: self-modification without a held-out check is the canonical failure, not an edge case.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="strand-b">
+  <div class="strand">
+    <h2>⚙️ 2.2 Strand B &mdash; Self-improvement with gradients</h2>
+    <ul class="list">
+      <li>⚙️ <strong>Mechanism.</strong>
+        <ul>
+          <li>Generate, filter, then train.</li>
+          <li>Self-Rewarding LMs used the model as its own judge in iterative DPO <a class="cite" href="references.html#ref-yuan2024">[37]</a>.</li>
+          <li>rStar-Math ran four rounds of self-evolved deep thinking and lifted Qwen2.5-Math-7B from 58.8 to 90.0 on MATH and Phi3-mini-3.8B from 41.4 to 86.4 <a class="cite" href="references.html#ref-guan2025">[10]</a>.</li>
+          <li>Agent0-VL paired a solver with a tool-using verifier and reported +7.3% average test-time scaling gain under best-of-8 <a class="cite" href="references.html#ref-liu2025a0">[22]</a>.</li>
+        </ul>
+      </li>
+      <li>🧠 <strong>Multimodal frontier.</strong>
+        Kimi K2.5 is the current statement of the joint text&ndash;vision recipe: joint pretraining, zero-vision SFT, joint RL, and agent-swarm orchestration <a class="cite" href="references.html#ref-kimi2026">[18]</a>.
+        This is the capability baseline any &ldquo;RSI agent solves multimodal math&rdquo; claim will be measured against.</li>
+      <li>🚧 <strong>Boundary.</strong>
+        Weight updates need rollouts and a filter that is better than the policy.
+        In the session there is neither, so this strand is context, not method.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="strand-c">
+  <div class="strand">
+    <h2>🛠️ 2.3 Strand C &mdash; Multimodal reasoning with tools</h2>
+    <ul class="list">
+      <li>🛠️ <strong>Tool-integrated math.</strong>
+        <ul>
+          <li>ToRA and MathCoder route computation to Python and report large gains on text math <a class="cite" href="references.html#ref-gou2024">[9]</a>, <a class="cite" href="references.html#ref-wang2024mc">[31]</a>.</li>
+          <li>Visual Sketchpad lets a model draw intermediate diagrams and gains +12.7% on math and +8.6% on vision tasks <a class="cite" href="references.html#ref-hu2024sketch">[14]</a>.</li>
+        </ul>
+      </li>
+      <li>🔍 <strong>Why it matters here.</strong>
+        Every one of these systems externalises a <em>step</em>.
+        The session externalises a <em>page</em>.
+        That is the difference between a system whose intermediate state can be checked and one whose intermediate state is decoration.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="strand-d">
+  <div class="strand">
+    <h2>✅ 2.4 Strand D &mdash; Verification and reward design</h2>
+    <ul class="list">
+      <li>✅ <strong>Process beats outcome.</strong>
+        <ul>
+          <li>PRM800K established step-level supervision and its advantage on the MATH subset <a class="cite" href="references.html#ref-lightman2024">[21]</a>.</li>
+          <li>VisualPRM moved it to multimodal reasoning: an 8B process model gives +5.9 points to a 78B policy across seven benchmarks <a class="cite" href="references.html#ref-wang2025">[32]</a>.</li>
+        </ul>
+      </li>
+      <li>💸 <strong>Cheap verification.</strong>
+        <ul>
+          <li>ThinkPRM reaches better verification than discriminative models with 1% of the labels (+8% GPQA-Diamond, +4.5% LiveCodeBench) <a class="cite" href="references.html#ref-khalifa2025">[17]</a>.</li>
+          <li>Multimodal PRM data-efficiency work reports 10× fewer rollouts at parity <a class="cite" href="references.html#ref-li2026mprm">[19]</a>.</li>
+        </ul>
+      </li>
+      <li>🧾 <strong>Rubrics as reward.</strong>
+        DeltaRubric pairs rubric planning with checklist verification and gains +22.6 (4B) / +18.8 (8B) on VL-RewardBench, explicitly to counter &ldquo;lazy judging&rdquo; <a class="cite" href="references.html#ref-liu2026delta">[23]</a>.
+        This is the closest published instrument to what the session needed: a checklist over a multimodal artifact.</li>
+      <li>🕳️ <strong>The hole.</strong>
+        None of these scores a <em>presentation artifact</em>.
+        They score steps, answers, or preference pairs.
+        A rubric over an artifact is an open slot, and the session is standing in it without a rubric.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="strand-e">
+  <div class="strand">
+    <h2>📊 2.5 Strand E &mdash; Benchmarks, and negative results</h2>
+    <ul class="list">
+      <li>📊 <strong>Coverage.</strong>
+        <ul>
+          <li>MathVista: 6,141 items; GPT-4V 49.9% vs human 60.3% <a class="cite" href="references.html#ref-lu2024">[24]</a>.</li>
+          <li>MATH-Vision: GPT-4V 22.76% <a class="cite" href="references.html#ref-wang2024mv">[30]</a>.</li>
+          <li>OlympiadBench: GPT-4V 17.97% <a class="cite" href="references.html#ref-he2024oly">[12]</a>.</li>
+          <li>MathVerse: 2,612 problems × 6 visual versions <a class="cite" href="references.html#ref-zhang2024mv">[39]</a>.</li>
+          <li>CMMU: Chinese, multi-type <a class="cite" href="references.html#ref-he2024cmmu">[11]</a>.</li>
+          <li>MathNet: 30,676 problems, 47 countries, 17 languages <a class="cite" href="references.html#ref-alshammari2026">[3]</a>.</li>
+          <li>DRAGON: 11,664 diagram instances with required evidence boxes <a class="cite" href="references.html#ref-iyengar2026">[16]</a>.</li>
+          <li>BabyVision: 388 items; best model 49.7 vs adult 94.1 <a class="cite" href="references.html#ref-chen2026">[4]</a>.</li>
+        </ul>
+      </li>
+      <li>🚫 <strong>Negative results that bind us.</strong>
+        <ul>
+          <li>Models cannot self-correct reasoning without external feedback and can degrade <a class="cite" href="references.html#ref-huang2024">[15]</a>.</li>
+          <li>GSM-Symbolic shows up to 65% degradation from an irrelevant clause <a class="cite" href="references.html#ref-mirzadeh2025">[26]</a>.</li>
+          <li>Self-consuming training without fresh data decays <a class="cite" href="references.html#ref-alemohammad2024">[2]</a>.</li>
+          <li>Agents are insensitive to perturbations of their own condensed experience <a class="cite" href="references.html#ref-zhao2026">[41]</a>.</li>
+        </ul>
+      </li>
+      <li>🧭 <strong>Consequence.</strong>
+        The field&rsquo;s own benchmarks have moved from &ldquo;answer&rdquo; to &ldquo;evidence&rdquo; (DRAGON) and from &ldquo;accuracy&rdquo; to &ldquo;robustness under paraphrase&rdquo; (GSM-Symbolic).
+        An artifact-level claim is downstream of both moves and inherits their obligations.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="map">
+  <h2>🗺️ 2.6 The map as a table</h2>
+  <p>🧮 Read the bottom-right cell as the nearest neighbour to the session&rsquo;s ambition, and the top-right cell as where the session actually sits.
+  The novelty is real; the missing instrument is the checklist in the bottom-right cell.</p>
+
+  <table>
+    <thead><tr><th>Updated ↓ / Scored →</th><th>Final answer</th><th>Reasoning step</th><th>Presentation artifact</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Prompt / harness</strong></td>
+        <td>CoT, self-consistency, many-shot ICL <a class="cite" href="references.html#ref-wei2022">[33]</a>, <a class="cite" href="references.html#ref-wang2023">[29]</a>, <a class="cite" href="references.html#ref-agarwal2024">[1]</a></td>
+        <td>STOP, Promptbreeder, ADAS, DGM, RRSI <a class="cite" href="references.html#ref-zelikman2024">[38]</a>, <a class="cite" href="references.html#ref-fernando2023">[5]</a>, <a class="cite" href="references.html#ref-hu2024adas">[13]</a>, <a class="cite" href="references.html#ref-zhang2025">[40]</a>, <a class="cite" href="references.html#ref-xia2026">[34]</a></td>
+        <td class="hl">this session &mdash; no published counterpart</td></tr>
+      <tr><td><strong>Weights</strong></td>
+        <td>rStar-Math, Self-Rewarding LMs <a class="cite" href="references.html#ref-guan2025">[10]</a>, <a class="cite" href="references.html#ref-yuan2024">[37]</a></td>
+        <td>PRM800K, VisualPRM, ThinkPRM, MPRM <a class="cite" href="references.html#ref-lightman2024">[21]</a>, <a class="cite" href="references.html#ref-wang2025">[32]</a>, <a class="cite" href="references.html#ref-khalifa2025">[17]</a>, <a class="cite" href="references.html#ref-li2026mprm">[19]</a></td>
+        <td>&mdash;</td></tr>
+      <tr><td><strong>Evidence / output contract</strong></td>
+        <td>MathVista, MATH-V, OlympiadBench, MathVerse, MathNet <a class="cite" href="references.html#ref-lu2024">[24]</a>, <a class="cite" href="references.html#ref-wang2024mv">[30]</a>, <a class="cite" href="references.html#ref-he2024oly">[12]</a>, <a class="cite" href="references.html#ref-zhang2024mv">[39]</a>, <a class="cite" href="references.html#ref-alshammari2026">[3]</a></td>
+        <td>DRAGON evidence boxes <a class="cite" href="references.html#ref-iyengar2026">[16]</a></td>
+        <td>DeltaRubric checklists <a class="cite" href="references.html#ref-liu2026delta">[23]</a></td></tr>
+    </tbody>
+  </table>
+
+  <p class="small">➡️ Next: <a href="benchmarks.html">what the benchmarks actually measure</a>, and the reward ladder the session sits on.</p>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+</body>
+</html>
