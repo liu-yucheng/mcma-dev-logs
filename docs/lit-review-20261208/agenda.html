@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Six falsification experiments with kill criteria, predictions stated in advance, three defensible reframings, and the threats to this review.">
+<title>MCMA &mdash; Literature Review &middot; Falsification Agenda and Reframing</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.cite { color: var(--accent); text-decoration: none; font-size: .82em; }
+.cite:hover { text-decoration: underline; }
+.card h3 { margin-top: 0; }
+.list { margin: 10px 0 10px 22px; }
+.list li { margin: 7px 0; }
+.list ul, .list ol { margin: 6px 0 6px 20px; }
+.list ul li, .list ol li { margin: 4px 0; }
+.exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+.exp { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+.exp .eh { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.exp .eid { font-weight: 800; color: var(--accent); }
+.exp h3 { margin: 4px 0; font-size: 1.05rem; }
+.exp .cost { margin-left: auto; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: #eef1f5; border-radius: 999px; padding: 2px 10px; }
+.reframe { border-left: 5px solid var(--line); border-radius: 8px; padding: 12px 18px; margin: 12px 0; background: #fff; }
+.reframe.a { border-left-color: var(--warn); }
+.reframe.b { border-left-color: #b8860b; }
+.reframe.c { border-left-color: #2f6f4f; background: #eef8f1; }
+.reframe .rh { font-weight: 700; }
+@media (max-width: 760px) { .exp-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Literature Review &mdash; Chapter 5</div>
+    <h1>Falsification Agenda and Reframing</h1>
+    <p class="lede">🧪 Six experiments, ordered by cost, each one a command or a batch the framework already supports.
+    Each has a kill criterion, because an experiment without one is a demonstration.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Literature review home" aria-label="Literature review home">&#8962;</a>
+    <a href="index.html">Overview</a>
+    <a href="rule.html">The Rule</a>
+    <a href="loop.html">The Loop</a>
+    <a href="field.html">The Field</a>
+    <a href="benchmarks.html">Benchmarks</a>
+    <a href="claims.html">Claims</a>
+    <a href="agenda.html" aria-current="page">Agenda</a>
+    <a href="references.html">References</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="experiments">
+  <h2>🧪 7. Six experiments with kill criteria</h2>
+  <div class="exp-grid">
+    <div class="exp">
+      <div class="eh"><span class="eid">E1</span><h3>Held-out batch</h3><span class="cost">cheap</span></div>
+      <ul class="list">
+        <li><b>Design.</b> <code>/mcma_test</code> over the eight items, <code>problem.png</code> only, specification frozen.</li>
+        <li><b>Metric.</b> Per-item correctness; checklist pass rate; page similarity, reported separately.</li>
+        <li><b>Kill.</b> Correctness at or below the original 232-line prompt on the same eight.</li>
+      </ul>
+    </div>
+    <div class="exp">
+      <div class="eh"><span class="eid">E2</span><h3>Presentation ablation</h3><span class="cost">cheap</span></div>
+      <ul class="list">
+        <li><b>Design.</b> Two specifications: presentation-only rules removed, solution rules kept. Same eight items.</li>
+        <li><b>Metric.</b> Similarity and correctness, reported as a pair.</li>
+        <li><b>Kill.</b> Similarity falls while correctness holds &mdash; the presentation rules were never load-bearing.</li>
+      </ul>
+    </div>
+    <div class="exp">
+      <div class="eh"><span class="eid">E3</span><h3>Pairs and noise floor</h3><span class="cost">medium</span></div>
+      <ul class="list">
+        <li><b>Design.</b> Re-run ten training problems twice at one parameters version, so each <code>problemKey@version</code> cell holds two readings.</li>
+        <li><b>Metric.</b> Pooled standard deviation; the resulting verdict.</li>
+        <li><b>Kill.</b> A floor above 0.04 &mdash; then the effect needs &ge;20 pairs to be visible, and the current corpus cannot pay for it.</li>
+      </ul>
+    </div>
+    <div class="exp">
+      <div class="eh"><span class="eid">E4</span><h3>Paraphrase robustness</h3><span class="cost">medium</span></div>
+      <ul class="list">
+        <li><b>Design.</b> Re-render ten problems with new numbers and an irrelevant clause, per GSM-Symbolic <a class="cite" href="references.html#ref-mirzadeh2025">[26]</a>.</li>
+        <li><b>Metric.</b> Drop in pass rate against the original renderings.</li>
+        <li><b>Kill.</b> Drop above 30 % &mdash; the specification memorised items, not methods.</li>
+      </ul>
+    </div>
+    <div class="exp">
+      <div class="eh"><span class="eid">E5</span><h3>Recall baseline</h3><span class="cost">cheap</span></div>
+      <ul class="list">
+        <li><b>Design.</b> Hide the specification; ask the model to reproduce a canonical page from memory, twice.</li>
+        <li><b>Metric.</b> Similarity of the recalled page to the canonical one.</li>
+        <li><b>Kill.</b> Recall similarity above 0.8 &mdash; the &ldquo;learning&rdquo; is retrieval <a class="cite" href="references.html#ref-xu2024">[35]</a>.</li>
+      </ul>
+    </div>
+    <div class="exp">
+      <div class="eh"><span class="eid">E6</span><h3>Judge independence</h3><span class="cost">medium</span></div>
+      <ul class="list">
+        <li><b>Design.</b> Re-score twelve pages with a different model family and one human rater.</li>
+        <li><b>Metric.</b> Inter-rater agreement, quadratic-weighted &kappa;.</li>
+        <li><b>Kill.</b> &kappa; below 0.6 &mdash; the original reward was noise <a class="cite" href="references.html#ref-khalifa2025">[17]</a>, <a class="cite" href="references.html#ref-wang2025">[32]</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="predictions">
+  <h2>🔮 7.1 Predictions, stated in advance</h2>
+  <ul class="list">
+    <li>📉 <strong>P1.</strong> E1 shows a correctness delta below 5 points, because 90 % of training items come from two families and the test set is drawn from the same textbook <a class="cite" href="references.html#ref-xia2026">[34]</a>.</li>
+    <li>🎨 <strong>P2.</strong> E2 shows similarity winning while correctness moves by less than the noise floor &mdash; the shape a page proxy predicts <a class="cite" href="references.html#ref-gao2023">[8]</a>.</li>
+    <li>📊 <strong>P3.</strong> E3 returns a floor at or above the 0.02 policy value, so a 5-point effect needs ten or more pairs to clear it.
+      That is the honest cost of the claim.</li>
+    <li>📏 <strong>P4.</strong> E1 with a 60 KB specification and with an 8 KB distillation of it differ by less than the noise floor, because the maturity term saturated long before 60 KB.</li>
+  </ul>
+
+  <h3>🔓 7.2 What would change my mind</h3>
+  <ul class="list">
+    <li>✅ A held-out delta above 10 points with a tight interval.
+      Then C1 and C5 flip, and the project&rsquo;s central claim stands with a smaller scope.</li>
+    <li>✅ A recall baseline near zero and a numeric gain.
+      Then the pipeline is doing real work on real mathematics, and the presentation critique becomes secondary.</li>
+    <li>✅ A learner study with a positive near-transfer effect.
+      Then the tutoring claim is earned independently of the solving claim, which is the honest way to have both.</li>
+  </ul>
+</section>
+
+<section id="reframe">
+  <h2>🧭 8. Reframing</h2>
+  <p>🗣️ Three sentences are available to the project.
+  They differ only in what they claim to have measured, and they cost very different amounts to defend.</p>
+
+  <div class="reframe a">
+    <p><span class="rh">🅰️ &ldquo;An RSI agent learns multimodal advanced math from a handful of demonstrations.&rdquo;</span>
+    The hardest to defend: it needs few-shot effects, held-out transfer, and a variance estimate, and the artifacts support none of the three.</p>
+  </div>
+  <div class="reframe b">
+    <p><span class="rh">🅱️ &ldquo;A prompt-distillation loop turns forty worked exercises into a 60 KB solution specification that reproduces a house style.&rdquo;</span>
+    Defensible today, with the forty byte-identical checkpoints as evidence.
+    It is a smaller claim and it is true.</p>
+  </div>
+  <div class="reframe c">
+    <p><span class="rh">🅲 &ldquo;A training loop with a loss, a gradient, a held-out split, and a rollback rule can be pointed at agent artifacts &mdash; and the first thing it reveals is that the artifact reward was measuring the page.&rdquo;</span>
+    The most interesting of the three, and the only one that needs the framework read as the contribution rather than as plumbing <a class="cite" href="references.html#ref-ren2026">[27]</a>, <a class="cite" href="references.html#ref-gan2026">[7]</a>.</p>
+  </div>
+
+  <div class="card">
+    <p><strong>🎯 My recommendation is 🅲 with 🅱 as the product sentence.</strong>
+    🅲 is novel in the corpus: the harness-RSI papers report a benchmark score, the process-reward papers report a step-level accuracy, and nobody reports a three-level loss with a maturity prior and a validation gate over agent artifacts.
+    🅱 keeps the artifact honest while 🅲 carries the method.</p>
+    <p><strong>📄 What the paper would then contain.</strong>
+    A loop specification, a loss with named blind spots, an eight-item holdout that fails or passes cleanly, and one negative result &mdash; that a page proxy saturates into palette conformance.
+    The negative result is publishable and it is already in hand.</p>
+  </div>
+</section>
+
+<section id="threats">
+  <h2>⚠️ 9. Threats to this review</h2>
+  <ul class="list">
+    <li>📄 <strong>Artifacts, not transcripts.</strong>
+      I read the workspace, the dataset, and the source.
+      I did not read a session transcript, so the sequence of edits that produced the specification is inferred from its final state.
+      The inference is strong &mdash; the document states its own priorities &mdash; but it is an inference.</li>
+    <li>⚙️ <strong>Framework at the seed.</strong>
+      The framework was read at <code>configs_ro/v0</code> and <code>configs_rw/v0</code>.
+      A live app data root would carry evolved prompts and a loss history; none was in the workspace, so the loss numbers quoted here are the seed policy values.</li>
+    <li>🔢 <strong>Eight is small.</strong>
+      The held-out set supports a coarse verdict, not a confidence interval worth quoting.
+      A one-item swing is 12.5 points, which is why E1 should report per-item outcomes rather than one rate.</li>
+    <li>👁️ <strong>My page reading is not a measurement.</strong>
+      Where I claim the attempts show bookkeeping rather than perception errors, that is a reader&rsquo;s judgment over sample pages.
+      C6 names the experiment that would replace it.</li>
+    <li>📚 <strong>Corpus skew.</strong>
+      Fifteen of the 41 papers concern harness or prompt self-improvement, seven concern multimodal benchmarks, five concern process rewards.
+      A different corpus would weight the failure modes differently; the claims that survive are the ones grounded in the framework&rsquo;s own numbers.</li>
+  </ul>
+
+  <p class="small">📚 All 41 numbered entries are on the <a href="references.html">References</a> page.
+  The full corpus is in <code>.raw_data/lit-review-20261208/refs/</code>.</p>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+</body>
+</html>

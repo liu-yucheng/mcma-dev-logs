@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prompt training for calculus plotting, 2026-12-08. DeepSeek V4.1 Flash 1017 turned a 232-line instruction into a 1,147-line instruction on 40 canonical solution pages, then passed a blind test on 8 unseen problems, including four problems from the 2026-11-24 test split.">
+<title>DSH 2026-12-08 &mdash; Overview</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.chapter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; }
+.chapter-card { display: block; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; text-decoration: none; color: var(--ink); }
+.chapter-card:hover { border-color: var(--accent); background: #eef4fc; }
+.chapter-card .ico { font-size: 1.5rem; }
+.chapter-card h3 { margin: 6px 0 4px; font-size: 1.05rem; }
+.chapter-card p { margin: 0; font-size: .9rem; color: var(--muted); }
+.stat-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.stat-win { background: #eaf6ee; border-color: #b9dcc4; }
+.stat-win .num { color: #2f6f4f; }
+.stat-fig { background: #f2eefb; border-color: #d6cdec; }
+.stat-fig .num { color: #4c3a7a; }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 18px 0; }
+.recipe { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; }
+.recipe.ok { border-left: 5px solid #2f6f4f; }
+.recipe.mid { border-left: 5px solid #e8a33d; }
+.recipe h3 { margin: 0 0 6px; font-size: 1rem; }
+.recipe .meta { font-size: .86rem; color: var(--muted); margin: 0; }
+.recipe .big { font-size: 1.35rem; font-weight: 700; }
+.hero { margin: 22px 0; }
+.hero img { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+.hero figcaption { font-size: .84rem; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Experiment Report &middot; 2026-12-08</div>
+    <h1>&#127891; Teaching an Agent to Draw Its Math</h1>
+    <p class="lede">&#129302; DeepSeek V4.1 Flash 1017 trained a plotting instruction on 40 canonical solution pages. &#128220; The instruction grew from 232 lines to 1,147 lines, all from human feedback on figure quality. &#127912; It now carries a full Figure Program: five archetypes, measured colors, camera rules, depth cues, and a projection for every solid. &#9989; On 8 unseen problems the blind test matched the canonical answer on every case that this log can check, including four problems from the 2026-11-24 test split. &#9889; The run was very fast, and the operator rated the graphics satisfactory.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Dev log home" aria-label="Dev log home">&#8962;</a>
+    <a href="index.html" aria-current="page">&#128300; Overview</a>
+    <a href="agents.html">&#128736; Harness</a>
+    <a href="prompt-diff.html">&#128256; Prompt Diff</a>
+    <a href="briefing.html">&#128202; Results Briefing</a>
+    <a href="explorer.html">&#128269; Results Explorer</a>
+    <a href="plans.html">&#128506; Future Plans</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="answer">
+  <h2>&#9889; Short answer</h2>
+  <p>&#9989; <strong>The training worked.</strong> The operator started from a 232-line instruction and refined it, one human note at a time, into a 1,147-line instruction. The new text is not a list of problems. It is a reusable drawing manual.</p>
+  <p>&#127912; <strong>The new part is visual.</strong> The trained prompt adds a Figure Program, a Page Shell, and a Reference Plotting Module. It tells the agent which panels an exercise needs, which ink to use, where the camera sits, and how to check the result before it embeds a figure. See <a href="prompt-diff.html">Prompt Diff</a> for the shape of the change.</p>
+  <p>&#129514; <strong>The blind test is small but sharp.</strong> Eight problems were unseen. Four of them are problems from the 2026-11-24 test split. On those four, the new pages give the canonical values, and 15.7.23 now gives &pi;/4 &minus; 1/3 instead of the old wrong 1/3.</p>
+  <p>&#9889; <strong>The speed is the headline from the operator.</strong> The agent ran at very high speed and throughput. The graphics were satisfactory. This log records what changed, where to inspect it, and what is still unmeasured.</p>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="num">40</div><div class="lbl">&#129302; Training problems solved blind</div></div>
+    <div class="stat"><div class="num">8</div><div class="lbl">&#129514; Unseen test problems</div></div>
+    <div class="stat"><div class="num">1,147</div><div class="lbl">&#128220; Instruction lines (v0 had 232)</div></div>
+    <div class="stat stat-fig"><div class="num">49</div><div class="lbl">&#127912; Generated figures in both workspaces</div></div>
+    <div class="stat"><div class="num">48</div><div class="lbl">&#128196; Self-contained solution pages</div></div>
+    <div class="stat stat-win"><div class="num">4 / 4</div><div class="lbl">&#9989; 2026-11-24 test problems now correct</div></div>
+  </div>
+
+  <div class="recipe-grid">
+    <div class="recipe ok">
+      <h3>&#9989; Training &mdash; 40 pages</h3>
+      <p class="big">Prompt raw &rarr; tuned</p>
+      <p class="meta">&#128187; DSH workspace <code>dsh-workspace-20261208-1</code>. &#129302; 40 problems, 41 figures, 41 figure scripts, 39 step scripts. &#128203; Human feedback on the figures, not a numeric loss. &#127912; The Figure Program is the product.</p>
+    </div>
+    <div class="recipe mid">
+      <h3>&#127919; Test &mdash; 8 pages</h3>
+      <p class="big">Blind, no feedback</p>
+      <p class="meta">&#128187; DSH workspace <code>dsh-workspace-20261208-2</code>. &#129514; 8 unseen problems, 8 figures, 8 step scripts. &#9989; 4 of 4 test-split problems match the canonical values. &#128200; The operator rated the graphics satisfactory.</p>
+    </div>
+  </div>
+
+  <p class="small">&#128204; This run does not report a rubric loss. The manual remarks describe iterative human feedback on <em>math plot visual quality</em>. That is the training signal. The explorer holds every page, so a reader can compare each test page with its canonical scan and judge the figure quality directly.</p>
+</section>
+
+<section id="finding">
+  <h2>&#128161; Main finding</h2>
+  <p>&#128295; <strong>The instruction is the model that was trained.</strong> The model weights did not change. The prompt did. Each revision added a rule about a defect the operator saw in a training figure.</p>
+  <ul>
+    <li>&#128220; <strong>What grew.</strong> The original prompt names the role, the task, the styles, and the solution procedure. The trained prompt adds three long blocks.
+      <ul>
+        <li>&#127912; <strong>Figure Program.</strong> The archetypes, panel layouts, measured tokens, camera, depth cues, projection rule, forbidden choices, and verification list.</li>
+        <li>&#128196; <strong>Page Shell.</strong> The breadcrumb, the exercise card, the tab strip, and the solution card, with fixed sizes and colors.</li>
+        <li>&#129518; <strong>Reference Plotting Module.</strong> A copy-ready Python module that carries the colors, the gradient, the projection helper, and the layout check.</li>
+      </ul>
+    </li>
+    <li>&#127919; <strong>What stayed out.</strong> Neither version holds problem-specific information. The rules are general. The same file ran on all 40 training problems and all 8 test problems.</li>
+    <li>&#128200; <strong>Why the figure program matters.</strong> A reader looks at the figure first and at the prose second. The training therefore spends most of its new length on figure rules.
+      <ul>
+        <li>&#128204; One sentence gives one panel. No panel may answer a question that the prose does not ask.</li>
+        <li>&#128204; A 3D panel gets at least one 2D projection, so the reader can read a bound off the flat picture.</li>
+        <li>&#128204; One color marks one object across the whole figure, so the body and its projection agree.</li>
+      </ul>
+    </li>
+    <li>&#128161; <strong>Why the test matters.</strong> The test set was chosen to include four problems from the last log&rsquo;s test split. This turns a general claim into a check.
+      <ul>
+        <li>&#9989; <strong>15.7.18</strong> &rarr; 27/8.</li>
+        <li>&#9989; <strong>15.7.23</strong> &rarr; &pi;/4 &minus; 1/3 &asymp; 0.4521. The 2026-11-24 page gave 1/3.</li>
+        <li>&#9989; <strong>15.7.32</strong> &rarr; six orders and volume 2/3.</li>
+        <li>&#9989; <strong>15.7.40</strong> &rarr; mass 16/5, centre (5/14, 0, 2/7).</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section id="changed">
+  <h2>&#128260; What changed since the last log</h2>
+  <table>
+    <tbody>
+      <tr><th>&#128203; Scope</th><td>The 2026-11-24 log trained a prompt with a recursive self-improvement plugin and a rubric loss. This log trains the prompt with a human in the loop and a figure checklist.</td></tr>
+      <tr><th>&#127919; Goal</th><td>The last log asked whether a learned plot style transfers to another model. This log asks whether a human can write a plotting manual that a fast model follows on unseen problems.</td></tr>
+      <tr><th>&#129302; Harness</th><td>A DSH workspace with a small Python toolkit: <code>figkit.py</code>, <code>make_page.py</code>, <code>shot.py</code>, <code>audit.py</code>, and a contact sheet builder.</td></tr>
+      <tr><th>&#128220; Prompt</th><td>The raw prompt is 232 lines and 11,943 characters. The tuned prompt is 1,147 lines and 59,942 characters. The growth is about 5&times;.</td></tr>
+      <tr><th>&#129504; Model</th><td>DeepSeek V4.1 Flash 1017 for both the training workspace and the test workspace.</td></tr>
+      <tr><th>&#128451; Data</th><td>40 training problems and 8 test problems from Stewart 12.6, 15.7, 15.8, and 15.9. The canonical scans sit in <code>mcma-dataset-20261208-1/</code>.</td></tr>
+      <tr><th>&#127942; Continuity</th><td>The test set includes 15.7.18, 15.7.23, 15.7.32, and 15.7.40. All four are from the 2026-11-24 test split; 15.7.23 was that log&rsquo;s one math failure.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="chapters">
+  <h2>&#128218; Chapters</h2>
+  <div class="chapter-grid">
+    <a class="chapter-card" href="agents.html">
+      <div class="ico">&#128736;</div>
+      <h3>Harness and Training</h3>
+      <p>The DSH workspace, the blind-test rule, the human feedback loop, the prompt diff, and the Figure Program that the training produced.</p>
+    </a>
+    <a class="chapter-card" href="prompt-diff.html">
+      <div class="ico">&#128256;</div>
+      <h3>Prompt Diff</h3>
+      <p>How 232 lines became 1,147: the 82 percent that is visual, the 41 lines that were cut, the blind-test change, and the new blocks.</p>
+    </a>
+    <a class="chapter-card" href="briefing.html">
+      <div class="ico">&#128202;</div>
+      <h3>Results Briefing</h3>
+      <p>The 40 training pages, the 8 test pages, the panel layouts, the figure galleries, and the four 2026-11-24 test problems that now match the canonical values.</p>
+    </a>
+    <a class="chapter-card" href="explorer.html">
+      <div class="ico">&#128269;</div>
+      <h3>Results Explorer</h3>
+      <p>A 2-pane file explorer. Open a training page beside a test page, read the scripts, the figures, the two prompts, and the toolkit.</p>
+    </a>
+    <a class="chapter-card" href="plans.html">
+      <div class="ico">&#128506;</div>
+      <h3>Future Plans</h3>
+      <p>Make the figure score explicit, automate the feedback loop, grow the blind test, and carry the learned manual to a second model.</p>
+    </a>
+  </div>
+</section>
+
+<section id="scope">
+  <h2>&#128300; Scope</h2>
+  <table>
+    <tbody>
+      <tr><th>&#128218; Problems</th><td>48 exercises from Stewart, <em>Calculus: Early Transcendentals</em>: 40 training and 8 testing. The sections are 12.6 Cylinders and Quadric Surfaces, 15.7 Triple Integrals, 15.8 Triple Integrals in Cylindrical Coordinates, and 15.9 Triple Integrals in Spherical Coordinates.</td></tr>
+      <tr><th>&#129514; Sessions</th><td>Training session <code>session-84724e08-3c32-4a2e-b3be-250995423ba9</code>. Testing session <code>session-f2cbebbc-c58a-4557-bf63-8798039398b7</code>.</td></tr>
+      <tr><th>&#129302; Model</th><td>DeepSeek V4.1 Flash 1017. The operator reports very high agent speed and throughput.</td></tr>
+      <tr><th>&#128196; Output</th><td>One self-contained <code>attempt.html</code> per problem. KaTeX, Cambria, XITS, and every image are inline, so a page needs no network.</td></tr>
+      <tr><th>&#127912; Figures</th><td>41 figures in the training workspace and 8 in the test workspace. They are matplotlib PNGs in the house style.</td></tr>
+      <tr><th>&#129518; Scripts</th><td>41 figure scripts and 39 step scripts in training; 8 figure scripts and 8 step scripts in testing. The training page 12.6.13 needs no step script, and 15.9.45 draws two figures.</td></tr>
+      <tr><th>&#128203; Canonical set</th><td>40 problem scans and 40 reference solution scans for training; 8 and 8 for testing, in <code>mcma-dataset-20261208-1/</code>.</td></tr>
+      <tr><th>&#128193; Data</th><td><code>.raw_data/dev-logs-20261208/</code></td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; The training pages are blind. The toolkit brief marks <code>solution.png</code> as the answer key and forbids the agent to open it. The operator compares the finished page with the key after the fact. The explorer keeps the key beside the page, so a reader can repeat that comparison.</p>
+</section>
+
+<section id="hero">
+  <h2>&#128444; The run at a glance</h2>
+  <figure class="hero">
+    <img src="assets/briefing/contact-sheet.png" alt="A contact sheet of the 40 training solution pages, each with a breadcrumb, an exercise card, a solution card, and one or more figures.">
+    <figcaption>&#128203; Forty training pages in one sheet. Every page uses the same shell and the same ink. The figure changes with the exercise family: a surface sketch, a trace diagram, a plane region, a solid, or a CAS panel. Click <a href="briefing.html">Results Briefing</a> for the full-size views.</figcaption>
+  </figure>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+</body>
+</html>

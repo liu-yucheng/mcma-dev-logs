@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#128203; Agent brief</title>
+<style>
+body { margin: 0; background: #f9f9f9; color: #1c2128; font-family: Cambria, Georgia, serif; line-height: 1.6; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 30px 60px; background: #fff; }
+h1 { font-size: 1.55rem; margin: 0 0 6px; }
+h2 { font-size: 1.18rem; margin: 28px 0 10px; border-bottom: 2px solid #0f52b0; padding-bottom: 4px; }
+.small { color: #59626f; font-size: .88rem; }
+img { max-width: 100%; height: auto; display: block; border: 1px solid #e2e6ec; border-radius: 6px; }
+pre { background: #0f1a24; color: #d7e4f0; padding: 14px 16px; border-radius: 8px; overflow: auto; font-size: .82rem; line-height: 1.45; font-family: "Cascadia Mono", Consolas, monospace; }
+code { font-family: "Cascadia Mono", Consolas, monospace; }
+.doc h2 { border-bottom: 1px solid #e2e6ec; }
+.doc table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 12px 0; }
+.doc th, .doc td { border: 1px solid #e2e6ec; padding: 6px 8px; text-align: left; vertical-align: top; }
+.doc th { background: #f6f8fa; }
+.doc blockquote { border-left: 4px solid #e2e6ec; margin: 12px 0; padding: 4px 14px; color: #59626f; }
+</style>
+</head>
+<body class="leaf">
+<main>
+<p class="small">The per-directory pipeline that the training harness gave the tutor, including the blind-test rule on solution.png.</p><div class="doc"><h1>Build one solution page per exercise directory</h1>
+<p>Working directory: the workspace root (the folder that holds <code>calculus-*/</code> and <code>toolkit/</code>).</p>
+<h2>Hard rule</h2>
+<p>Never open <code>solution.png</code>. It is the answer key and this run is a blind test.
+Read only <code>problem.png</code> (and <code>prompt-draft.md</code>).</p>
+<h2>Pipeline per directory</h2>
+<ol>
+<li>Read <code>problem.png</code> with the image reader. Note the breadcrumb words on top:
+   <code>Home &gt; &lt;book&gt; &gt; &lt;section&gt; &gt; Exercise: &lt;n&gt;</code>.</li>
+<li>Read <code>toolkit/prompt-draft.md</code> and follow it. It is the full task prompt.</li>
+<li>Create <code>&lt;dir&gt;/attempt/</code>.</li>
+<li>Solve the exercise. Verify the decisive step with a Python script
+   <code>&lt;dir&gt;/attempt/part1_step1.py</code> (sympy or numpy).</li>
+<li>Draw the panels that the panel layout table requires, with
+   <code>&lt;dir&gt;/attempt/part1_figure1.py</code> (and <code>part1_figure2.py</code> when the table asks for
+   several panels in one image). Import the shared style kit:
+   <code>sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "toolkit"))</code> then
+   <code>import figkit</code>. Use only its helpers (<code>style</code>, <code>empty_3d</code>, <code>axes_3d</code>, <code>surface</code>,
+   <code>wireframe</code>, <code>curve</code>, <code>plane</code>, <code>note</code>, <code>point</code>, <code>region_2d</code>, <code>axes_2d</code>, <code>save</code>).
+   Save the PNG next to the script.</li>
+<li>Write <code>&lt;dir&gt;/content.py</code> with <code>TITLE</code>, <code>CRUMBS_HTML</code>, <code>PROBLEM_HTML</code>, <code>SOLUTION_HTML</code>,
+   <code>FIGURE</code> (path relative to the directory or None), <code>FIGURE_CLASS</code>
+   (<code>figure</code> = 420 px, <code>figure small</code> = 340 px, <code>figure wide</code> = 600 px).</li>
+<li>Build the page: <code>python toolkit/make_page.py &lt;dir&gt;</code>.</li>
+<li>Screenshot and look at it:
+   <code>python toolkit/shot.py &lt;dir&gt;/attempt.html .shots/&lt;dir&gt;.png 1000 900</code>.
+   Compare with the style rules, fix the figure or the prose, rebuild.</li>
+</ol>
+<h2>Content rules</h2>
+<ul>
+<li>Statement block: transcribe the exercise text and its displayed math, exactly as in the image.
+  Keep source oddities (for example a literal <code>{\bf ...}</code> leak) only when the image shows them.</li>
+<li>Solution: 3 to 6 short paragraphs, each one sentence or two, textbook voice
+  ("The traces ... are ...", "Thus, ...", "Using polar coordinates ..., we get").
+  No headings, no bullets, no "Step 1", no "we can see that we need to".</li>
+<li>Every display equation is centred on its own line in the HTML as
+  <code>&lt;div class="display"&gt;$$...$$&lt;/div&gt;</code>.</li>
+<li>Answer only what the exercise asks. "Sketch" means sketch, not "compute the volume".</li>
+<li>Use raw strings for every Python literal that holds LaTeX.</li>
+</ul>
+<h2>Figure rules (summary, the prompt has the details)</h2>
+<ul>
+<li>One exercise family, one panel layout: single surface = 1 panel; projection + solid = 2 panels
+  (2D left 40 %, 3D right); iterated integral sketch = 3 panels; six orders = 1 3D on top plus a row
+  of three 2D projections; CAS exercise = 1 boxed CAS panel.</li>
+<li>White canvas, no grid, no ticks in 3D, no title, no legend, no colormap.</li>
+<li>Blue translucent surface <code>#4d5fc0</code> with <code>#1e2a72</code> mesh; gray wireframe <code>#9c9c9c</code> for trace diagrams;
+  traces red <code>#cc2222</code>, blue <code>#1f4fd8</code>, teal <code>#1f8f6f</code>; 2D region <code>#f7c9a0</code> with <code>#e08a2e</code> border.</li>
+<li>Black thin axes with small arrow heads and italic labels placed with the projected-tip offsets.</li>
+<li>The figure must fit its sentence. No decorative panels.</li>
+</ul>
+<h2>Report</h2>
+<p>Return one line per directory: <code>&lt;dir&gt; | panels | one-line description | any doubt</code>.</p></div>
+</main>
+</body>
+</html>
