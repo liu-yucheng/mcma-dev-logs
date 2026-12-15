@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two loops share the project: the artifact loop that grew a specification and the framework loop with a loss, a validation split, and a rollback rule. This page reads them together.">
+<title>MCMA &mdash; Literature Review &middot; The Loop and Its Framework</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.cite { color: var(--accent); text-decoration: none; font-size: .82em; }
+.cite:hover { text-decoration: underline; }
+.card h3 { margin-top: 0; }
+.list { margin: 12px 0 12px 22px; }
+.list li { margin: 8px 0; }
+.list ul, .list ol { margin: 6px 0 6px 20px; }
+.list ul li, .list ol li { margin: 4px 0; }
+.stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 20px 0; }
+.stage { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px; font-size: .88rem; }
+.stage .sn { font-weight: 700; color: var(--accent); }
+.stage.reward { background: #eef4fc; border-color: #b9d8f1; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.chip { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600; }
+.chip.ok { background: #e1f2e6; color: #2f6f4f; }
+.chip.no { background: #fbe4de; color: var(--warn); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+@media (max-width: 760px) { .stages { grid-template-columns: 1fr 1fr; } .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Literature Review &mdash; Chapter 1</div>
+    <h1>The Loop and Its Framework</h1>
+    <p class="lede">🔁 Two loops share this project.
+    The artifacts show one: a specification that grew while forty pages were drawn.
+    The source shows the other: a training loop with parameters versions, a loss, a gradient, a validation split, and a rollback.
+    Reading them together turns a verdict of &ldquo;no holdout&rdquo; into the more useful &ldquo;holdout defined, never run&rdquo;.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Literature review home" aria-label="Literature review home">&#8962;</a>
+    <a href="index.html">Overview</a>
+    <a href="rule.html">The Rule</a>
+    <a href="loop.html" aria-current="page">The Loop</a>
+    <a href="field.html">The Field</a>
+    <a href="benchmarks.html">Benchmarks</a>
+    <a href="claims.html">Claims</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="references.html">References</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="inventory">
+  <h2>📦 1.1 What the workspace holds</h2>
+  <p>🔍 Everything below is counted from <code>dsh-workspace-20261208-1</code> and <code>mcma-dataset-20261208-1</code>, not inferred from the prompt.</p>
+
+  <table>
+    <thead><tr><th>Object</th><th>Count · size</th><th>Identity</th><th>What it establishes</th></tr></thead>
+    <tbody>
+      <tr><td>🗂️ Item folders</td><td>40</td><td>20 × 12.6, 16 × 15.7, 2 × 15.8, 2 × 15.9</td><td>90 % of items sit in two families</td></tr>
+      <tr><td>📝 Original prompt</td><td>232 lines · 11,943 B</td><td><code>75d8e36…</code> × 40</td><td>One baseline specification</td></tr>
+      <tr><td>📄 Trained prompt</td><td>1,147 lines · 59,948 B</td><td><code>a2d3cb6…</code> × 40</td><td>One checkpoint, applied unchanged</td></tr>
+      <tr><td>🖼️ Attempts</td><td>40 pages · median 825 KB</td><td>one per item, no repeats</td><td>Test-time samples of one policy</td></tr>
+      <tr><td>🧮 Verification code</td><td>40 scripts</td><td><code>attempt/part1_step1.py</code>, sympy or numpy</td><td>Decisive steps were computed</td></tr>
+      <tr><td>📈 Figures</td><td>40 × <code>part1_figure1.png</code></td><td><code>figkit</code>, 28 KB</td><td>Drawing was programmatic, not prompted</td></tr>
+      <tr><td>🧊 Held-out items</td><td>8</td><td>0 attempts</td><td>The measurement that did not happen</td></tr>
+    </tbody>
+  </table>
+
+  <p>🕶️ The generation protocol is blind in the direction that matters for honesty and open in the direction that matters for measurement.
+  <code>toolkit/AGENT_BRIEF.md</code> states the first half plainly:</p>
+
+  <blockquote class="boxed-note">&ldquo;Never open <code>solution.png</code>.
+  It is the answer key and this run is a blind test.
+  Read only <code>problem.png</code>.&rdquo;</blockquote>
+
+  <ul class="list">
+    <li>🙈 <strong>Generation is blind.</strong> Each attempt was produced without the answer key.</li>
+    <li>👁️ <strong>Training is not.</strong> The specification was grown by comparing attempts against that same key, page by page, for forty items.</li>
+    <li>⚖️ <strong>That is a legitimate design.</strong> It is how a reference page can serve as a reward.</li>
+    <li>🕳️ <strong>But it isolates the risk in one place.</strong> The eight unopened items are the only place where generation and training are separated, and they are the eight that were left alone.</li>
+  </ul>
+
+  <h3>🔬 The pipeline as recorded</h3>
+  <div class="stages">
+    <div class="stage"><span class="sn">1 · Capture</span><br>problem &rarr; PNG<br>pixels only</div>
+    <div class="stage"><span class="sn">2 · Intake</span><br>statement, givens<br>target</div>
+    <div class="stage"><span class="sn">3 · Author</span><br>LaTeX · Python<br>figures · HTML</div>
+    <div class="stage reward"><span class="sn">4 · Compare</span><br>visual diff<br>= the reward</div>
+    <div class="stage"><span class="sn">5 · Patch</span><br>append a rule<br>to the spec</div>
+  </div>
+  <p>🔁 The only edge back into the policy is a visual comparison with a published page.
+  Correctness is computed in stage 3 but never enters the objective.</p>
+  <div class="chips">
+    <span class="chip ok">✓ scored: artifact similarity</span>
+    <span class="chip no">✗ not scored: step validity</span>
+    <span class="chip no">✗ not scored: numeric correctness</span>
+  </div>
+  <p class="small">📖 Reading: the loop closes on the artifact, so the artifact is what improves.</p>
+</section>
+
+<section id="unit">
+  <h2>📝 1.2 The unit of learning is the prompt</h2>
+  <p>🧬 The page is the product; the object that changed is the specification.
+  This is the prompt-as-genome picture that Promptbreeder made explicit <a class="cite" href="references.html#ref-fernando2023">[5]</a>, and it has a diagnostic consequence: whatever the specification spends its lines on is what the loop was actually optimising.</p>
+
+  <ul class="list">
+    <li>📐 <strong>The specification spends its length on figures.</strong>
+      <ul>
+        <li>Its own second paragraph says so: &ldquo;The figures decide the quality of this task. A reader looks at the figures first and at the prose second.&rdquo;</li>
+        <li>A document that says this, and then spends most of its length on drawing rules, has internalised its reward.</li>
+      </ul>
+    </li>
+    <li>🎨 <strong>The rules are page rules.</strong>
+      <ul>
+        <li>37 distinct hex values.</li>
+        <li>8 prohibitions written as &ldquo;never …&rdquo;.</li>
+        <li>34 headings covering panel layouts, line widths, label offsets, caption voice.</li>
+        <li>These are the measurable content of a visual diff.</li>
+      </ul>
+    </li>
+    <li>🧮 <strong>Solution rules are present but thin.</strong>
+      <ul>
+        <li>Verification with Python is required, and a script per part exists.</li>
+        <li>No rule in the specification states what makes a step valid, and no metric rewards it.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <p>🎯 This is why the review keeps returning to the same sentence: the loop learned the page because the page was the only thing it could see.
+  The 4.95× growth is real, and it is growth in the direction of the reward.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>📊 Corpus composition</h3>
+      <ul class="list">
+        <li>20 items in family 12.6</li>
+        <li>16 items in family 15.7</li>
+        <li>2 items in family 15.8</li>
+        <li>2 items in family 15.9</li>
+        <li>90 % of items sit in two families, so the four tail items are the only transfer test the corpus offers.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📈 Specification size</h3>
+      <ul class="list">
+        <li>232 lines · original</li>
+        <li>1,149 lines · trained</li>
+        <li>×4.95 growth · 8,688 words</li>
+        <li>59,948 bytes · one SHA-256 across all 40 folders</li>
+        <li>37 distinct hex colours · 8 &ldquo;never …&rdquo; prohibitions · 34 headings</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">🧾 A single document applied to forty items is one update, not forty episodes.</p>
+</section>
+
+<section id="framework">
+  <h2>🧰 1.3 The framework underneath</h2>
+  <p>⚙️ <code>dsh-mcma</code> is a DeepSeek Harness plugin that maps a PyTorch training loop onto agent work: a forward pass teaches or grades one item, the Evaluator is the loss function, the Evolver is the gradient, and a backward pass writes the next parameters version.
+  Five properties matter for this review.</p>
+
+  <ul class="list">
+    <li>🔁 <strong>Splits and rollback.</strong>
+      <ul>
+        <li><code>/mcma_forward</code> trains.</li>
+        <li><code>/mcma_validate</code> validates and rolls back after three consecutive regressions.</li>
+        <li><code>/mcma_test</code> measures without changing parameters.</li>
+        <li>The threshold is a single integer in <code>configs_ro/v0/rsi.json</code>; it cannot be edited to make a metric pass.</li>
+      </ul>
+    </li>
+    <li>🗂️ <strong>The loop is data, not a script.</strong>
+      <ul>
+        <li>Every prompt, weight, and lesson lives in a numbered directory, so a pass is reproducible from the files alone.</li>
+        <li>That is the property iterative self-refinement lacks in most reports <a class="cite" href="references.html#ref-madaan2023">[25]</a>: there, the refinement loop and its stopping rule stay inside the procedure, and the critic is the same model that wrote the draft.</li>
+      </ul>
+    </li>
+    <li>🧮 <strong>Three loss levels.</strong>
+      <ul>
+        <li>Level one is the scalar the plugin owns.</li>
+        <li>Level two scores each subagent on declared aspects and blends a long-run product loss with a short-run maturity loss whose weight falls from 0.95 to 0.5 by a factor of 0.9 per shot.</li>
+        <li>Level three declares instrument aspects and is disabled by default.</li>
+      </ul>
+    </li>
+    <li>📏 <strong>A noise floor.</strong>
+      <ul>
+        <li>Repeated attempts of one problem at one parameters version give a pooled standard deviation.</li>
+        <li>Each change is shrunk by <code>pairs / (pairs + 2)</code> and compared with that floor.</li>
+        <li>The verdicts are <code>stable-improvement</code>, <code>stable-regression</code>, and <code>provisional</code>.</li>
+        <li>The policy values are <code>noiseFloor 0.02</code>, <code>minimumPairs 2</code>, <code>shrinkPriorItems 2</code>.</li>
+      </ul>
+    </li>
+    <li>🧠 <strong>Append-only lessons.</strong>
+      <ul>
+        <li>A backward pass writes lessons into <code>memories</code> and appends the same sentence to <code>prompt.extra</code>.</li>
+        <li>Earlier lessons are never deleted, and the list is capped at twelve.</li>
+        <li>A checkpoint is therefore a short list of failures with the rules that removed them.</li>
+      </ul>
+    </li>
+    <li>🕒 <strong>Bounded stages.</strong> Intake 60 s, tutoring 380 s, grading 350 s, self-evaluation 150 s, self-evolution 120 s; a pass fits twelve minutes, and every stage keeps a resume record.</li>
+  </ul>
+
+  <table>
+    <thead><tr><th>Level</th><th>What it scores</th><th>Instruments</th><th>Blind spot for this project</th></tr></thead>
+    <tbody>
+      <tr><td>1 · product</td><td>Equal-weight mean of the measured subagent readings; one scalar in <code>loss.json</code></td><td><code>evals.json</code> rubric, rates, hours</td><td>Harness hygiene weighs as much as teaching quality</td></tr>
+      <tr><td>2 · capability</td><td>Tutor: tutorial quality, code verification, report product. Grader, Evaluator, Evolver: three aspects each</td><td>Rubric scores 0–5 with evidence; file checks</td><td><code>report_product</code> is a file-presence share, not a quality</td></tr>
+      <tr><td>2 · maturity</td><td>Prompt statements, prompt bytes, versions, adjustments</td><td>Targets 12 · 4,000 B · 3 · 12</td><td>Saturates long before a 60 KB specification</td></tr>
+      <tr><td>3 · instrument</td><td>Declared aspects of prompt and product</td><td><code>enabled: false</code> by default</td><td>Switched off, so instrument quality is unmeasured</td></tr>
+    </tbody>
+  </table>
+
+  <ul class="list">
+    <li>✅ <strong>The framework is more instrumented than the corpus.</strong>
+      <ul>
+        <li>A noise floor over repeats, a validation gate, and a rollback rule are exactly the three things the harness-RSI papers ask for and rarely have <a class="cite" href="references.html#ref-zhang2025">[40]</a>, <a class="cite" href="references.html#ref-xia2026">[34]</a>.</li>
+      </ul>
+    </li>
+    <li>⚠️ <strong>It is also crude in two places that matter here.</strong>
+      <ul>
+        <li><code>report_product</code> counts whether <code>report.html</code>, <code>grading.json</code>, and one PNG exist; a page cannot fail that check for being wrong, only for being absent.</li>
+        <li>The equal weights at level one mean a pass can improve its loss by writing a better plan for the next pass rather than a better tutorial.</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section id="meet">
+  <h2>🕳️ 1.4 Where the two loops fail to meet</h2>
+  <ul class="list">
+    <li>🚫 <strong>No bridge in the artifacts.</strong>
+      The workspace holds no <code>evals.json</code>, no <code>loss.json</code>, no <code>CHECKPOINT.json</code>.
+      The session&rsquo;s reward was a visual comparison; the framework&rsquo;s loss was never computed from it.
+      Two loops, one product, two definitions of better.</li>
+    <li>📄 <strong>Different shapes of knowledge.</strong>
+      The framework expects lessons &mdash; one sentence naming a measured failure and the rule that removes it, twelve at most.
+      The session wrote a document of 1,147 lines.
+      A document can hold the lessons, but it cannot be diffed, capped, or attributed the way a lesson list can.</li>
+    <li>📈 <strong>Growth without a measured cause.</strong>
+      The maturity term is saturated, so the 232 &rarr; 1,147 growth is not explained by the loss.
+      Either the growth came from a human loop outside the framework, or it came from a maturity target that no longer binds.
+      Both are findings, and neither is currently recorded.</li>
+    <li>🧪 <strong>A holdout that cannot speak.</strong>
+      <code>/mcma_test</code> would write <code>evals/tested/&lt;session&gt;/</code> and leave parameters alone.
+      The eight items would cost one batch.
+      Until then, the project&rsquo;s strongest asset &mdash; a clean split &mdash; is also its weakest evidence.</li>
+  </ul>
+
+  <p class="small">➡️ Next: read the loop against the <a href="field.html">five strands of the field</a>, or jump to the <a href="agenda.html">six experiments</a> that would settle it.</p>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+</body>
+</html>

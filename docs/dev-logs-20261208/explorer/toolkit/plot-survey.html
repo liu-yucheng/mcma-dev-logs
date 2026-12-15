@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#128202; Plot survey of the 40 canonical solutions</title>
+<style>
+body { margin: 0; background: #f9f9f9; color: #1c2128; font-family: Cambria, Georgia, serif; line-height: 1.6; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 30px 60px; background: #fff; }
+h1 { font-size: 1.55rem; margin: 0 0 6px; }
+h2 { font-size: 1.18rem; margin: 28px 0 10px; border-bottom: 2px solid #0f52b0; padding-bottom: 4px; }
+.small { color: #59626f; font-size: .88rem; }
+img { max-width: 100%; height: auto; display: block; border: 1px solid #e2e6ec; border-radius: 6px; }
+pre { background: #0f1a24; color: #d7e4f0; padding: 14px 16px; border-radius: 8px; overflow: auto; font-size: .82rem; line-height: 1.45; font-family: "Cascadia Mono", Consolas, monospace; }
+code { font-family: "Cascadia Mono", Consolas, monospace; }
+.doc h2 { border-bottom: 1px solid #e2e6ec; }
+.doc table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 12px 0; }
+.doc th, .doc td { border: 1px solid #e2e6ec; padding: 6px 8px; text-align: left; vertical-align: top; }
+.doc th { background: #f6f8fa; }
+.doc blockquote { border-left: 4px solid #e2e6ec; margin: 12px 0; padding: 4px 14px; color: #59626f; }
+</style>
+</head>
+<body class="leaf">
+<main>
+<p class="small">The survey that the Figure Program compresses: the ink inventory, the five archetypes, the panel layouts, and why each panel exists.</p><p class="small">&#128204; Rename note: the survey uses the earlier filename <code>prompt-trained.md</code>; the current file is <code>prompt-20261208-1-tuned.md</code>.</p><div class="doc"><h1>Plot survey of the 40 canonical solutions</h1>
+<p>Every canonical solution page carries one drawing block inside the solution card.
+This survey records what each block contains, the ink it uses, and why the solution needs it.
+The figure program in <code>prompt-trained.md</code> is the compressed form of this survey.</p>
+<h2>1. The page frame around the drawing block</h2>
+<p>The drawing sits in the middle of a 956 pixel column on a white card.
+No frame, no caption, no figure number, and no legend surround it.
+The white margin is part of the look: a 260 pixel wide object sits in a 956 pixel wide column with
+roughly 350 pixels of white space on each side, and a two panel block occupies 560 to 620 pixels.</p>
+<h2>2. Ink inventory</h2>
+<table>
+<thead>
+<tr>
+<th>Ink</th>
+<th>Value</th>
+<th>Meaning in the drawing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surface blue</td>
+<td><code>#4d5fc0</code>, alpha 0.5</td>
+<td>the body of a surface that the prose names</td>
+</tr>
+<tr>
+<td>Surface wire</td>
+<td><code>#1e2a72</code></td>
+<td>the mesh of that surface, thinner than the outline</td>
+</tr>
+<tr>
+<td>Pencil gray</td>
+<td><code>#9c9c9c</code>, line width 0.45</td>
+<td>a surface drawn only to carry traces</td>
+</tr>
+<tr>
+<td>Trace red</td>
+<td><code>#cc2222</code></td>
+<td>the trace, curve, or rim that the sentence points at</td>
+</tr>
+<tr>
+<td>Trace blue</td>
+<td><code>#1f4fd8</code></td>
+<td>the second trace</td>
+</tr>
+<tr>
+<td>Trace teal</td>
+<td><code>#1f8f6f</code></td>
+<td>the third trace</td>
+</tr>
+<tr>
+<td>Region orange</td>
+<td><code>#f7c9a0</code> fill with <code>#e08a2e</code> border</td>
+<td>a plane region, always labelled in orange italics</td>
+</tr>
+<tr>
+<td>Plane gray</td>
+<td><code>#8f8f8f</code>, alpha 0.4</td>
+<td>a cutting plane or a wall of the solid</td>
+</tr>
+<tr>
+<td>Body gray brown</td>
+<td><code>#b0a89a</code>, alpha 0.75</td>
+<td>the solid volume itself, with thin ruling lines</td>
+</tr>
+<tr>
+<td>Axis black</td>
+<td><code>#111111</code>, line width 0.9</td>
+<td>the three coordinate axes</td>
+</tr>
+</tbody>
+</table>
+<h2>3. The five drawing archetypes</h2>
+<h3>3.1 Surface sketch, one 3D panel</h3>
+<p>Circular cylinder <code>x^2+z^2=1</code> (12.6.3), elliptic cylinder (12.6.4), parabolic cylinders (12.6.5, 12.6.6),
+hyperbolic cylinder (12.6.7), elliptic paraboloid (12.6.11, 12.6.30, 12.6.34), hyperbolic paraboloid
+(12.6.19, 12.6.31), elliptic cone (12.6.29), hyperboloid of two sheets (12.6.32), ellipsoid (12.6.33).</p>
+<ul>
+<li>One translucent blue surface, 12 to 25 mesh lines per direction, closed with a cap when the body is bounded.</li>
+<li>Three black axes through the origin, each a little longer than the body, with a two stroke arrow head
+  and an italic letter 10 to 14 pixels beyond the tip.</li>
+<li>The body is centred and occupies about a third of the column width.</li>
+</ul>
+<h3>3.2 Traces on a pencil wireframe, one 3D panel</h3>
+<p><code>12.6.12</code>, <code>12.6.13</code>, <code>12.6.14</code>, <code>12.6.15</code>, <code>12.6.16</code>, <code>12.6.17</code>, <code>12.6.18</code>.</p>
+<ul>
+<li>The surface becomes a light gray wireframe, so that the highlighted curves remain the darkest ink.</li>
+<li>Two or three traces are drawn as thick colored curves: the ellipse in the plane that gives ellipses,
+  the hyperbola branches in the planes that give hyperbolas, and often a third ring from the third plane.</li>
+<li>The prose of these solutions is a three line list, one line per coordinate plane, and the figure repeats
+  that list as a picture. The figure exists because the list alone does not show how the traces sit in space.</li>
+</ul>
+<h3>3.3 Plane region, one 2D panel</h3>
+<p><code>15.7.20</code>, <code>15.7.21</code>, <code>15.7.22</code>, <code>15.7.27</code>, <code>15.7.28</code>, <code>15.7.47</code>, <code>15.7.49</code>, <code>15.7.50</code>, <code>15.7.54</code>, <code>15.7.55</code>.</p>
+<ul>
+<li>The projection region is filled orange, its boundary curve is labelled in orange italics
+  (<code>x^2+z^2=4</code>, <code>y=x^2</code>, <code>x^2+2y^2=1</code>), and the two axes cross at the origin with arrow heads.</li>
+<li>Ticks appear only at the numbers that enter the limits, for example <code>2</code>, <code>-1</code>, <code>1</code>.</li>
+<li>This panel is always the left panel and always smaller, because it answers one question with little ink.</li>
+</ul>
+<h3>3.4 Solid view, one 3D panel</h3>
+<p><code>15.7.17</code>, <code>15.7.20</code>, <code>15.7.21</code>, <code>15.7.22</code>, <code>15.7.27</code>, <code>15.7.28</code>, <code>15.7.39</code>, <code>15.7.46</code>, <code>15.7.47</code>,
+<code>15.7.49</code>, <code>15.7.50</code>, <code>15.7.54</code>, <code>15.7.55</code>, <code>15.8.14</code>.</p>
+<ul>
+<li>The upper surface and the lower surface are drawn in translucent blue, the cutting plane or the flat
+  wall in translucent gray, and the intersection curve in red.</li>
+<li>Every surface carries its equation in black italics beside it, with a short leader line when the
+  surface is crowded, and every corner point carries its coordinates, for example <code>(1,1,0)</code> or <code>(4,0,2)</code>.</li>
+<li><code>15.7.28</code> and <code>15.7.49</code> add a second 3D panel because one camera hides the ceiling surface.</li>
+</ul>
+<h3>3.5 CAS panel, one 3D panel with a box</h3>
+<p><code>15.8.14</code>, <code>15.8.26</code>, <code>15.9.43</code>, and the statement block of <code>15.9.45</code>.</p>
+<ul>
+<li>The drawing is a screen capture of a computer algebra system: a thin box around the scene, tick labels
+  along the three edges, a smooth shaded surface with a color ramp, and small fonts.</li>
+<li>It appears exactly when the prose names the command (<code>ParametricPlot3D</code>, <code>Integrate</code>), because the
+  reader is meant to reproduce that command, not a hand sketch.</li>
+</ul>
+<h2>4. Panel layouts</h2>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Count</th>
+<th>Directories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one 3D panel</td>
+<td>20</td>
+<td>all of <code>12.6.*</code></td>
+</tr>
+<tr>
+<td>2D region left, 3D solid right</td>
+<td>8</td>
+<td><code>15.7.17</code>, <code>15.7.20</code>, <code>15.7.21</code>, <code>15.7.22</code>, <code>15.7.46</code>, <code>15.7.47</code>, <code>15.7.54</code>, <code>15.7.55</code></td>
+</tr>
+<tr>
+<td>three panels, 2D, 3D surfaces, 3D solid</td>
+<td>2</td>
+<td><code>15.7.27</code>, <code>15.7.28</code></td>
+</tr>
+<tr>
+<td>three panels, 2D quarter disk, 3D cylinder, 3D section</td>
+<td>2</td>
+<td><code>15.7.49</code>, <code>15.7.50</code></td>
+</tr>
+<tr>
+<td>one 3D panel on top, three 2D projections below</td>
+<td>2</td>
+<td><code>15.7.29</code>, <code>15.7.30</code></td>
+</tr>
+<tr>
+<td>one 3D panel on top, three 2D projections below, taller</td>
+<td>1</td>
+<td><code>15.7.31</code></td>
+</tr>
+<tr>
+<td>one 3D panel, nine displays</td>
+<td>1</td>
+<td><code>15.7.39</code></td>
+</tr>
+<tr>
+<td>CAS panel</td>
+<td>3</td>
+<td><code>15.8.14</code>, <code>15.8.26</code>, <code>15.9.43</code></td>
+</tr>
+</tbody>
+</table>
+<h2>5. Why the solutions carry several panels</h2>
+<ol>
+<li>The limits of integration are read off a plane region, so the region is drawn as a plane panel.</li>
+<li>The order of the surfaces is read off the solid, so the solid is drawn in space.</li>
+<li>The classification is read off the traces, so the traces are drawn on the surface.</li>
+<li>A second camera is added only when one view hides a surface that the limits mention.</li>
+<li>A projection row appears only for the six order exercise, where one panel per coordinate plane maps
+   one to one onto the six integral orders.</li>
+<li>A CAS panel appears only when the exercise hands the drawing to a device.</li>
+</ol>
+<p>No canonical solution carries a decorative panel, and none exceeds four panels.</p></div>
+</main>
+</body>
+</html>

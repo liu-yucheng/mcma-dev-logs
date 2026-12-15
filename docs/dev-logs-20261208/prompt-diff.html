@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prompt diff for 2026-12-08: how prompt-20261208-1-raw.md became prompt-20261208-1-tuned.md. 232 to 1,147 lines, 82 percent of the trained body is visual, 41 old lines were cut, and the blind-test rule was written into the task.">
+<title>DSH 2026-12-08 &mdash; Prompt Diff</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="assets/chart.umd.min.js"></script>
+<style>
+.stat-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.stat-vis { background: #f2eefb; border-color: #d6cdec; }
+.stat-vis .num { color: #4c3a7a; }
+.stat-cut { background: #fdf1ee; border-color: #ecb7a6; }
+.stat-cut .num { color: #b23a1c; }
+.stat-win { background: #eaf6ee; border-color: #b9dcc4; }
+.stat-win .num { color: #2f6f4f; }
+.chart-canvas { position: relative; height: 360px; }
+.chart-canvas.tall { height: 420px; }
+.chart-note { font-size: .84rem; color: var(--muted); margin: 8px 0 0; }
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 900px) { .chart-grid { grid-template-columns: 1fr; } }
+.chart-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.callout { background: #fff8e6; border: 1px solid #eddcae; border-radius: 10px; padding: 16px 20px; margin: 18px 0; }
+.callout h3 { margin-top: 0; }
+.callout.hard { background: #fdf1ee; border-color: #ecb7a6; }
+.callout.win { background: #eaf6ee; border-color: #b9dcc4; }
+.callout.note { background: #eef4fc; border-color: #bdd4ef; }
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+@media (max-width: 900px) { .diff-grid { grid-template-columns: 1fr; } }
+.diff-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; min-width: 0; }
+.diff-card.before { border-top: 4px solid #9ec0f0; }
+.diff-card.after { border-top: 4px solid #2f6f4f; }
+.diff-card h3 { margin-top: 0; }
+.diff-card pre { margin: 0; font-size: .78rem; white-space: pre-wrap; word-break: break-word; }
+.diff-card .tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #eef1f5; color: #4a5563; margin-bottom: 8px; }
+.diff-card .tag.plus { background: #eaf6ee; color: #2f6f4f; }
+.diff-card .tag.minus { background: #fdf1ee; color: #b23a1c; }
+.grow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+@media (max-width: 900px) { .grow { grid-template-columns: 1fr; } }
+.grow .cell { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #fff; }
+.grow .cell h4 { margin: 0 0 6px; font-size: .98rem; }
+.grow .cell p { margin: 4px 0; font-size: .9rem; }
+.grow .cell .n { font-size: 1.5rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.badge-new { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #eee9fb; color: #4c3a7a; }
+.badge-cut { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #fbe4de; color: #b23a1c; }
+.badge-same { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #e8f4ea; color: #2f6f4f; }
+.ff { font-family: var(--mono); background: #fdf1ee; color: #b23a1c; border: 1px solid #ecb7a6; border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Experiment Report &middot; 2026-12-08</div>
+    <h1>&#128256; Prompt Diff: From a Task List to a Drawing Manual</h1>
+    <p class="lede">&#128220; The instruction grew from 232 to 1,147 lines, and from 11,943 to 59,942 characters. &#127912; 82 percent of the trained body is visual: a Figure Program, a Page Shell, and a 610-line plotting module. &#9989; 191 of the 232 original lines survive, so the math and verification contract stayed. &#9989; The task lost every instruction to read <code>solution.png</code>, which turns the blind-test rule into a property of the prompt. &#128204; This chapter shows the shape of the change, not every line.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Dev log home" aria-label="Dev log home">&#8962;</a>
+    <a href="index.html">&#128300; Overview</a>
+    <a href="agents.html">&#128736; Harness</a>
+    <a href="prompt-diff.html" aria-current="page">&#128256; Prompt Diff</a>
+    <a href="briefing.html">&#128202; Results Briefing</a>
+    <a href="explorer.html">&#128269; Results Explorer</a>
+    <a href="plans.html">&#128506; Future Plans</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="glance">
+  <h2>&#9889; Read this in 60 seconds</h2>
+  <div class="stat-grid">
+    <div class="stat"><div class="num">1,147</div><div class="lbl">&#128220; Lines (v0: 232, 5&times;)</div></div>
+    <div class="stat"><div class="num">59,942</div><div class="lbl">&#128203; Characters (v0: 11,943)</div></div>
+    <div class="stat stat-vis"><div class="num">82%</div><div class="lbl">&#127912; Trained body that is visual</div></div>
+    <div class="stat stat-win"><div class="num">191 / 232</div><div class="lbl">&#9989; Original lines that survive</div></div>
+    <div class="stat stat-cut"><div class="num">41</div><div class="lbl">&#9986; Old lines removed or rewritten</div></div>
+    <div class="stat"><div class="num">0.28</div><div class="lbl">&#128200; Line-level similarity</div></div>
+  </div>
+
+  <p>&#128204; The change has one clear shape. The math rules stay. The code-style fine print shrinks. The saved space, plus a lot of new space, goes into the figure layer.</p>
+  <p class="small">&#128204; Naming: the raw prompt is <code>prompt-20261208-1-raw.md</code> (v0); the tuned prompt is <code>prompt-20261208-1-tuned.md</code> (the trained result). This chapter uses &ldquo;original&rdquo; and &ldquo;trained&rdquo; for the two stages.</p>
+  <ul>
+    <li>&#127912; <strong>The visual layer is now most of the document.</strong> 939 of the 1,134 body lines are new visual or page content. The Figure Program is 298 lines. The Reference Plotting Module is 610 lines, which is more than half of the body.</li>
+    <li>&#129518; <strong>The plotting module is code, not prose.</strong> It has 32 Python functions. It carries the colors, the gradient, the camera, the projection, and the layout check as callable helpers.</li>
+    <li>&#9986; <strong>The one big cut is code style.</strong> Code Styles falls from 57 to 30 lines. The removed lines are markup and docstring line breaks, tests and reproducibility, typography, and Python fine print.</li>
+    <li>&#128683; <strong>The blind-test rule is written into the prompt.</strong> The task no longer names <code>solution.png</code> as an input. It also drops the instruction to embed <code>problem.png</code>.</li>
+    <li>&#128260; <strong>The workflow now classifies before it solves.</strong> A new step 2 asks for the exercise family and the panel list before any algebra. The old workflow had no such step.</li>
+  </ul>
+</section>
+
+<section id="map">
+  <h2>&#128203; Where the lines sit</h2>
+  <p>&#128204; The table counts body lines, not headings. A blank separator line counts with the section above it. The trained file has 1,147 newlines. Two literal form-feed characters make <code>splitlines()</code> report 1,149.</p>
+  <table>
+    <thead><tr><th>Section</th><th class="num">Original</th><th class="num">Trained</th><th class="num">Change</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>&#128220; Role</td><td class="num">7</td><td class="num">12</td><td class="num">+5</td><td><span class="badge-new">Grew</span> Figures-first priority</td></tr>
+      <tr><td>&#128218; Math Domains</td><td class="num">20</td><td class="num">20</td><td class="num">0</td><td><span class="badge-same">Same</span> 16 domains</td></tr>
+      <tr><td>&#128196; Task</td><td class="num">42</td><td class="num">39</td><td class="num">&minus;3</td><td><span class="badge-cut">Cut</span> No <code>solution.png</code> input</td></tr>
+      <tr><td>&#128172; Natural Language Styles</td><td class="num">37</td><td class="num">37</td><td class="num">0</td><td><span class="badge-same">Same</span></td></tr>
+      <tr><td>&#128295; Code Styles</td><td class="num">57</td><td class="num">30</td><td class="num">&minus;27</td><td><span class="badge-cut">Cut</span> Fine print removed</td></tr>
+      <tr><td>&#9989; Problem-Solving and Verification</td><td class="num">16</td><td class="num">13</td><td class="num">&minus;3</td><td><span class="badge-cut">Cut</span> Sub-problem repetition</td></tr>
+      <tr><td>&#127912; <strong>Figure Program</strong></td><td class="num">&mdash;</td><td class="num">298</td><td class="num">+298</td><td><span class="badge-new">New</span> The drawing manual</td></tr>
+      <tr><td>&#128196; <strong>Standalone Page Build</strong></td><td class="num">&mdash;</td><td class="num">14</td><td class="num">+14</td><td><span class="badge-new">New</span> Offline KaTeX</td></tr>
+      <tr><td>&#129514; Final Solution Procedure</td><td class="num">29</td><td class="num">29</td><td class="num">0</td><td><span class="badge-same">Same</span></td></tr>
+      <tr><td>&#128260; Example Workflow</td><td class="num">15</td><td class="num">15</td><td class="num">0</td><td><span class="badge-new">Rewritten</span> Classify first</td></tr>
+      <tr><td>&#128421; <strong>Page Shell</strong></td><td class="num">&mdash;</td><td class="num">17</td><td class="num">+17</td><td><span class="badge-new">New</span> The textbook frame</td></tr>
+      <tr><td>&#129518; <strong>Reference Plotting Module</strong></td><td class="num">&mdash;</td><td class="num">610</td><td class="num">+610</td><td><span class="badge-new">New</span> 32 functions</td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; The four new sections add 939 body lines. The shared sections lose 28 body lines net: Role +5, Task &minus;3, Problem-Solving &minus;3, and Code Styles &minus;27. The net growth is 911 body lines, from 223 to 1,134. The line total also grows with headings and blank separators.</p>
+
+  <div class="chart-grid">
+    <div class="chart-box">
+      <div class="chart-canvas"><canvas id="chartShared"></canvas></div>
+      <p class="chart-note">&#128200; Chart 1 &mdash; The shared sections, original against trained. Code Styles is the only large cut.</p>
+    </div>
+    <div class="chart-box">
+      <div class="chart-canvas"><canvas id="chartComposition"></canvas></div>
+      <p class="chart-note">&#127912; Chart 2 &mdash; Composition of the trained prompt by body lines. More than half is the plotting module.</p>
+    </div>
+  </div>
+</section>
+
+<section id="five">
+  <h2>&#128256; The five changes that matter</h2>
+
+  <h3>&#128220; 1. Role: a figures-first declaration</h3>
+  <p>&#128204; The original Role states the duty and the reasoning style. The trained Role keeps every line and adds one paragraph that changes the priority order.</p>
+  <div class="diff-grid">
+    <div class="diff-card before">
+      <span class="tag">Original, 7 lines</span>
+      <pre>You are an AI teaching assistant that solves advanced math problems.
+Your primary duty is to make your user know how to solve the kind of math problems they ask.
+Meanwhile, do your best to make your problem solution correct and concise.
+You reason step by step, explain concepts clearly, verify all calculations with Python,
+and formalize final answers in a standalone HTML solution.</pre>
+    </div>
+    <div class="diff-card after">
+      <span class="tag plus">+5 lines</span>
+      <pre>The figures decide the quality of this task.
+A reader looks at the figures first and at the prose second.
+This document therefore spends most of its length on how to draw each figure so that it
+matches the house style of the reference solutions, and which figures each exercise family needs.</pre>
+    </div>
+  </div>
+  <p>&#128161; This one paragraph predicts the whole diff. The training did not add more algebra rules. It added more rules about what the reader sees.</p>
+
+  <h3>&#128683; 2. Task: the blind-test rule moves into the prompt</h3>
+  <p>&#128204; The original Task invites the agent to read the answer key in two places, and to embed the problem image. The trained Task removes all three lines.</p>
+  <div class="diff-grid">
+    <div class="diff-card before">
+      <span class="tag minus">Original lines removed</span>
+      <pre>- A `./solution.png` with the canonical solution, if the canonical solution is available.
+- If the canonical solution is available, read and analyze `./solution.png`.
+- Embed the problem statement image `./problem.png` as Base64 text in `./attempt.html`
+  if the webpage shows it.</pre>
+    </div>
+    <div class="diff-card after">
+      <span class="tag plus">What remains</span>
+      <pre>- A `./problem.png` with the problem statement.
+- A `./attempt/` directory for solution attempt assets.
+- A `./attempt.html` file for the solution attempt.
+- This `instructions.md`.</pre>
+    </div>
+  </div>
+  <p>&#128204; The toolkit brief also forbids <code>solution.png</code>. After training, the prompt and the brief agree. A page cannot copy the key because the instruction no longer tells the agent that the key is an input.</p>
+
+  <h3>&#129518; 3. Code Styles: 27 lines traded for the figure law</h3>
+  <p>&#128204; This is the only large cut. The core rules stay: 119-character lines, meaningful names, imports, <code>pytest.approx</code>, and the language. The removed lines are detail that the figure work does not use.</p>
+  <div class="diff-grid">
+    <div class="diff-card before">
+      <span class="tag minus">Cut, 27 lines</span>
+      <ul>
+        <li>&#128221; <strong>Markup and docstring line breaks, 9 lines.</strong> Rules for where to break a sentence in Markdown, LaTeX, and a docstring.</li>
+        <li>&#129514; <strong>Tests and reproducibility, 6 lines.</strong> A minimal-test rule, an <code>inputs/</code> and <code>.outputs/</code> layout, and a tool-version and seed record.</li>
+        <li>&#128292; <strong>Typography, 5 lines.</strong> A monospace font and a no-ligature rule for code.</li>
+        <li>&#128013; <strong>Python fine print, 7 lines.</strong> A vertical-indent ban, a docstring sentence break, smart and dumb line breaks, a long-name rationale, and <code>ruff</code>.</li>
+      </ul>
+    </div>
+    <div class="diff-card after">
+      <span class="tag">Kept, 30 lines</span>
+      <ul>
+        <li>&#9989; 119-character line limit.</li>
+        <li>&#9989; <code>snake_case</code> names and type hints on public functions.</li>
+        <li>&#9989; Complete, meaningful words over short symbols.</li>
+        <li>&#9989; <code>from ... import ...</code> and organized imports.</li>
+        <li>&#9989; <code>pytest</code> with <code>pytest.approx</code>.</li>
+        <li>&#9989; UTF-8, LF, and a final newline.</li>
+      </ul>
+    </div>
+  </div>
+  <p>&#128161; The trade is deliberate. A page that looks right matters more than a docstring that breaks at the right place. The remaining code rules still protect readability.</p>
+
+  <h3>&#128260; 4. Workflow: classify before you solve</h3>
+  <p>&#128204; The old workflow has 8 steps and no visual planning. The new workflow has 9 steps, and the new step comes before the algebra.</p>
+  <div class="diff-grid">
+    <div class="diff-card before">
+      <span class="tag">Original, 8 steps (condensed)</span>
+      <pre>1. Read ./problem.png. If the canonical solution is available, read and analyze ./solution.png.
+2. Solve step by step in LaTeX.
+3. Verify each major step with a Python script.
+4. Draw the plots that a human problem solver needs.
+5. Visually inspect the figures and revise them.
+6. Convert all images to Base64 and embed them.
+7. Compose the final HTML solution.
+8. Repeat steps 2 through 7 for each sub-problem.</pre>
+    </div>
+    <div class="diff-card after">
+      <span class="tag plus">Trained, 9 steps (condensed)</span>
+      <pre>1. Read ./problem.png. Decompose any sub-problems.
+2. Classify the exercise by the panel layout table, and decide the panel list
+   before you solve anything.
+3. Solve step by step in LaTeX.
+4. Verify each major step with a Python script.
+5. Draw the panels of the panel list.
+6. Inspect each figure against the figure verification list, and revise it.
+7. Convert all images to Base64 and embed them.
+8. Compose the final HTML solution.
+9. Repeat steps 3 through 8 for each sub-problem.</pre>
+    </div>
+  </div>
+  <p>&#128204; Step 2 is the important one. The agent picks one of six exercise families and one of six panel layouts before it writes a line of math. The figure becomes a plan, not an afterthought.</p>
+
+  <h3>&#127912; 5. Four new blocks: the visual layer</h3>
+  <p>&#128204; The new blocks are the reason the file is five times longer. Each one answers a question that the old prompt left to the model.</p>
+  <div class="grow">
+    <div class="cell">
+      <h4>&#127912; Figure Program</h4>
+      <p class="n">298 lines</p>
+      <p>&#128208; Which panels does this exercise need, and how is each one drawn and checked?</p>
+      <p class="small">5 archetypes, 3 tables, 4 drawing laws, 2 guardrails.</p>
+    </div>
+    <div class="cell">
+      <h4>&#129518; Reference Plotting Module</h4>
+      <p class="n">610 lines</p>
+      <p>&#128295; How does the agent apply the rules without inventing a renderer each time?</p>
+      <p class="small">32 functions for color, depth, camera, surface, projection, and layout.</p>
+    </div>
+    <div class="cell">
+      <h4>&#128421; Page Shell</h4>
+      <p class="n">17 lines</p>
+      <p>&#128196; What does the final page look like around the figure?</p>
+      <p class="small">Breadcrumb, exercise card, tab strip, solution card, and the exact tokens.</p>
+    </div>
+    <div class="cell">
+      <h4>&#128196; Standalone Page Build</h4>
+      <p class="n">14 lines</p>
+      <p>&#127760; How does the page render with no network?</p>
+      <p class="small">Vendor KaTeX, inline the CSS and the scripts, embed every image, and verify no external URL.</p>
+    </div>
+  </div>
+</section>
+
+<section id="figure-program">
+  <h2>&#127912; Inside the Figure Program</h2>
+  <p>&#128204; The 298 lines break into 14 subsections. Three are tables. Five describe one archetype each. Four are drawing laws. Two are guardrails.</p>
+  <table>
+    <thead><tr><th>Part</th><th>Subsection</th><th>What it settles</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3">&#128203; Three tables</td><td>Why the reference solutions draw several panels</td><td>Each panel answers one question that a sentence in the prose asks.</td></tr>
+      <tr><td>Panel layout by exercise family</td><td>Six families, one to four panels each, and a warning that any other count is wrong.</td></tr>
+      <tr><td>Measured visual tokens</td><td>Exact colors, widths, alphas, label sizes, and panel widths.</td></tr>
+      <tr><td rowspan="5">&#127912; Five archetypes</td><td>1. Surface sketch</td><td>One translucent body, three axes, a closed cap.</td></tr>
+      <tr><td>2. Traces on a filled body</td><td>A body or wireframe plus two or three colored traces.</td></tr>
+      <tr><td>3. 2D region panel</td><td>An orange region with an orange boundary label and few ticks.</td></tr>
+      <tr><td>4. 3D solid panel</td><td>Upper and lower surfaces, a gray wall, a red intersection curve, labelled corners.</td></tr>
+      <tr><td>5. CAS panel</td><td>A boxed screen capture with tick labels and small fonts.</td></tr>
+      <tr><td rowspan="4">&#128208; Four laws</td><td>Frame, aspect ratio, and axis limits</td><td>Equal box aspect, strict limits, one honest patch.</td></tr>
+      <tr><td>Camera angle</td><td>Elevation and azimuth bands, and a three-part hard test.</td></tr>
+      <tr><td>Depth cues</td><td>Normal, depth, and height terms, plus a hue ramp for one complex body.</td></tr>
+      <tr><td>Projection and color identity</td><td>Every 3D panel gets a 2D projection; one object keeps one color.</td></tr>
+      <tr><td rowspan="2">&#128683; Two guardrails</td><td>Forbidden choices</td><td>No default color, grid, title, legend, colorbar, frame, <code>quiver</code> arrow, or decorative panel.</td></tr>
+      <tr><td>Figure verification</td><td>Six checks: curve residual, label clearance, boundary, layout, in-page look, and trim.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout note">
+    <h3>&#128161; The old prompt asked for a figure. The new prompt specifies a figure family.</h3>
+    <p>&#128204; The difference is measurable. The old line is "Draw all explicitly and implicitly required figures." The new block names the family, the panels, the ink, the camera, the projection, and the checks.</p>
+  </div>
+</section>
+
+<section id="module">
+  <h2>&#129518; Inside the Reference Plotting Module</h2>
+  <p>&#128204; The module is 610 lines and 32 functions. It is the largest block and the most concrete. A rule in prose is easy to skip. A helper applies the rule every time it is called.</p>
+  <table>
+    <thead><tr><th>Group</th><th class="num">Functions</th><th>What it carries</th></tr></thead>
+    <tbody>
+      <tr><td>&#127912; Setup and color identity</td><td class="num">3</td><td><code>style</code>, <code>empty_3d</code>, and <code>color_for</code>, which keeps one hue per named object.</td></tr>
+      <tr><td>&#128208; Scene bookkeeping and depth</td><td class="num">4</td><td>Records each primitive and grades a line from near to far, so two crossing lines never merge.</td></tr>
+      <tr><td>&#128247; Camera</td><td class="num">4</td><td>Scores a camera, chooses one, and keeps the view away from the two illusion poses.</td></tr>
+      <tr><td>&#127760; Wires and surfaces</td><td class="num">6</td><td>Depth-graded wireframes, a three-term face gradient, a hue ramp, and a silhouette.</td></tr>
+      <tr><td>&#9999; Primitives and labels</td><td class="num">6</td><td>Curves, planes, points, notes, arrow heads, and three axes with deferred labels.</td></tr>
+      <tr><td>&#128208; Frames and projections</td><td class="num">7</td><td>Fit, finish, proportional aspect, a projection panel, label flush, and 2D region and axes.</td></tr>
+      <tr><td>&#9989; Layout and save</td><td class="num">2</td><td><code>check_layout</code> prints an overlap warning; <code>save</code> runs it and flushes labels last.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; That is 25 public helpers and 7 private helpers. The same ideas ship as <code>toolkit/figkit.py</code> in the workspace and in the explorer.</p>
+</section>
+
+<section id="cut">
+  <h2>&#9986; What was cut, grouped</h2>
+  <p>&#128204; The diff removes or rewrites 41 original lines. None of the removals touches a math rule. They are formatting detail, repetition, and the answer-key access.</p>
+  <table>
+    <thead><tr><th>Group</th><th class="num">Lines</th><th>What went</th><th>What replaces it</th></tr></thead>
+    <tbody>
+      <tr><td>&#128295; Code-style fine print</td><td class="num">27</td><td>Markup and docstring line breaks, tests and reproducibility, typography, and Python detail.</td><td>The 30 remaining code rules, plus the figure law.</td></tr>
+      <tr><td>&#128260; Old workflow steps</td><td class="num">7</td><td>The 7 steps after the read step.</td><td>A new 8-step body with classification at step 2.</td></tr>
+      <tr><td>&#128683; <code>solution.png</code> access</td><td class="num">3</td><td>The key in the directory list, the read instruction, and the workflow read.</td><td>No key access. The blind test is now in the prompt.</td></tr>
+      <tr><td>&#128260; Sub-problem repetition</td><td class="num">3</td><td>Repeat the solve, verify, and draw steps for every sub-problem.</td><td>The general sub-problem rule remains.</td></tr>
+      <tr><td>&#128444; Problem-image embed</td><td class="num">1</td><td>Embed <code>problem.png</code> in the page if the page shows it.</td><td>The page shows the statement as text; the figure budget goes to math.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="same">
+  <h2>&#9989; What stayed the same</h2>
+  <p>&#128204; The stable part is large. 191 of the 232 original lines survive, and three sections are line-for-line identical. The training did not rewrite the math contract.</p>
+  <ul>
+    <li>&#128218; <strong>Math Domains, 20 lines.</strong> All 16 domains, unchanged. The prompt still claims the same scope.</li>
+    <li>&#128172; <strong>Natural Language Styles, 37 lines.</strong> Unchanged. The formal and informal writing rules survive.</li>
+    <li>&#129514; <strong>Final Solution Procedure, 29 lines.</strong> Unchanged. LaTeX, KaTeX, Cambria, XITS, base64, and the boxed answer rule.</li>
+    <li>&#9989; <strong>The verification contract.</strong> The core rule survives: verify each major deduction with a Python script, and trust the computation over the hand result.</li>
+    <li>&#128196; <strong>The file map and the build rule.</strong> One <code>problem.png</code>, one <code>attempt/</code> folder, one self-contained <code>attempt.html</code>.</li>
+    <li>&#128295; <strong>The code core.</strong> Line length, naming, imports, pytest, UTF-8, LF, and the final newline all remain.</li>
+  </ul>
+</section>
+
+<section id="archaeology">
+  <h2>&#128269; Diff archaeology: three details the line count hides</h2>
+  <p>&#128204; A raw diff also exposes small format changes. These do not affect the rendered instruction, but they change how the file behaves in a diff tool and in a build.</p>
+
+  <h3>&#128220; One: the line endings changed</h3>
+  <p>The original uses LF. The trained file uses CRLF on all 1,147 newlines. A plain diff therefore marks every line as changed in some tools. Use <code>--ignore-cr-at-eol</code> to see the real change.</p>
+  <pre>git diff --no-index --ignore-cr-at-eol prompt-20261208-1-raw.md prompt-20261208-1-tuned.md</pre>
+
+  <h3>&#128220; Two: the trained file contains two literal form feeds</h3>
+  <p>The Standalone Page Build section warns the agent not to put a form feed in the HTML. The warning itself contains the character, twice. The raw bytes are <code>0x0C</code>. They look like this when shown with a visible marker:</p>
+  <pre>- No control character in the file, because `<span class="ff">^L</span>` in a normal Python string becomes a form feed and then
+  KaTeX renders an error token in red. Write LaTeX in raw strings, and assert `"<span class="ff">^L</span>" not in html`.</pre>
+  <p class="small">&#128204; The marker <code>^L</code> stands for the form feed. In the real file the bytes are invisible. They are why <code>wc -l</code> says 1,147 and <code>splitlines()</code> says 1,149. They are also a small bug: the prompt says "no control character" while carrying two.</p>
+
+  <h3>&#128220; Three: bytes and characters disagree</h3>
+  <p>The trained file has 59,942 characters but 59,948 bytes, because three characters use more than one byte. The original is pure ASCII, so its two counts agree. The table in this log uses characters.</p>
+</section>
+
+<section id="read">
+  <h2>&#128218; Read the full diff yourself</h2>
+  <p>&#128204; The explorer holds both versions as rendered pages. The raw files are in the raw data. Three commands give the shape without the whole text.</p>
+  <table>
+    <thead><tr><th>Goal</th><th>Command</th></tr></thead>
+    <tbody>
+      <tr><td>&#128203; Only the new headings</td><td><code>diff -u prompt-20261208-1-raw.md prompt-20261208-1-tuned.md | grep '^+##'</code></td></tr>
+      <tr><td>&#128200; A line-count summary</td><td><code>git diff --no-index --stat prompt-20261208-1-raw.md prompt-20261208-1-tuned.md</code></td></tr>
+      <tr><td>&#128269; A word-level diff, ignoring line endings</td><td><code>git diff --no-index --word-diff --ignore-cr-at-eol prompt-20261208-1-raw.md prompt-20261208-1-tuned.md</code></td></tr>
+    </tbody>
+  </table>
+  <p>&#128204; Rendered versions: <a href="explorer/prompts/prompt-20261208-1-raw.html">prompt-20261208-1-raw.html</a> and <a href="explorer/prompts/prompt-20261208-1-tuned.html">prompt-20261208-1-tuned.html</a>. The training chapter explains where the rules came from: <a href="agents.html">Harness and Training</a>.</p>
+</section>
+
+<section id="bottom-line">
+  <h2>&#128204; Bottom line</h2>
+  <ul>
+    <li>&#128200; <strong>The size is not the story.</strong> The file is 5&times; longer, but 191 of the 232 original lines survive. The training added a layer; it did not rewrite the agent.
+      <ul>
+        <li>&#127912; 82 percent of the trained body is visual.</li>
+        <li>&#129518; more than half of the body is the plotting module.</li>
+      </ul>
+    </li>
+    <li>&#128295; <strong>The trade is explicit.</strong> Code Styles loses 27 lines of fine print. The saved and new space goes to the Figure Program, the Page Shell, and the module.
+      <ul>
+        <li>&#9989; The code core stays: line length, naming, imports, pytest, UTF-8, LF.</li>
+        <li>&#9989; The math contract stays: verify, trust Python, use KaTeX, box the answer.</li>
+      </ul>
+    </li>
+    <li>&#128683; <strong>The blind test became a prompt property.</strong> The task no longer names <code>solution.png</code>. The brief and the prompt now agree.
+      <ul>
+        <li>&#128204; The only remaining key access is the operator review after the run.</li>
+      </ul>
+    </li>
+    <li>&#128260; <strong>The workflow now plans the figure first.</strong> Step 2 classifies the exercise and chooses the panel list before the algebra.
+      <ul>
+        <li>&#127919; The figure becomes a plan, not a decoration.</li>
+      </ul>
+    </li>
+    <li>&#128269; <strong>Read the next diff with a structure.</strong> The section table, the cut table, and the two charts in this chapter show the change in one screen.
+      <ul>
+        <li>&#128203; The full texts are one click away in the explorer.</li>
+        <li>&#128295; The next step is a measured figure score, so the next diff can show whether the new lines worked. See <a href="plans.html">Future Plans</a>.</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+<script>
+Chart.defaults.font.family = "Arial, sans-serif";
+Chart.defaults.color = "#1c2128";
+
+const BLUE = "#2f446f";
+const AMBER = "#e8a33d";
+const RED = "#b23a1c";
+const GREEN = "#2f6f4f";
+const GREY = "#5b6b7e";
+const LIGHT = "#9ec0f0";
+const PURPLE = "#6f5bb5";
+
+new Chart(document.getElementById("chartShared"), {
+  type: "bar",
+  data: {
+    labels: ["Role", "Math Domains", "Task", "Natural Language", "Code Styles", "Problem-Solving", "Final Procedure", "Workflow"],
+    datasets: [
+      { label: "Original", data: [7, 20, 42, 37, 57, 16, 29, 14], backgroundColor: LIGHT, borderRadius: 4 },
+      { label: "Trained", data: [12, 20, 39, 37, 30, 13, 29, 15], backgroundColor: BLUE, borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      title: { display: true, text: "Shared sections: body lines" },
+      legend: { position: "bottom" }
+    },
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: "Body lines" } },
+      x: { ticks: { maxRotation: 50, minRotation: 35, autoSkip: false, font: { size: 10 } } }
+    }
+  }
+});
+
+new Chart(document.getElementById("chartComposition"), {
+  type: "doughnut",
+  data: {
+    labels: ["Reference Plotting Module", "Figure Program", "Core instruction", "Page Shell + Standalone Build"],
+    datasets: [{
+      data: [610, 298, 195, 31],
+      backgroundColor: [GREEN, PURPLE, BLUE, AMBER],
+      borderColor: "#ffffff",
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      title: { display: true, text: "Trained prompt composition (1,134 section body lines)" },
+      legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
