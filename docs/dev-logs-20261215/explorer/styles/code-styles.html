@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#128218; code-styles.md</title>
+<style>
+body { margin: 0; background: #f9f9f9; color: #1c2128; font-family: Cambria, Georgia, serif; line-height: 1.6; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 30px 60px; background: #fff; }
+h1 { font-size: 1.55rem; margin: 0 0 6px; }
+h2 { font-size: 1.18rem; margin: 28px 0 10px; border-bottom: 2px solid #0f52b0; padding-bottom: 4px; }
+.small { color: #59626f; font-size: .88rem; }
+img { max-width: 100%; height: auto; display: block; border: 1px solid #e2e6ec; border-radius: 6px; }
+pre { background: #0f1a24; color: #d7e4f0; padding: 14px 16px; border-radius: 8px; overflow: auto; font-size: .82rem; line-height: 1.45; font-family: "Cascadia Mono", Consolas, monospace; }
+code { font-family: "Cascadia Mono", Consolas, monospace; }
+.doc h2 { border-bottom: 1px solid #e2e6ec; }
+.doc table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 12px 0; }
+.doc th, .doc td { border: 1px solid #e2e6ec; padding: 6px 8px; text-align: left; vertical-align: top; }
+.doc th { background: #f6f8fa; }
+.doc blockquote { border-left: 4px solid #e2e6ec; margin: 12px 0; padding: 4px 14px; color: #59626f; }
+.ff { font-family: var(--mono); background: #fdf1ee; color: #b23a1c; border: 1px solid #ecb7a6; border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body class="leaf">
+<main>
+<p class="small">The code style guide, version 0.1.1.</p><div class="doc"><hr />
+<p>name: lycs-text-styles
+version: 0.1.1</p>
+<hr />
+<h1>Code Styles</h1>
+<p>Readability is the first priority.</p>
+<h2>General Rules</h2>
+<ul>
+<li>Use ASD-STE100 non-strict mode with academic US English fallback.</li>
+<li>Use meaningful full words for every name.
+  No exceptions.</li>
+<li>Do not use an abbreviation.</li>
+<li>Write a documentation string for every function, type, module, and constant.
+  No exceptions.</li>
+<li>In documentation, put one complete sentence on one or more complete lines.
+  This rule applies to <code>README.md</code> and every other document.</li>
+<li>Follow <code>natural-language-styles.md</code> for every natural language text.</li>
+<li>For a markup language such as LaTeX, Typst, or Markdown, in a source file,
+  end each complete natural language sentence with one line break.
+  Use a line break within a long sentence to improve readability.
+  End each complete natural language paragraph with two line breaks.
+  Enforce the rendered text style when it contradicts these markup rules.</li>
+<li>For a docstring in a programming language, end each complete natural language sentence with one line break.
+  Use a line break within a long sentence to improve readability.
+  End each complete natural language paragraph with two line breaks.</li>
+<li>Use a maximum line length of 119 characters.</li>
+<li>Use line breaks to improve readability and to satisfy the line length limit.</li>
+<li>Write human-understandable, minimal, necessary tests.</li>
+<li>Reproduction baseline:</li>
+<li>Put all input data in the read-only <code>inputs/</code> directory.</li>
+<li>Put all output data in the read-write and temporary <code>.outputs/</code> directory.</li>
+<li>Record the tool versions and the random seed for a reported result.</li>
+<li>Use UTF-8 and LF.</li>
+<li>End every file with a newline.</li>
+</ul>
+<h2>Typography</h2>
+<ul>
+<li>For all programming languages, prefer an open-source and free monospace font.</li>
+<li>Prefer not to use a ligature while rendering the code.</li>
+</ul>
+<h2>Python</h2>
+<ul>
+<li>Use the Google Python Style Guide.</li>
+<li>Use 4-space indentation.</li>
+<li>Use <code>snake_case</code> for a function and a variable.</li>
+<li>Use type hints on public functions.</li>
+<li>Use a Google-style docstring.</li>
+<li>Use <code>ruff</code> for formatting and imports.</li>
+<li>Use <code>pytest</code> with <code>pytest.approx</code> for a numeric test.</li>
+</ul>
+<h2>C and C++</h2>
+<ul>
+<li>Use the Google C++ Style Guide for C++.</li>
+<li>Use the SEI CERT C Coding Standard for C.</li>
+<li>Use 2-space indentation.</li>
+<li>Use C17 for C and C++20 for C++.</li>
+<li>Use <code>snake_case</code> for a function and a variable.</li>
+<li>Use <code>CamelCase</code> for a type.</li>
+<li>Compile with warnings as errors.</li>
+<li>Do not invoke undefined behavior.</li>
+<li>Use fixed-width integer types.</li>
+<li>Use a Doxygen comment for every function, type, and constant.</li>
+</ul>
+<h3>C</h3>
+<ul>
+<li>Use <code>typedef struct</code> for a public struct type.</li>
+<li>Pair <code>malloc()</code> with <code>free()</code>.</li>
+<li>Use <code>snprintf()</code> instead of <code>sprintf()</code>.</li>
+<li>Use <code>size_t</code> for a size.</li>
+<li>Use Unity or CMocka for a test.</li>
+</ul>
+<h3>C++</h3>
+<ul>
+<li>Use RAII.</li>
+<li>Use <code>std::unique_ptr</code>, <code>std::vector</code>, and <code>std::string</code>.</li>
+<li>Do not use a raw <code>new</code> or <code>delete</code>.</li>
+<li>Use <code>enum class</code>.</li>
+<li>Use GoogleTest, Catch2, or doctest for a test.</li>
+</ul>
+<h2>R</h2>
+<ul>
+<li>Use the tidyverse style guide.</li>
+<li>Use 2-space indentation.</li>
+<li>Use <code>snake_case</code> for a function and a variable.</li>
+<li>Use <code>&lt;-</code> for assignment.</li>
+<li>Use <code>TRUE</code> and <code>FALSE</code>.</li>
+<li>Vectorize when a clear vector form exists.</li>
+<li>Use a roxygen2 comment.</li>
+<li>Use <code>testthat</code>.</li>
+<li>Call <code>set.seed()</code> before a random number.</li>
+</ul>
+<h2>MATLAB</h2>
+<ul>
+<li>Use MATLAB Style Guidelines 2.0.</li>
+<li>Use 4-space indentation.</li>
+<li>Use <code>lowerCamelCase</code> for a function and a variable.</li>
+<li>Use <code>UpperCamelCase</code> for a class.</li>
+<li>Use an <code>arguments</code> block for every public function.</li>
+<li>Preallocate an array before a loop.</li>
+<li>Use a help header.</li>
+<li>Use <code>matlab.unittest</code>.</li>
+<li>Call <code>rng(seed, "twister")</code> before a random number.</li>
+</ul>
+<h2>Fortran</h2>
+<ul>
+<li>Use the Fortran-lang best practices.</li>
+<li>Use 2-space indentation.</li>
+<li>Use <code>snake_case</code> for a name.</li>
+<li>Use <code>implicit none</code> in every program unit.</li>
+<li>Use <code>intent</code> on every dummy argument.</li>
+<li>Use <code>allocatable</code> instead of <code>pointer</code>.</li>
+<li>Use <code>error stop</code> for a fatal error.</li>
+<li>Use a Doxygen or FORD comment.</li>
+<li>Use <code>test-drive</code> with <code>fpm</code>.</li>
+</ul>
+<h2>TypeScript</h2>
+<ul>
+<li>Use the Google TypeScript Style Guide.</li>
+<li>Use 2-space indentation.</li>
+<li>Use <code>camelCase</code> for a function and a variable.</li>
+<li>Use <code>PascalCase</code> for a type.</li>
+<li>Use <code>const</code> by default.</li>
+<li>Do not use <code>any</code>.</li>
+<li>Use explicit return types on exported functions.</li>
+<li>Use a JSDoc comment.</li>
+<li>Use <code>node:test</code>.</li>
+</ul>
+<h2>JavaScript</h2>
+<ul>
+<li>Use the Google JavaScript Style Guide.</li>
+<li>Use 2-space indentation.</li>
+<li>Use <code>camelCase</code> for a function and a variable.</li>
+<li>Use <code>PascalCase</code> for a class.</li>
+<li>Use <code>const</code> by default.</li>
+<li>Use <code>===</code> and <code>!==</code>.</li>
+<li>Use ECMAScript modules.</li>
+<li>Use a JSDoc comment.</li>
+<li>Use <code>node:test</code>.</li>
+</ul>
+<h2>SQL</h2>
+<ul>
+<li>Use one SQL style for the project.</li>
+<li>Use uppercase keywords.</li>
+<li>Use <code>snake_case</code> for a table and a column.</li>
+<li>Use explicit <code>JOIN</code> clauses.</li>
+<li>Do not use <code>SELECT *</code> in a production query.</li>
+<li>Use parameterized queries.</li>
+<li>Use a comment for every table, view, and function.</li>
+<li>Test a query against a temporary database.</li>
+</ul>
+<h2>Fallback</h2>
+<ul>
+<li>Use the General Rules.</li>
+<li>Use the nearest language section for a related language.</li>
+<li>Use the CLRS pseudocode conventions for pseudocode.</li>
+<li>State the input, output, index base, and complexity.</li>
+<li>Use <code>&lt;-</code> for assignment and <code>=</code> for equality.</li>
+<li>Use <code>require</code> and <code>ensure</code> for a contract.</li>
+</ul></div>
+</main>
+</body>
+</html>

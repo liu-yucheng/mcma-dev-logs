@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Results briefing for 2026-12-15: 24 training pages, 24 DeepSeek Flash blind-test pages with the 15.7.40 blind miss repaired in session 2, 24 GLM 5.3 Flash pages, and the figure galleries.">
+<title>DSH 2026-12-15 &mdash; Results Briefing</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../lightbox.css">
+<style>
+.chart-canvas { position: relative; height: 320px; }
+.chart-note { font-size: .84rem; color: var(--muted); margin: 8px 0 0; }
+.callout { background: #fff8e6; border: 1px solid #eddcae; border-radius: 10px; padding: 16px 20px; margin: 18px 0; }
+.callout h3 { margin-top: 0; }
+.callout.bad { background: #fdf1ee; border-color: #ecb7a6; }
+.callout.win { background: #eaf6ee; border-color: #b9dcc4; }
+.gallery img { max-height: 300px; object-fit: contain; background: #fff; }
+#gallery-train .gallery, #gallery-test .gallery, #gallery-glm .gallery { grid-template-columns: repeat(3, 1fr); }
+#gallery-train .gallery img, #gallery-test .gallery img, #gallery-glm .gallery img { height: 280px; max-height: none; }
+@media (max-width: 1000px) { #gallery-train .gallery, #gallery-test .gallery, #gallery-glm .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { #gallery-train .gallery, #gallery-test .gallery, #gallery-glm .gallery { grid-template-columns: 1fr; } }
+.stat-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.stat-win { background: #eaf6ee; border-color: #b9dcc4; }
+.stat-win .num { color: #2f6f4f; }
+.stat-fix { background: #fff8e6; border-color: #eddcae; }
+.stat-fix .num { color: #9a5b00; }
+.stat-fig { background: #f2eefb; border-color: #d6cdec; }
+.stat-fig .num { color: #4c3a7a; }
+.fail-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+@media (max-width: 900px) { .fail-grid { grid-template-columns: 1fr; } }
+.fail-grid figure { margin: 0; }
+.fail-grid img { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.fail-grid figcaption { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+td.bad-num { color: #b23a1c; font-weight: 600; }
+td.good-num { color: #2f6f4f; font-weight: 600; }
+</style>
+<script src="assets/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Experiment Report &middot; 2026-12-15</div>
+    <h1>&#128202; Results Briefing</h1>
+    <p class="lede">&#129302; DeepSeek Flash trained the prompt on 24 problems and tested it on 24 unseen problems in 33.5 minutes. &#128220; The tuned prompt is 1,188 lines, 282 lines shorter than the raw prompt. &#10060; The blind pass missed 15.7.40: it used <code>x &le; y&sup2;</code> instead of <code>x &le; 1 &minus; z</code>. &#128295; A second root session repaired the page, scripts, and figure to the canonical mass 16/5 and centre <code>(5/14, 0, 2/7)</code>. &#127918; GLM 5.3 Flash also gives the canonical 15.7.40 values and passes its structural validator on all 24 pages, at much higher time and token cost.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Dev log home" aria-label="Dev log home">&#8962;</a>
+    <a href="index.html">&#128300; Overview</a>
+    <a href="agents.html">&#128736; Harness</a>
+    <a href="prompt-diff.html">&#128256; Prompt Diff</a>
+    <a href="briefing.html" aria-current="page">&#128202; Results Briefing</a>
+    <a href="comparison.html">&#128444; Result Comparison</a>
+    <a href="explorer.html">&#128269; Results Explorer</a>
+    <a href="plans.html">&#128506; Future Plans</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="glance">
+  <h2>&#127937; Result at a glance</h2>
+  <div class="stat-grid">
+    <div class="stat"><div class="num">24</div><div class="lbl">&#129302; Training pages</div></div>
+    <div class="stat"><div class="num">24</div><div class="lbl">&#129514; DeepSeek blind-test pages</div></div>
+    <div class="stat"><div class="num">24</div><div class="lbl">&#127918; GLM cross-model pages</div></div>
+    <div class="stat stat-win"><div class="num">8 / 8</div><div class="lbl">&#9989; Canonical anchors correct after repair</div></div>
+    <div class="stat stat-fix"><div class="num">2</div><div class="lbl">&#128295; DeepSeek test root sessions (blind pass + repair)</div></div>
+    <div class="stat stat-win"><div class="num">24 / 24</div><div class="lbl">&#9989; GLM structural validator PASS</div></div>
+    <div class="stat stat-fig"><div class="num">75</div><div class="lbl">&#127912; Generated figures in all three workspaces</div></div>
+  </div>
+  <p>&#128204; The run writes 24 pages in the training workspace, 24 pages in the DeepSeek test workspace, and 24 pages in the GLM test workspace. Every page is a standalone HTML file with inline KaTeX and an embedded PNG. The bank has 48 exercises: 24 training and 24 testing.</p>
+  <p>&#128203; The log has no numeric figure score. The measurable checks in this chapter are page counts, figure counts, script counts, the structural validator, the shared canonical anchors, and the 15.7.40 blind miss and repair. The figure galleries let a reader judge the visual quality directly.</p>
+</section>
+
+<section id="workload">
+  <h2>&#128200; Workload across the three workspaces</h2>
+  <div class="chart-grid">
+    <div class="chart-box">
+      <div class="chart-canvas"><canvas id="chartClock"></canvas></div>
+      <p class="chart-note">&#128200; Chart 1 &mdash; Clock time and CPU time in hours. The DeepSeek test includes both the blind pass and the repair session. The GLM CPU time is 20.7 hours because subagents run in parallel.</p>
+    </div>
+    <div class="chart-box">
+      <div class="chart-canvas"><canvas id="chartTokens"></canvas></div>
+      <p class="chart-note">&#128200; Chart 2 &mdash; Total tokens in millions across the full session tree.</p>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Metric</th><th class="num">DeepSeek training</th><th class="num">DeepSeek test</th><th class="num">GLM test</th></tr></thead>
+    <tbody>
+      <tr><td>&#128193; Workspace</td><td>dsh-ds-flash-workspace-20261215-1</td><td>dsh-ds-flash-workspace-20261215-2</td><td>dsh-glm-workspace-20261215-3</td></tr>
+      <tr><td>&#129302; Model</td><td>deepseek-flash</td><td>deepseek-flash</td><td>zhipu/glm-5.3-flash</td></tr>
+      <tr><td>&#128196; Pages</td><td class="num">24</td><td class="num">24</td><td class="num">24</td></tr>
+      <tr><td>&#127912; Figures</td><td class="num">24</td><td class="num">24</td><td class="num">27</td></tr>
+      <tr><td>&#129518; Step scripts</td><td class="num">51</td><td class="num">24</td><td class="num">65</td></tr>
+      <tr><td>&#129302; Sessions</td><td class="num">42</td><td class="num">2</td><td class="num">80</td></tr>
+      <tr><td>&#128260; Turns</td><td class="num">47</td><td class="num">2</td><td class="num">91</td></tr>
+      <tr><td>&#128204; Steps</td><td class="num">2,273</td><td class="num">173</td><td class="num">2,272</td></tr>
+      <tr><td>&#9201; Clock time</td><td class="num">4.03 h</td><td class="num">0.60 h</td><td class="num">6.21 h</td></tr>
+      <tr><td>&#128200; CPU time</td><td class="num">4.42 h</td><td class="num">0.58 h</td><td class="num">20.70 h</td></tr>
+      <tr><td>&#129518; Total tokens</td><td class="num">262.6 M</td><td class="num">23.9 M</td><td class="num">234.1 M</td></tr>
+      <tr><td>&#9889; Output decode</td><td class="num">266.7 tok/s</td><td class="num">330.1 tok/s</td><td class="num">60.7 tok/s</td></tr>
+      <tr><td>&#128230; HTML size</td><td class="num">24.1 MB</td><td class="num">21.2 MB</td><td class="num">24.1 MB</td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; The DeepSeek training workspace carries 41 subagents and 1,283 background jobs. The DeepSeek test workspace has two root sessions, no subagents, and 131 background jobs. Its blind pass is 33.5 minutes; its repair session adds 27 steps and about 2.8 minutes. The GLM workspace has 79 subagents and 1,094 background jobs, including 3 workflow jobs.</p>
+</section>
+
+<section id="training">
+  <h2>&#127912; The 24 training problems</h2>
+  <p>&#128204; The training set has 11 surface problems from 12.6, 10 triple-integral problems from 15.7, and 3 problems from 15.8 and 15.9. The workspace records 24 face-to-face solves, 2 fixture tests, and 15 refine subagents.</p>
+  <table>
+    <thead><tr><th>Section</th><th class="num">Problems</th><th>Folders</th></tr></thead>
+    <tbody>
+      <tr><td>&#127760; 12.6 Cylinders and Quadric Surfaces</td><td class="num">11</td><td>12.6.3, 12.6.4, 12.6.5, 12.6.11, 12.6.12, 12.6.13, 12.6.14, 12.6.15, 12.6.29, 12.6.30, 12.6.31.</td></tr>
+      <tr><td>&#128230; 15.7 Triple Integrals</td><td class="num">10</td><td>15.7.17, 15.7.20, 15.7.21, 15.7.27, 15.7.28, 15.7.31, 15.7.39, 15.7.46, 15.7.49, 15.7.54.</td></tr>
+      <tr><td>&#128208; 15.8 Triple Integrals in Cylindrical Coordinates</td><td class="num">1</td><td>15.8.14.</td></tr>
+      <tr><td>&#127760; 15.9 Triple Integrals in Spherical Coordinates</td><td class="num">2</td><td>15.9.43, 15.9.45.</td></tr>
+    </tbody>
+  </table>
+  <p>&#128204; The training workspace summary records these prompt changes: separate trace wireframes from filled quadrics, add the six-order four-panel layout, add projection rays and construction panels, add alpha and interior-slice defaults, and check that the embedded PNG bytes match the file.</p>
+
+  <div id="gallery-train">
+    <h3>&#128444; Training figure samples</h3>
+    <p>&#128204; These are full-size training figures. Each one shows a rule from the tuned prompt. Click a figure to zoom.</p>
+    <div class="gallery">
+      <figure>
+        <img class="zimg" src="assets/briefing/train-12.6.11.png" alt="Training 12.6.11: a trace sketch of the elliptic paraboloid x = y squared plus 4 z squared.">
+        <figcaption>&#127760; 12.6.11 &mdash; a trace wireframe with a red parabola in <code>z=0</code>, a blue parabola in <code>y=0</code>, and a teal ellipse at <code>x=4</code>.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/train-12.6.30.png" alt="Training 12.6.30: a 2 by 2 explanatory composite for an elliptic paraboloid.">
+        <figcaption>&#127760; 12.6.30 &mdash; the 2&times;2 composite requested by the tuned prompt: surface, slices, sections, and traces in one figure.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/train-15.7.21.png" alt="Training 15.7.21: a 2D region and a 3D solid bounded by a parabolic cylinder and a plane.">
+        <figcaption>&#128230; 15.7.21 &mdash; the two-panel volume layout. The left panel gives the projection; the right panel gives the solid.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/train-15.7.28.png" alt="Training 15.7.28: a solid bounded by a parabolic cylinder and planes with labeled boundaries.">
+        <figcaption>&#128208; 15.7.28 &mdash; the solid with translucent faces, boundary curves, and labeled limits.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/train-15.7.31.png" alt="Training 15.7.31: a 3D solid on top and three labeled 2D projections below.">
+        <figcaption>&#128200; 15.7.31 &mdash; the six-order family: one 3D solid on top and three 2D projections below.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/train-15.8.14.png" alt="Training 15.8.14: two paraboloids forming a lens-shaped solid with labeled surfaces.">
+        <figcaption>&#128208; 15.8.14 &mdash; the lens between two paraboloids, with a projection and labeled surfaces.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/train-15.9.43.png" alt="Training 15.9.43: a silo with a cylindrical wall and a hemispherical roof.">
+        <figcaption>&#128421; 15.9.43 &mdash; the silo from the graphing-device exercise, with the wall and the roof labelled.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/train-15.9.45.png" alt="Training 15.9.45: a bumpy sphere in a multi-hue palette.">
+        <figcaption>&#127752; 15.9.45 &mdash; the bumpy sphere with a multi-hue body and a true-scale projection.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="test">
+  <h2>&#129514; The 24 blind-test problems</h2>
+  <p>&#128204; The test workspace has the same tuned prompt and the other 24 problems. Session 1 is a blind pass. Session 2 repairs 15.7.40 against the canonical scan. Eight of these problems come from the 2026-12-08 test split and act as regression anchors: 12.6.8, 12.6.20, 12.6.35, 12.6.36, 15.7.18, 15.7.23, 15.7.32, and 15.7.40.</p>
+  <table>
+    <thead><tr><th>Problem</th><th>Type</th><th>DeepSeek Flash page (final)</th><th>Check</th></tr></thead>
+    <tbody>
+      <tr><td>12.6.6</td><td>&#127760; Surface</td><td>Parabolic cylinder <code>y = z&sup2;</code>, rulings parallel to x.</td><td>Matches GLM classification.</td></tr>
+      <tr><td>12.6.7</td><td>&#127760; Surface</td><td>Hyperbolic cylinder <code>xy = 1</code>, rulings parallel to z, two sheets.</td><td>Matches GLM classification.</td></tr>
+      <tr><td>12.6.8</td><td>&#127760; Surface</td><td>Sine cylinder <code>z = sin y</code>, rulings parallel to x.</td><td><span class="good-num">&#9989; Canonical anchor.</span></td></tr>
+      <tr><td>12.6.16</td><td>&#127760; Surface</td><td>Elliptic paraboloid <code>4x&sup2; + 9y&sup2; + z = 0</code>, opens toward &minus;z.</td><td>Matches GLM classification.</td></tr>
+      <tr><td>12.6.17</td><td>&#127760; Surface</td><td>Ellipsoid <code>36x&sup2; + y&sup2; + 36z&sup2; = 36</code>, semiaxes 1, 6, 1.</td><td>Matches GLM classification.</td></tr>
+      <tr><td>12.6.18</td><td>&#127760; Surface</td><td>Hyperboloid of one sheet, axis y.</td><td>Matches GLM classification.</td></tr>
+      <tr><td>12.6.19</td><td>&#127760; Surface</td><td>Hyperbolic paraboloid <code>y = z&sup2; &minus; x&sup2;</code>, saddle at origin.</td><td>Matches GLM classification.</td></tr>
+      <tr><td>12.6.20</td><td>&#127760; Surface</td><td>Hyperbolic paraboloid <code>x = y&sup2; &minus; z&sup2;</code>, saddle at origin.</td><td><span class="good-num">&#9989; Canonical anchor.</span></td></tr>
+      <tr><td>12.6.32</td><td>&#127760; Surface</td><td>Hyperboloid of two sheets <code>y&sup2;/4 &minus; x&sup2;/4 &minus; z&sup2; = 1</code>, axis y, vertices <code>(0, &plusmn;2, 0)</code>.</td><td>Matches GLM classification.</td></tr>
+      <tr><td>12.6.33</td><td>&#127760; Surface</td><td>Ellipsoid centred at <code>(0, 2, 3)</code>, semiaxes 1, 2, 1.</td><td>Matches GLM classification.</td></tr>
+      <tr><td>12.6.34</td><td>&#127760; Surface</td><td>Elliptic paraboloid <code>x = 4(y &minus; 2)&sup2; + (z &minus; 2)&sup2;</code>, vertex <code>(0, 2, 2)</code>.</td><td>Matches GLM classification.</td></tr>
+      <tr><td>12.6.35</td><td>&#127760; Surface</td><td>Double cone <code>(y + 1)&sup2; = (x &minus; 2)&sup2; + (z &minus; 1)&sup2;</code>, vertex <code>(2, &minus;1, 1)</code>.</td><td><span class="good-num">&#9989; Canonical anchor.</span></td></tr>
+      <tr><td>12.6.36</td><td>&#127760; Surface</td><td>Hyperboloid of one sheet, centre <code>(1, 1, &minus;2)</code>, axis parallel to y.</td><td><span class="good-num">&#9989; Canonical anchor.</span></td></tr>
+      <tr><td>15.7.18</td><td>&#128230; Integral</td><td><code>&iiint_E z dV = 27/8</code>.</td><td><span class="good-num">&#9989; Canonical anchor.</span></td></tr>
+      <tr><td>15.7.22</td><td>&#128230; Integral</td><td><code>V = 20&pi;</code>.</td><td>Same value on GLM page.</td></tr>
+      <tr><td>15.7.23</td><td>&#128230; Integral</td><td>First-octant wedge; <code>V = &pi;/4 &minus; 1/3</code>.</td><td><span class="good-num">&#9989; Canonical anchor.</span></td></tr>
+      <tr><td>15.7.29</td><td>&#128230; Integral</td><td>Six orders; <code>V = 4&pi;</code>.</td><td>Same value on GLM page.</td></tr>
+      <tr><td>15.7.30</td><td>&#128230; Integral</td><td>Six orders; <code>V = 36&pi;</code>.</td><td>Same value on GLM page.</td></tr>
+      <tr><td>15.7.32</td><td>&#128230; Integral</td><td>Six orders; <code>V = 2/3</code>.</td><td><span class="good-num">&#9989; Canonical anchor.</span></td></tr>
+      <tr><td>15.7.40</td><td>&#128230; Integral</td><td><code>M = 16/5</code>; centre <code>(5/14, 0, 2/7)</code>.</td><td><span class="good-num">&#9989; Canonical anchor after session 2 repair.</span> The blind pass gave <code>M = 16/15</code> and <code>(3/14, 0, 2/7)</code>.</td></tr>
+      <tr><td>15.7.47</td><td>&#128230; Integral</td><td>Setup of M, centre, and I<sub>z</sub>; no closed form required.</td><td>Same setup on GLM page.</td></tr>
+      <tr><td>15.7.50</td><td>&#128230; Integral</td><td><code>M = 56/5</code>; <code>x&#772; &asymp; 0.375</code>, <code>y&#772; &asymp; 2.209</code>, <code>z&#772; = 0.938</code>; <code>I<sub>z</sub> = 10464/175</code>.</td><td>Same values on GLM page.</td></tr>
+      <tr><td>15.7.55</td><td>&#128230; Integral</td><td><code>E = {x&sup2; + 2y&sup2; + 3z&sup2; &le; 1}</code>; maximum <code>4&pi;&radic;6/45</code>.</td><td>Same values on GLM page.</td></tr>
+      <tr><td>15.8.26</td><td>&#128230; Integral</td><td><code>V = 2a&sup3;(3&pi; &minus; 4)/9</code>.</td><td>Same value on GLM page.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; The check column records what this log verified. The eight canonical anchors are the problems shared with the 2026-12-08 test split. The other rows record agreement between the two workspaces, not an independent canonical check. The GLM structural validator passes 24 of 24 pages; it checks page structure, not mathematical values.</p>
+  <p class="small">&#128444; See <a href="comparison.html">Result Comparison</a> for the side-by-side canonical, DeepSeek V4.1 Flash, and GLM 5.3 Flash figures for all 24 blind-test problems.</p>
+
+  <div class="callout">
+    <h3>&#128295; The 15.7.40 blind miss and its repair</h3>
+    <p>&#128204; The solid is bounded by the parabolic cylinder <code>z = 1 &minus; y&sup2;</code> and the planes <code>x + z = 1</code>, <code>x = 0</code>, and <code>z = 0</code>, with density 4. The correct bounds are <code>&minus;1 &le; y &le; 1</code>, <code>0 &le; z &le; 1 &minus; y&sup2;</code>, and <code>0 &le; x &le; 1 &minus; z</code>.</p>
+    <p>&#10060; The blind page uses <code>0 &le; x &le; y&sup2;</code>. That swaps the plane <code>x + z = 1</code> for the cylinder <code>x = y&sup2;</code>. The resulting volume is <code>4/15</code>, mass <code>16/15</code>, and x-center <code>3/14</code>. The page does report the correct z-center <code>2/7</code>.</p>
+    <p>&#128295; Session 2 reads the canonical scan and fixes the region bounds, mass, three moments, symmetry argument, boxed answer, figure faces, projection panel, and page assets. The repaired page gives volume <code>4/5</code>, mass <code>16/5</code>, moments <code>M<sub>yz</sub> = 8/7</code>, <code>M<sub>xz</sub> = 0</code>, <code>M<sub>xy</sub> = 32/35</code>, and centre <code>(5/14, 0, 2/7)</code>.</p>
+    <p>&#9989; The GLM blind run also gives <code>0 &le; x &le; 1 &minus; z</code>, mass <code>16/5</code>, and centre <code>(5/14, 0, 2/7)</code>. These match the canonical scan and the repaired DeepSeek page.</p>
+  </div>
+
+  <div class="fail-grid">
+    <figure>
+      <a href="assets/briefing/canonical-15.7.40.png" target="_blank" rel="noopener"><img src="assets/briefing/canonical-15.7.40.png" alt="Canonical solution scan for 15.7.40."></a>
+      <figcaption>&#128218; Canonical 15.7.40 &mdash; mass 16/5 and centre <code>(5/14, 0, 2/7)</code>. <a href="explorer/dataset/testing/calculus-15.7.40/canonical-solution.html">Open the scan pair</a>.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/briefing/test-15.7.40.png" target="_blank" rel="noopener"><img src="assets/briefing/test-15.7.40.png" alt="DeepSeek Flash test figure for 15.7.40 after the session 2 repair."></a>
+      <figcaption>&#128295; DeepSeek Flash 15.7.40 after session 2 &mdash; the repaired solid and yz-projection. <a href="explorer/testing/calculus-15.7.40/attempt.html">Open the repaired page</a>.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/briefing/glm-15.7.40.png" target="_blank" rel="noopener"><img src="assets/briefing/glm-15.7.40.png" alt="GLM 5.3 Flash cross-model figure for 15.7.40."></a>
+      <figcaption>&#9989; GLM 5.3 Flash 15.7.40 &mdash; the blind run uses the correct x bound and reaches the canonical values. <a href="explorer/second-model/calculus-15.7.40/attempt.html">Open the GLM page</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="visual-test">
+  <h2>&#127912; DeepSeek Flash test figures</h2>
+  <p>&#128204; These figures show the test output. The 15.7.32 figure is the six-order tetrahedron. The 15.7.40 figure is the repaired mass-and-center solid. The 15.8.26 figure is the sphere cut by a cylinder. Click a figure to zoom.</p>
+  <div id="gallery-test">
+    <div class="gallery">
+      <figure>
+        <img class="zimg" src="assets/briefing/test-12.6.20.png" alt="DeepSeek Flash test 12.6.20: a hyperbolic paraboloid saddle with traces.">
+        <figcaption>&#127760; 12.6.20 &mdash; the saddle <code>x = y&sup2; &minus; z&sup2;</code> with coordinate-plane traces.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/test-12.6.35.png" alt="DeepSeek Flash test 12.6.35: a double cone with two nappes and a vertex.">
+        <figcaption>&#127760; 12.6.35 &mdash; the shifted double cone and its vertex.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/test-15.7.23.png" alt="DeepSeek Flash test 15.7.23: a 2D region and 3D wedge for the corrected wedge volume.">
+        <figcaption>&#9989; 15.7.23 &mdash; the wedge with region <code>0 &le; y &le; x</code>, giving <code>&pi;/4 &minus; 1/3</code>.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/test-15.7.32.png" alt="DeepSeek Flash test 15.7.32: a tetrahedron and three projections.">
+        <figcaption>&#9989; 15.7.32 &mdash; the tetrahedron and its three 2D projections for six orders.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/test-15.7.40.png" alt="DeepSeek Flash test 15.7.40 after repair: the solid with the corrected x bound.">
+        <figcaption>&#128295; 15.7.40 &mdash; repaired in session 2 with the corrected solid and canonical mass and centre.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/test-15.8.26.png" alt="DeepSeek Flash test 15.8.26: a sphere and a cylinder on the same axes.">
+        <figcaption>&#128208; 15.8.26 &mdash; the sphere and the cylinder <code>r = a cos &theta;</code> with combined views.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="visual-glm">
+  <h2>&#127918; GLM 5.3 Flash comparison figures</h2>
+  <p>&#128204; These are the GLM pages for five test problems. The 15.7.40 figure and answer use the correct solid. The other four show the GLM figure style on the same problems as the DeepSeek test. Click a figure to zoom.</p>
+  <div id="gallery-glm">
+    <div class="gallery">
+      <figure>
+        <img class="zimg" src="assets/briefing/glm-12.6.16.png" alt="GLM test 12.6.16: an elliptic paraboloid opening downward.">
+        <figcaption>&#127760; 12.6.16 &mdash; the downward elliptic paraboloid <code>4x&sup2; + 9y&sup2; + z = 0</code>.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/glm-12.6.20.png" alt="GLM test 12.6.20: a hyperbolic paraboloid saddle with traces.">
+        <figcaption>&#127760; 12.6.20 &mdash; the same saddle as the DeepSeek test, in the GLM layout.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/glm-15.7.32.png" alt="GLM test 15.7.32: a tetrahedron with three projections and six orders.">
+        <figcaption>&#9989; 15.7.32 &mdash; the six-order tetrahedron with three projection panels.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/glm-15.7.40.png" alt="GLM test 15.7.40: the correct mass and center solid with projection and cutting surfaces.">
+        <figcaption>&#9989; 15.7.40 &mdash; the correct solid with projection, cutting surfaces, and the canonical mass and center.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/glm-15.8.26.png" alt="GLM test 15.8.26: a sphere cut by a cylinder with multiple panels.">
+        <figcaption>&#128208; 15.8.26 &mdash; the sphere-cylinder solid with component panels.</figcaption>
+      </figure>
+      <figure>
+        <img class="zimg" src="assets/briefing/canonical-15.7.23.png" alt="Canonical solution scan for 15.7.23.">
+        <figcaption>&#128218; Canonical 15.7.23 &mdash; the regression anchor for the corrected wedge volume.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="bottom-line">
+  <h2>&#128204; Bottom line</h2>
+  <ul>
+    <li>&#129302; <strong>DeepSeek Flash training is complete.</strong> 24 of 24 pages, 24 figures, and 51 step scripts exist. The tuned prompt is 1,188 lines.
+      <ul>
+        <li>&#127912; The tuned prompt uses a figure-job table and a smaller plotting module.</li>
+        <li>&#128203; The fixed style sections stay identical to the raw prompt.</li>
+      </ul>
+    </li>
+    <li>&#129514; <strong>The DeepSeek blind pass is fast and has one math miss.</strong> 24 pages in 33.5 minutes with one turn and no subagents.
+      <ul>
+        <li>&#10060; 15.7.40 uses the wrong x bound: mass 16/15 instead of 16/5, x-center 3/14 instead of 5/14.</li>
+        <li>&#128295; Session 2 repairs 15.7.40 against the canonical scan. All eight 2026-12-08 anchors pass after repair.</li>
+      </ul>
+    </li>
+    <li>&#127918; <strong>GLM also gives the canonical 15.7.40 values and costs much more.</strong> 24 pages, 27 figures, and a structural PASS on 24 of 24 pages.
+      <ul>
+        <li>&#9989; 15.7.40 gives mass 16/5 and centre <code>(5/14, 0, 2/7)</code> without a repair session.</li>
+        <li>&#9201; 6 h 13 m clock, 79 subagents, 91 turns, and 3 workflow jobs with credit interruptions.</li>
+      </ul>
+    </li>
+    <li>&#128260; <strong>The next test is prompt v2.</strong> The post-run v2 prompt adds a verification discipline section. It is not used in this log.
+      <ul>
+        <li>&#127919; Run v1 and v2 on the same 24 problems and compare math verdict, figure verdict, turns, tokens, and clock time.</li>
+        <li>&#128295; Add a math-answer gate so a page such as the blind 15.7.40 fails automatically. See <a href="plans.html">Future Plans</a>.</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+<script src="../lightbox.js"></script>
+<script>
+Chart.defaults.font.family = "Arial, sans-serif";
+Chart.defaults.color = "#1c2128";
+
+const BLUE = "#2f446f";
+const AMBER = "#e8a33d";
+const RED = "#b23a1c";
+const GREEN = "#2f6f4f";
+const GREY = "#5b6b7e";
+const LIGHT = "#9ec0f0";
+const PURPLE = "#6f5bb5";
+
+new Chart(document.getElementById("chartClock"), {
+  type: "bar",
+  data: {
+    labels: ["DeepSeek training", "DeepSeek test", "GLM test"],
+    datasets: [
+      { label: "Clock hours", data: [4.03, 0.60, 6.21], backgroundColor: BLUE, borderRadius: 5 },
+      { label: "CPU hours", data: [4.42, 0.58, 20.70], backgroundColor: AMBER, borderRadius: 5 }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      title: { display: true, text: "Clock and CPU time by workspace (hours)" },
+      legend: { position: "bottom" }
+    },
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: "Hours" } }
+    }
+  }
+});
+
+new Chart(document.getElementById("chartTokens"), {
+  type: "bar",
+  data: {
+    labels: ["DeepSeek training", "DeepSeek test", "GLM test"],
+    datasets: [{
+      label: "Total tokens (millions)",
+      data: [262.6, 23.9, 234.1],
+      backgroundColor: [GREEN, LIGHT, RED],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      title: { display: true, text: "Total tokens across the session tree" },
+      legend: { display: false }
+    },
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: "Millions of tokens" } }
+    }
+  }
+});
+</script>
+
+</body>
+</html>

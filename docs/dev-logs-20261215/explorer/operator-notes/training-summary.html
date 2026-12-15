@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#128221; training-summary</title>
+<style>
+body { margin: 0; background: #f9f9f9; color: #1c2128; font-family: Cambria, Georgia, serif; line-height: 1.6; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 30px 60px; background: #fff; }
+h1 { font-size: 1.55rem; margin: 0 0 6px; }
+h2 { font-size: 1.18rem; margin: 28px 0 10px; border-bottom: 2px solid #0f52b0; padding-bottom: 4px; }
+.small { color: #59626f; font-size: .88rem; }
+img { max-width: 100%; height: auto; display: block; border: 1px solid #e2e6ec; border-radius: 6px; }
+pre { background: #0f1a24; color: #d7e4f0; padding: 14px 16px; border-radius: 8px; overflow: auto; font-size: .82rem; line-height: 1.45; font-family: "Cascadia Mono", Consolas, monospace; }
+code { font-family: "Cascadia Mono", Consolas, monospace; }
+.doc h2 { border-bottom: 1px solid #e2e6ec; }
+.doc table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 12px 0; }
+.doc th, .doc td { border: 1px solid #e2e6ec; padding: 6px 8px; text-align: left; vertical-align: top; }
+.doc th { background: #f6f8fa; }
+.doc blockquote { border-left: 4px solid #e2e6ec; margin: 12px 0; padding: 4px 14px; color: #59626f; }
+.ff { font-family: var(--mono); background: #fdf1ee; color: #b23a1c; border: 1px solid #ecb7a6; border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body class="leaf">
+<main>
+<p class="small">The session summary for the DeepSeek Flash training workspace.</p><div class="doc"><h1>📋 Session Summary</h1>
+<ul>
+<li>🆔 Session: <code>session-4da189f6-9f2e-4289-9ed1-4c90698d655e</code></li>
+<li>🏷️ Title: <code>20261215-1-training</code></li>
+<li>🧭 Preset: <code>standard</code></li>
+<li>🧠 Model: <code>deepseek-flash</code> on DeepSeek Harness</li>
+<li>📂 Working directory: <code>dsh-ds-flash-workspace-20261215-1</code></li>
+<li>
+<p>🗓️ Span: 2026-12-15 09:21–13:26 Asia/Shanghai</p>
+</li>
+<li>
+<p>🎯 Goal</p>
+</li>
+<li>📝 Tune 24 copies of <code>prompt-20261215-1-tuned.md</code> from <code>prompt-20261215-1-raw.md</code>.</li>
+<li>🚫 Keep prompts problem-agnostic; add only generalizable techniques.</li>
+<li>🖼️ Produce <code>attempt.html</code> per problem from <code>problem.png</code> and the tuned prompt.</li>
+<li>🎯 Match plots in <code>solution.png</code> without copying UI style or cheating.</li>
+<li>
+<p>🔁 Revise pages and prompt from user feedback; test prompts on unseen problems.</p>
+</li>
+<li>
+<p>📈 Metrics</p>
+</li>
+<li>⏱️ Clock: 14505.124 s (~4.03 h); active CPU: 15919.875 s.</li>
+<li>🧠 Tokens: 262,615,997 total.<ul>
+<li>📥 Input, no cache hit: 3,311,672.</li>
+<li>📥 Input, cache hit: 257,345,920.</li>
+<li>📤 Output: 1,958,405.</li>
+</ul>
+</li>
+<li>🌳 Sessions: 42 total (1 parent, 41 subagents).</li>
+<li>🔄 Turns: 47; steps: 2273 (parent 236, subagent 2037).</li>
+<li>🛠️ Parent tools: read_image 103, bash 83, subagent 49, wait_agent 48, edit 31.</li>
+<li>
+<p>⚙️ Background jobs: 1283 bash jobs; 1280 completed, 3 killed; 4002.898 s total.</p>
+</li>
+<li>
+<p>🪜 Turns</p>
+</li>
+<li>1️⃣ Turn 1 (100 steps): analyzed 24 problems and solutions; prototyped plots.<ul>
+<li>Built tuned prompt; tested 2 fixtures; copied prompt to 24 dirs.</li>
+</ul>
+</li>
+<li>2️⃣ Turn 2 (62 steps): spawned 24 solve subagents; collected and audited pages.</li>
+<li>3️⃣–4️⃣ Turns 3–4: user-aborted requests; no final answer.</li>
+<li>5️⃣ Turn 5 (42 steps): refined 19 pages via 8 subagents; updated prompt.</li>
+<li>
+<p>6️⃣ Turn 6 (30 steps): fixed 3 pages and deepened 6 quadric pages via 7 subagents.</p>
+</li>
+<li>
+<p>🤖 Subagents (41 total; all completed)</p>
+</li>
+<li>🧪 Tests (2): <code>test-quadric</code> and <code>test-triple</code> ran on unseen fixtures without <code>solution.png</code>.<ul>
+<li>Found label clipping, first-octant axes, plane colors, white border, and KaTeX namespace issues.</li>
+</ul>
+</li>
+<li>🧮 Solves (24): <code>solve-12-6-*</code> for 11 quadrics and <code>solve-15-*</code> for 13 integral problems.<ul>
+<li>Quadrics: cylinder, elliptic cylinder, parabolic cylinder, paraboloids, cones, ellipsoid, hyperboloid, saddle.</li>
+<li>Integrals: volumes, centroids, moments, average value, iterated orders, silo, and bumpy sphere.</li>
+<li>Reports include answers, plots, SymPy checks, numerical checks, and rendered HTML checks.</li>
+</ul>
+</li>
+<li>🎨 Refine round 1 (8): <code>refine-quadrics</code>, <code>refine-cylinders</code>, <code>refine-projections</code>, <code>refine-opacity</code>.<ul>
+<li>Also <code>refine-15-7-28</code>, <code>refine-39-49</code>, <code>deepen-15-8-14</code>, and <code>deepen-15-9-43-45</code>.</li>
+</ul>
+</li>
+<li>🔧 Refine round 2 (7): <code>fix-15-7-39-persp</code>, <code>fix-15-7-28-surfaces</code>, <code>fix-15-7-17-depth</code>.<ul>
+<li>Also <code>deepen-12-6-3-4</code>, <code>deepen-12-6-5-29</code>, <code>deepen-12-6-30</code>, and <code>deepen-12-6-31</code>.</li>
+</ul>
+</li>
+<li>
+<p>⚙️ Job kills: 3 killed bash jobs in <code>solve-12-6-30</code>, <code>deepen-12-6-31</code>, and <code>solve-15-8-14</code>.</p>
+</li>
+<li>
+<p>🧠 Key Prompt Changes</p>
+</li>
+<li>🧭 Select figure type from the math task, not from problem number or fixed template.</li>
+<li>🎥 Tune camera, axis direction, palette, grid density, and panel layout.</li>
+<li>🕸️ Separate trace wireframes, filled quadrics, triple-integral solids, and CAS-style plots.</li>
+<li>🧱 Add four-panel layouts for all six integral orders and first-octant axis rules.</li>
+<li>🧩 Embed plotting helpers; output tight white-bordered PNGs; inline KaTeX and Base64 images.</li>
+<li>🔍 Add alpha defaults, interior slices, projection rays, construction panels, and perspective checks.</li>
+<li>
+<p>✅ Check PNG byte match, forbid external URLs, and forbid <code>solution.png</code> references.</p>
+</li>
+<li>
+<p>📦 Final Deliverables (24/24 directories)</p>
+</li>
+<li>📝 <code>prompt-20261215-1-tuned.md</code>: identical in all 24 dirs; no problem-specific tokens.</li>
+<li>🌐 <code>attempt.html</code>: standalone page with inline KaTeX and one embedded figure.</li>
+<li>🖼️ <code>attempt/part1_figure1.png</code>: reference-style figure; Base64 copy in <code>part1_figure1.b64.txt</code>.</li>
+<li>
+<p>🧾 Support files: <code>part1_figure1.py</code>, <code>part1_step*.py</code>, <code>build_html.py</code>, and <code>plan.md</code>.</p>
+</li>
+<li>
+<p>✅ Verification &amp; Cleanup</p>
+</li>
+<li>🧮 Parent and subagents ran SymPy, NumPy/SciPy, Monte Carlo, and headless Chrome checks.</li>
+<li>📊 Audit passed: one figure per page; Base64 matches PNG; no external URLs; no solution image references.</li>
+<li>🧹 Scratch dirs, caches, and temporary files removed; <code>stats.json</code> kept at workspace root.</li>
+<li>⚠️ Turns 3–4 were aborted by the user; revised requests completed in turns 5–6.</li>
+</ul></div>
+</main>
+</body>
+</html>
