@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#128221; test-summary</title>
+<style>
+body { margin: 0; background: #f9f9f9; color: #1c2128; font-family: Cambria, Georgia, serif; line-height: 1.6; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 30px 60px; background: #fff; }
+h1 { font-size: 1.55rem; margin: 0 0 6px; }
+h2 { font-size: 1.18rem; margin: 28px 0 10px; border-bottom: 2px solid #0f52b0; padding-bottom: 4px; }
+.small { color: #59626f; font-size: .88rem; }
+img { max-width: 100%; height: auto; display: block; border: 1px solid #e2e6ec; border-radius: 6px; }
+pre { background: #0f1a24; color: #d7e4f0; padding: 14px 16px; border-radius: 8px; overflow: auto; font-size: .82rem; line-height: 1.45; font-family: "Cascadia Mono", Consolas, monospace; }
+code { font-family: "Cascadia Mono", Consolas, monospace; }
+.doc h2 { border-bottom: 1px solid #e2e6ec; }
+.doc table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 12px 0; }
+.doc th, .doc td { border: 1px solid #e2e6ec; padding: 6px 8px; text-align: left; vertical-align: top; }
+.doc th { background: #f6f8fa; }
+.doc blockquote { border-left: 4px solid #e2e6ec; margin: 12px 0; padding: 4px 14px; color: #59626f; }
+.ff { font-family: var(--mono); background: #fdf1ee; color: #b23a1c; border: 1px solid #ecb7a6; border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body class="leaf">
+<main>
+<p class="small">The session summary for the DeepSeek Flash blind-test and repair workspace.</p><div class="doc"><h1>🧾 Session Summary: DeepSeek Harness session tree</h1>
+<ul>
+<li>🪪 <strong>Identity</strong></li>
+<li>🆔 <strong>Root session 1</strong>: <code>session-750de3f8-ce61-4e79-86d1-13920aa304f9</code>.</li>
+<li>🆔 <strong>Root session 2</strong>: <code>session-db195007-1b6d-4af8-be13-ba013c29fea6</code>.</li>
+<li>🤖 <strong>Harness</strong>: DeepSeek Harness with the <code>deepseek-flash</code> model and the <code>standard</code> preset.</li>
+<li>📁 <strong>Working directory</strong>: <code>dsh-ds-flash-workspace-20261215-2</code>.</li>
+<li>🕒 <strong>Session 1 turn</strong>: 13:27:48 to 14:00:09 Asia/Shanghai on 2026-12-15.</li>
+<li>🕒 <strong>Session 2 turn</strong>: 22:47:09 to 22:49:49 Asia/Shanghai on 2026-12-15.</li>
+<li>
+<p>🏷️ <strong>Final titles</strong>: <code>20261215-testing</code> for session 1 and <code>20261215-2-fixing</code> for session 2.</p>
+</li>
+<li>
+<p>🎯 <strong>Goals</strong></p>
+</li>
+<li>🧮 <strong>Session 1</strong>: Follow <code>prompt-20261215-1-tuned.md</code> for all 24 <code>calculus-*</code> directories.<ul>
+<li>📐 <strong>Scope</strong>: 13 quadric-surface exercises in <code>12.6.*</code> and 11 integral exercises
+  in <code>15.7.*</code> and <code>15.8.26</code>.</li>
+<li>📄 <strong>Output</strong>: One standalone <code>attempt.html</code> solution page with an embedded figure per task.</li>
+<li>🧪 <strong>Checks</strong>: Exact symbolic and numeric verification plus a final validation pass.</li>
+</ul>
+</li>
+<li>
+<p>🛠️ <strong>Session 2</strong>: Fix <code>calculus-15.7.40</code> page, figure, and scripts against the reference
+    <code>mcma-dataset-20261215-1/testing/calculus-15.7.40/</code> exercise.</p>
+<ul>
+<li>⚠️ <strong>Root cause</strong>: The attempt treated <code>0 &lt;= x &lt;= y^2</code> as the full x-range.
+  The plane <code>x+z=1</code> gives <code>0 &lt;= x &lt;= 1-z</code>, and <code>x=y^2</code> holds only on the cylinder
+  where <code>z=1-y^2</code>.</li>
+<li>📉 <strong>Wrong old values</strong>: The bad bounds gave mass <code>16/15</code> instead of <code>16/5</code> and a wrong
+  x-coordinate.</li>
+<li>✅ <strong>Correct results</strong>: <code>E={-1&lt;=y&lt;=1, 0&lt;=z&lt;=1-y^2, 0&lt;=x&lt;=1-z}</code>, <code>rho=4</code>, mass <code>16/5</code>,
+  moments <code>M_yz=8/7</code>, <code>M_xz=0</code>, <code>M_xy=32/35</code>, and center <code>(5/14, 0, 2/7)</code>.</li>
+</ul>
+</li>
+<li>
+<p>📦 <strong>Deliverables</strong></p>
+</li>
+<li>✅ <strong>Solution pages</strong>: 24 of 24 <code>attempt.html</code> files exist and passed final validation.</li>
+<li>🖼️ <strong>Figures</strong>: 24 <code>part1_figure1.png</code> files, one embedded figure per task.</li>
+<li>🧪 <strong>Verification scripts</strong>: 24 <code>part1_step1.py</code> scripts exist and exited with status 0
+    in the final session 1 run.</li>
+<li>✏️ <strong>Session 2 updates</strong>: Rewrote <code>solution_body.html</code>, <code>part1_step1.py</code>, and
+    <code>part1_figure1.py</code>, adjusted <code>build_html.py</code> width to 680 px, regenerated the PNG,
+    and rebuilt <code>attempt.html</code>.</li>
+<li>🔍 <strong>Session 2 checks</strong>: Passed exact SymPy and SciPy quadrature assertions, confirmed
+    PNG byte match, and confirmed no external resources remain.</li>
+<li>🧹 <strong>Cleanup</strong>: Session 1 removed scratch generators, QA screenshots, and caches.
+    Session 2 removed render screenshots and <code>__pycache__</code>.</li>
+<li>
+<p>📁 <strong>Final root</strong>: The workspace root holds 24 task directories, <code>stats.json</code>, and <code>summary.md</code>.</p>
+</li>
+<li>
+<p>🛠️ <strong>Method</strong></p>
+</li>
+<li>👁️ <strong>Session 1 reading</strong>: Read all 24 <code>problem.png</code> images with <code>read_image</code> and
+    transcribed each statement.</li>
+<li>📐 <strong>Session 1 style setup</strong>: Copied the reference <code>plot_style.py</code> into each <code>attempt/</code>
+    folder and reused its palette and camera helpers.</li>
+<li>🧮 <strong>Session 1 math</strong>: Used SymPy for exact checks and NumPy or SciPy for independent
+    numeric checks.</li>
+<li>🖌️ <strong>Session 1 figures</strong>: Built cylinder sketches, trace-family plots, 2×2 quadric
+    composites, triple-integral solids, and six-order four-panel figures.</li>
+<li>🔍 <strong>Session 1 review</strong>: Opened PNGs and headless Chrome renders, then fixed labels,
+    cameras, ticks, margins, and wording.</li>
+<li>🏗️ <strong>Session 1 build</strong>: Used <code>build_html.py</code> to inline KaTeX fonts, CSS, scripts, and
+    Base64 figures.</li>
+<li>✅ <strong>Session 1 validation</strong>: Confirmed script exit 0, figure byte match, zero KaTeX error
+    spans, and no unresolved tokens.</li>
+<li>🔁 <strong>Session 2 review</strong>: Read <code>summary.md</code>, the task prompt, plotting helpers, reference
+    images, and the existing <code>calculus-15.7.40</code> attempt files.</li>
+<li>📐 <strong>Session 2 redraw</strong>: Rebuilt the solid with faces <code>x=0</code>, <code>z=0</code>, <code>x+z=1</code>, and
+    <code>z=1-y^2</code>, marked the two parabolic edges, and kept the yz-projection panel.</li>
+<li>
+<p>🖼️ <strong>Session 2 visual check</strong>: Rendered the page in headless Chrome, cropped the bottom,
+    and inspected the equations, figure, and boxed answer.</p>
+</li>
+<li>
+<p>🤖 <strong>Subagents</strong></p>
+</li>
+<li>🚫 <strong>Count</strong>: 0 subagent sessions, 0 subagent turns, and 0 subagent tokens across both roots.</li>
+<li>
+<p>🧵 <strong>Execution</strong>: Session 1 ran 146 steps in the root <code>lead</code> agent.
+    Session 2 ran 27 steps in the root <code>lead</code> agent.</p>
+</li>
+<li>
+<p>⚙️ <strong>Background Jobs</strong></p>
+</li>
+<li>🔢 <strong>Combined</strong>: 131 <code>bash</code> jobs registered and 131 settled, with 1187.1 s of total
+    job duration.</li>
+<li>✅ <strong>Completed</strong>: 128 jobs completed normally, with 104 in session 1 and 24 in session 2.</li>
+<li>⛔ <strong>Killed</strong>: 3 slow SymPy jobs in session 1 and 0 killed jobs in session 2.<ul>
+<li>🐌 <strong><code>15.7.50</code> moments</strong>: The exact integration hung for 125.5 s.
+  The agent used an analytical antiderivative instead.</li>
+<li>🐌 <strong><code>15.7.29</code> six-order bounds</strong>: The symbolic check ran 184.3 s.
+  The agent replaced it with faster bounds checks.</li>
+<li>🐌 <strong><code>15.7.55</code> triple integral</strong>: The symbolic check ran 153.7 s.
+  The agent switched to beta-integral and numeric checks.</li>
+</ul>
+</li>
+<li>
+<p>⏱️ <strong>Job time split</strong>: Session 1 accounts for 1148.3 s and session 2 accounts for 38.8 s.</p>
+</li>
+<li>
+<p>📊 <strong>Usage</strong></p>
+</li>
+<li>⏱️ <strong>Combined timing</strong>: 2177.7 s clock time, 2095.9 s CPU time, and 90.7 s average per task.</li>
+<li>🔤 <strong>Combined tokens</strong>: 23,935,430 total, 392,274 fresh input, 23,345,152 cached input,
+    and 198,004 output.</li>
+<li>⚡ <strong>Decode rate</strong>: 330.1 output tokens per second.</li>
+<li>🪜 <strong>Activity</strong>: 2 turns, 173 steps, and 251 tool calls.</li>
+<li>🧰 <strong>Tool mix</strong>: 132 <code>bash</code>, 96 <code>read_image</code>, 9 <code>write</code>, 4 <code>read</code>, 3 <code>compress</code>,
+    3 <code>job_kill</code>, 2 <code>job_output</code>, 1 <code>glob</code>, and 1 <code>grep</code>.</li>
+<li>🧾 <strong>Session 1 tokens</strong>: 21,378,821 total, 349,944 fresh input, 20,857,600 cached input,
+    and 171,277 output with 146 steps and 216 tool calls.</li>
+<li>
+<p>🧾 <strong>Session 2 tokens</strong>: 2,556,609 total, 42,330 fresh input, 2,487,552 cached input,
+    and 26,727 output with 27 steps and 35 tool calls.</p>
+</li>
+<li>
+<p>⚠️ <strong>Notable Fixes</strong></p>
+</li>
+<li>📉 <strong>Session 1 expected values</strong>: Corrected <code>15.7.32</code> volume and <code>15.7.40</code> z-center
+    assertions.</li>
+<li>🧷 <strong>Session 1 figures</strong>: Fixed the <code>15.7.22</code> cylinder parametrization, overlapping labels,
+    duplicate zero ticks, and panel margins.</li>
+<li>📝 <strong>Session 1 text</strong>: Fixed <code>15.7.29</code> projection wording and split long six-order integral
+    displays.</li>
+<li>🧪 <strong>Session 1 validation retries</strong>: Recovered from path, UTF-8 decoding, and DOM-capture
+    errors before the final pass.</li>
+<li>
+<p>🎯 <strong>Session 2 correction</strong>: Fixed the <code>15.7.40</code> region bounds, mass, three moments,
+    symmetry argument, boxed answer, figure faces, projection panel, and page assets.</p>
+</li>
+<li>
+<p>🏁 <strong>Outcome</strong></p>
+</li>
+<li>✅ <strong>Status</strong>: Session 1 completed 24 of 24 calculus solution pages with verified math
+    and embedded figures.</li>
+<li>✅ <strong>Status</strong>: Session 2 corrected and rebuilt <code>calculus-15.7.40</code> against the reference
+    exercise, and all checks passed.</li>
+<li>📌 <strong>Evidence</strong>: Final assistant messages report the checks, and file inspection confirms
+    the 24 pages, 24 figures, and session 2 timestamps on <code>calculus-15.7.40</code>.</li>
+</ul></div>
+</main>
+</body>
+</html>

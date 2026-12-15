@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prompt tuning and blind testing for calculus plotting, 2026-12-15. DeepSeek Flash trained the plotting instruction on 24 problems and tested it on 24 unseen problems. The blind pass missed 15.7.40; a second root session repaired it against the canonical scan. GLM 5.3 Flash also gives the canonical 15.7.40 values, using 79 subagents.">
+<title>DSH 2026-12-15 &mdash; Overview</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.chapter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; }
+.chapter-card { display: block; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; text-decoration: none; color: var(--ink); }
+.chapter-card:hover { border-color: var(--accent); background: #eef4fc; }
+.chapter-card .ico { font-size: 1.5rem; }
+.chapter-card h3 { margin: 6px 0 4px; font-size: 1.05rem; }
+.chapter-card p { margin: 0; font-size: .9rem; color: var(--muted); }
+.stat-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.stat-win { background: #eaf6ee; border-color: #b9dcc4; }
+.stat-win .num { color: #2f6f4f; }
+.stat-fix { background: #fff8e6; border-color: #eddcae; }
+.stat-fix .num { color: #9a5b00; }
+.stat-fig { background: #f2eefb; border-color: #d6cdec; }
+.stat-fig .num { color: #4c3a7a; }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 18px 0; }
+.recipe { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; }
+.recipe.ok { border-left: 5px solid #2f6f4f; }
+.recipe.mid { border-left: 5px solid #e8a33d; }
+.recipe.warn { border-left: 5px solid #b23a1c; }
+.recipe h3 { margin: 0 0 6px; font-size: 1rem; }
+.recipe .meta { font-size: .86rem; color: var(--muted); margin: 0; }
+.recipe .big { font-size: 1.35rem; font-weight: 700; }
+.hero { margin: 22px 0; }
+.hero img { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.hero figcaption { font-size: .84rem; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Experiment Report &middot; 2026-12-15</div>
+    <h1>&#128208; A Tighter Plotting Manual, Tested Blind, Repaired, and Carried to GLM</h1>
+    <p class="lede">&#129302; DeepSeek Flash tuned the plotting instruction on 24 calculus problems. &#128220; The tuned prompt is shorter than the raw one: 1,470 lines became 1,188 lines. &#129514; On 24 unseen problems the blind pass wrote 24 complete pages in 33.5 minutes and missed one answer: 15.7.40 used <code>0 &le; x &le; y&sup2;</code> and gave mass 16/15 instead of 16/5. &#128295; A second root session read the canonical scan and repaired the page, scripts, and figure to mass 16/5 and centre <code>(5/14, 0, 2/7)</code>. &#127918; GLM 5.3 Flash also gives the canonical 15.7.40 values, but needed 79 subagents and about six hours. &#128269; Every page, figure, script, scan, and prompt is in the explorer.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Dev log home" aria-label="Dev log home">&#8962;</a>
+    <a href="index.html" aria-current="page">&#128300; Overview</a>
+    <a href="agents.html">&#128736; Harness</a>
+    <a href="prompt-diff.html">&#128256; Prompt Diff</a>
+    <a href="briefing.html">&#128202; Results Briefing</a>
+    <a href="comparison.html">&#128444; Result Comparison</a>
+    <a href="explorer.html">&#128269; Results Explorer</a>
+    <a href="plans.html">&#128506; Future Plans</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="answer">
+  <h2>&#9889; Short answer</h2>
+  <p>&#9989; <strong>The tuning run completed.</strong> DeepSeek Flash produced 24 training pages, one embedded figure per page, and 51 verification scripts. The session tree has 42 sessions and 47 turns. The tuned prompt is 1,188 lines and 62,467 characters.</p>
+  <p>&#128220; <strong>The prompt became smaller and more operational.</strong> The raw prompt starts from the 2026-12-08 plotting manual and adds the full language skill and code style sections. The tuned prompt rewrites the workflow, the Figure Program, and the plotting module. The three fixed style sections stay unchanged: 388 lines by the line count.</p>
+  <p>&#129514; <strong>The blind pass is fast and mostly correct.</strong> DeepSeek Flash tested the frozen prompt on 24 unseen problems in 33.5 minutes in one root session with no subagents. All 24 pages exist. The one verified blind-pass math error is 15.7.40: the page wrote <code>0 &le; x &le; y&sup2;</code> where the solid gives <code>0 &le; x &le; 1 &minus; z</code>. It reported mass 16/15 and <code>x&#772; = 3/14</code>; the canonical values are 16/5 and <code>x&#772; = 5/14</code>.</p>
+  <p>&#128295; <strong>A second root session repairs 15.7.40.</strong> Session 2 runs from 22:47:09 to 22:49:49 Asia/Shanghai. It rewrites <code>solution_body.html</code>, <code>part1_step1.py</code>, and <code>part1_figure1.py</code>, regenerates the PNG, and rebuilds <code>attempt.html</code>. The repaired page gives <code>E = {&minus;1 &le; y &le; 1, 0 &le; z &le; 1 &minus; y&sup2;, 0 &le; x &le; 1 &minus; z}</code>, mass 16/5, moments <code>M<sub>yz</sub> = 8/7</code>, <code>M<sub>xz</sub> = 0</code>, <code>M<sub>xy</sub> = 32/35</code>, and centre <code>(5/14, 0, 2/7)</code>. This repair uses the canonical scan, so it is outside the blind pass.</p>
+  <p>&#127918; <strong>The second model also passes 15.7.40 and costs much more.</strong> GLM 5.3 Flash ran the same frozen prompt on the same 24 problems. It produced 24 pages and 27 figures, and its 15.7.40 page gives mass 16/5 with centre <code>(5/14, 0, 2/7)</code>. It took 6 h 13 m of clock time, 79 subagents, and 91 turns. Its structural validator passed 24 of 24 pages.</p>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="num">24</div><div class="lbl">&#129302; Training pages (DeepSeek Flash)</div></div>
+    <div class="stat"><div class="num">24</div><div class="lbl">&#129514; Blind-test pages (DeepSeek Flash)</div></div>
+    <div class="stat"><div class="num">24</div><div class="lbl">&#127918; Cross-model pages (GLM 5.3 Flash)</div></div>
+    <div class="stat stat-win"><div class="num">8 / 8</div><div class="lbl">&#9989; Canonical anchors correct after repair</div></div>
+    <div class="stat stat-fix"><div class="num">1 &rarr; 0</div><div class="lbl">&#128295; Blind-pass math error, repaired in session 2</div></div>
+    <div class="stat stat-fig"><div class="num">75</div><div class="lbl">&#127912; Generated figures in three workspaces</div></div>
+    <div class="stat"><div class="num">1,188</div><div class="lbl">&#128220; Tuned prompt lines (raw: 1,470)</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">&#128421; Workspaces in this log</div></div>
+  </div>
+
+  <div class="recipe-grid">
+    <div class="recipe ok">
+      <h3>&#9989; Training &mdash; 24 pages</h3>
+      <p class="big">dsh-ds-flash-workspace-20261215-1</p>
+      <p class="meta">&#128187; DeepSeek Flash on DeepSeek Harness. &#128260; 6 parent turns, 41 subagents, 2,273 steps. &#9201; 4 h 02 m clock; 262.6 M tokens. &#127912; 24 figures, 24 figure scripts, 51 step scripts. &#128203; The workspace carries the canonical scans, and the summary records visual feedback on the figures.</p>
+    </div>
+    <div class="recipe mid">
+      <h3>&#127919; Blind test and repair &mdash; 24 pages</h3>
+      <p class="big">dsh-ds-flash-workspace-20261215-2</p>
+      <p class="meta">&#128187; DeepSeek Flash. &#129514; 24 unseen problems, frozen prompt, no <code>solution.png</code> in the folder. &#9201; Blind pass: 33.5 min, 1 turn, 146 steps. Repair session: 22:47&ndash;22:49, 27 steps. Combined: 36.3 min, 2 root sessions, 173 steps. &#128200; 23.9 M tokens at 330 tokens/s. &#128295; 15.7.40 repaired against the canonical scan.</p>
+    </div>
+    <div class="recipe warn">
+      <h3>&#127918; Cross-model test &mdash; 24 pages</h3>
+      <p class="big">dsh-glm-workspace-20261215-3</p>
+      <p class="meta">&#129302; <code>zhipu/glm-5.3-flash</code>. &#129514; The same 24 unseen problems and frozen prompt. &#9201; 6 h 13 m clock; 20 h 42 m CPU; 79 subagents; 91 turns. &#128200; 234.1 M tokens at 61 tokens/s. &#127912; 27 figures, 65 step scripts. &#9989; Validator PASS on 24 of 24; canonical 15.7.40 values.</p>
+    </div>
+  </div>
+
+  <p class="small">&#128204; This run does not have a numeric figure score. The training signal is human feedback on figure quality. The test check compares written answers with the canonical scans and page structure where the log can check them. The 15.7.40 values come from the canonical scan; the 15.7.40 image is identical to the 2026-12-08 test image. The repair session is a correction against the reference, not a blind result.</p>
+</section>
+
+<section id="finding">
+  <h2>&#128161; Main finding</h2>
+  <ul>
+    <li>&#128220; <strong>The tuned prompt is a rewrite, not an append.</strong> The raw prompt is 1,470 lines and 72,091 characters. The tuned prompt is 1,188 lines and 62,467 characters. It drops the Page Shell, the Example Workflow, and the separate Math Domains and Task sections. It adds a short Inputs and Outputs section, a Working Method, and a Mathematical Standards section.
+      <ul>
+        <li>&#127912; The Figure Program falls from 299 to 246 lines. It now starts from a figure-job table with seven jobs, including &ldquo;No geometry&rdquo;.</li>
+        <li>&#129518; The Reference Plotting Module falls from 610 lines and 32 functions to 395 lines and 19 functions. It adds projection rays, a CAS panel helper, and a trimmed PNG save path.</li>
+        <li>&#128683; The fixed reference sections stay identical: Language Skill Descriptions (190 lines), Natural Language Styles (41), and Code Styles (157).</li>
+      </ul>
+    </li>
+    <li>&#129514; <strong>The blind pass exposes one real math error, and session 2 repairs it.</strong> On 15.7.40 the blind DeepSeek Flash page treats the solid as <code>0 &le; x &le; y&sup2;</code>. The bounds <code>x + z = 1</code>, <code>z = 1 &minus; y&sup2;</code>, <code>x = 0</code>, and <code>z = 0</code> give <code>0 &le; x &le; 1 &minus; z</code> instead. The blind page therefore reports mass 16/15 and center <code>(3/14, 0, 2/7)</code>.
+      <ul>
+        <li>&#128295; Session 2 fixes the x bound, mass, three moments, symmetry argument, boxed answer, figure faces, projection panel, and page assets. It uses the reference scan in <code>mcma-dataset-20261215-1/testing/calculus-15.7.40/</code>.</li>
+        <li>&#9989; The repaired page gives <code>E = {&minus;1 &le; y &le; 1, 0 &le; z &le; 1 &minus; y&sup2;, 0 &le; x &le; 1 &minus; z}</code>, mass 16/5, moments <code>M<sub>yz</sub> = 8/7</code>, <code>M<sub>xz</sub> = 0</code>, <code>M<sub>xy</sub> = 32/35</code>, and centre <code>(5/14, 0, 2/7)</code>.</li>
+        <li>&#128200; After the repair, all eight problems shared with the 2026-12-08 test split pass the canonical check: 12.6.8, 12.6.20, 12.6.35, 12.6.36, 15.7.18, 15.7.23, 15.7.32, and 15.7.40.</li>
+      </ul>
+    </li>
+    <li>&#127918; <strong>The second model also passes 15.7.40 and costs much more.</strong> GLM 5.3 Flash uses the same prompt and the same 24 problems. It writes 15.7.40 with <code>0 &le; x &le; 1 &minus; z</code> and reaches mass 16/5 and center <code>(5/14, 0, 2/7)</code>.
+      <ul>
+        <li>&#9201; GLM takes 6 h 13 m of clock time, about 10 times the combined DeepSeek test clock of 36.3 minutes and 11 times the blind pass of 33.5 minutes.</li>
+        <li>&#129302; GLM uses 79 subagents and 2,272 steps. The DeepSeek test uses no subagents and 173 steps across both root sessions.</li>
+        <li>&#9888; GLM hit workflow trouble: one workflow was killed, credit exhaustion stopped a wave at 16 complete folders, and a third workflow completed 6 of 7 targets. Background jobs recorded 15 kills.</li>
+      </ul>
+    </li>
+    <li>&#128260; <strong>A post-run prompt v2 targets the overhead.</strong> <code>prompt-20261215-2-tuned.md</code> adds a 19-line Tool Results and Verification Discipline section and tightens the checklist. It adds 30 lines and 1,703 characters. None of the three workspaces used it; all three use the same <code>prompt-20261215-1-tuned.md</code> file.</li>
+  </ul>
+</section>
+
+<section id="changed">
+  <h2>&#128260; What changed since the last log</h2>
+  <table>
+    <tbody>
+      <tr><th>&#128203; Scope</th><td>The 2026-12-08 log trained a 232-line prompt into a 1,147-line plotting manual on 40 problems, then tested 8 unseen problems. This log starts from that manual, tunes it on 24 problems, and tests 24 unseen problems.</td></tr>
+      <tr><th>&#127919; Goal</th><td>The last log asked whether a human can write a plotting manual that a fast model follows. This log asks whether that manual survives a rewrite, a 24-problem blind test, and a second model.</td></tr>
+      <tr><th>&#128220; Prompt</th><td>The raw prompt is 1,470 lines and 72,091 characters. It adds 190 lines of language skill descriptions and the full Code Styles v0.1.1 to the prior tuned prompt. The tuned prompt is 1,188 lines and 62,467 characters. The post-run v2 prompt is 1,218 lines and 64,170 characters.</td></tr>
+      <tr><th>&#129302; Models</th><td>DeepSeek Harness with <code>deepseek-flash</code> for the training workspace, the blind test, and the repair session. <code>zhipu/glm-5.3-flash</code> for the cross-model test.</td></tr>
+      <tr><th>&#129514; Test split</th><td>24 problems: 13 from Section 12.6 and 11 from Sections 15.7 and 15.8. The set includes the 8 problems from the 2026-12-08 test split, so the log has a direct regression set.</td></tr>
+      <tr><th>&#128451; Data</th><td>48 exercises from Stewart: 24 training problems and 24 testing problems. The canonical scans sit in <code>mcma-dataset-20261215-1/</code>.</td></tr>
+      <tr><th>&#127942; Continuity</th><td>15.7.23 still gives <code>&pi;/4 &minus; 1/3</code> as fixed on 2026-12-08. 15.7.40 fails the blind pass on DeepSeek Flash; session 2 repairs it against the canonical scan, and GLM matches the canonical values in its blind run.</td></tr>
+      <tr><th>&#128269; Explorer</th><td>The 2-pane explorer adds a zoom toolbar beside each preview panel: zoom out, zoom in, and original size.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="chapters">
+  <h2>&#128218; Chapters</h2>
+  <div class="chapter-grid">
+    <a class="chapter-card" href="agents.html">
+      <div class="ico">&#128736;</div>
+      <h3>Harness and Runs</h3>
+      <p>The three workspaces, the training loop, the blind pass, the repair session, the GLM workflow record, and the verification story.</p>
+    </a>
+    <a class="chapter-card" href="prompt-diff.html">
+      <div class="ico">&#128256;</div>
+      <h3>Prompt Diff</h3>
+      <p>How 1,470 lines became 1,188: the section map, the Figure Program rewrite, the smaller plotting module, and the 30-line v2 revision.</p>
+    </a>
+    <a class="chapter-card" href="briefing.html">
+      <div class="ico">&#128202;</div>
+      <h3>Results Briefing</h3>
+      <p>The 24 training pages, the 24 blind-test pages, the 15.7.40 blind miss and repair, the GLM comparison, and the figure galleries.</p>
+    </a>
+    <a class="chapter-card" href="comparison.html">
+      <div class="ico">&#128444;</div>
+      <h3>Result Comparison</h3>
+      <p>Side-by-side figures for all 24 blind-test problems: the canonical solution, DeepSeek V4.1 Flash, and GLM 5.3 Flash, with a short comment for each problem.</p>
+    </a>
+    <a class="chapter-card" href="explorer.html">
+      <div class="ico">&#128269;</div>
+      <h3>Results Explorer</h3>
+      <p>A 2-pane file explorer with a zoom toolbar beside each preview. Open a training page beside a test page, or compare DeepSeek Flash with GLM on the same problem.</p>
+    </a>
+    <a class="chapter-card" href="plans.html">
+      <div class="ico">&#128506;</div>
+      <h3>Future Plans</h3>
+      <p>Add a math-answer gate, test prompt v2, separate structure checks from math checks, and grow the blind test.</p>
+    </a>
+  </div>
+</section>
+
+<section id="scope">
+  <h2>&#128300; Scope</h2>
+  <table>
+    <tbody>
+      <tr><th>&#128218; Problems</th><td>48 exercises from Stewart, <em>Calculus: Early Transcendentals</em>, in Sections 12.6, 15.7, 15.8, and 15.9. The split is 24 training and 24 testing.</td></tr>
+      <tr><th>&#129302; Training</th><td>Session <code>session-4da189f6-9f2e-4289-9ed1-4c90698d655e</code>, titled <code>20261215-1-training</code>. 6 parent turns, 41 subagents, 42 sessions in total.</td></tr>
+      <tr><th>&#129514; DeepSeek blind test</th><td>Session <code>session-750de3f8-ce61-4e79-86d1-13920aa304f9</code>, titled <code>20261215-testing</code>. One turn, 146 steps, no subagents.</td></tr>
+      <tr><th>&#128295; DeepSeek repair</th><td>Session <code>session-db195007-1b6d-4af8-be13-ba013c29fea6</code>, titled <code>20261215-2-fixing</code>. One turn, 27 steps, no subagents. Combined test workspace: 2 root sessions, 2 turns, 173 steps, 36.3 min clock, 23.9 M tokens.</td></tr>
+      <tr><th>&#127918; GLM test</th><td>Session <code>session-fffd7c81-766c-4294-bcbd-b99cdc7959e0</code>. 79 subagents, 91 turns, 2,272 steps, and 1,094 background jobs.</td></tr>
+      <tr><th>&#128196; Output</th><td>One self-contained <code>attempt.html</code> per problem. KaTeX, fonts, CSS, scripts, and the figure are inline. Every page opens without a network.</td></tr>
+      <tr><th>&#127912; Figures</th><td>24 figures in training, 24 in the DeepSeek test, and 27 in the GLM test. The extra GLM figures are on 15.7.22, 15.7.47, and 15.8.26.</td></tr>
+      <tr><th>&#129518; Scripts</th><td>51 step scripts and 24 figure scripts in training; 24 step scripts and 24 figure scripts in the DeepSeek test; 65 step scripts and 27 figure scripts in the GLM test.</td></tr>
+      <tr><th>&#128203; Canonical set</th><td>24 training scans and 24 testing scans, each with a problem image and a reference solution image, in <code>mcma-dataset-20261215-1/</code>.</td></tr>
+      <tr><th>&#128193; Data</th><td><code>.raw_data/dev-logs-20261215/</code></td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; The training workspace contains <code>solution.png</code> beside each problem and the session summary records figure comparison against the canonical images. The blind pass contains only <code>problem.png</code>. The tuned prompt tells the agent to solve only from <code>problem.png</code> and not to look for answer files. Session 2 of the test workspace reads the canonical scan to repair 15.7.40; that repair is not a blind result.</p>
+</section>
+
+<section id="hero">
+  <h2>&#128444; The training run at a glance</h2>
+  <figure class="hero">
+    <img src="assets/briefing/contact-sheet.png" alt="A contact sheet of the 24 training figures from the DeepSeek Flash training workspace.">
+    <figcaption>&#128203; Twenty-four training figures in one sheet. The set covers trace sketches, filled quadric surfaces, triple-integral solids, six-order projection rows, a cylindrical lens, a silo, and a bumpy sphere. Click <a href="briefing.html">Results Briefing</a> for the full-size samples.</figcaption>
+  </figure>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+</body>
+</html>

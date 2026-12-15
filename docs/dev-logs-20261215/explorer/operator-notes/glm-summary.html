@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#128221; glm-summary</title>
+<style>
+body { margin: 0; background: #f9f9f9; color: #1c2128; font-family: Cambria, Georgia, serif; line-height: 1.6; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 30px 60px; background: #fff; }
+h1 { font-size: 1.55rem; margin: 0 0 6px; }
+h2 { font-size: 1.18rem; margin: 28px 0 10px; border-bottom: 2px solid #0f52b0; padding-bottom: 4px; }
+.small { color: #59626f; font-size: .88rem; }
+img { max-width: 100%; height: auto; display: block; border: 1px solid #e2e6ec; border-radius: 6px; }
+pre { background: #0f1a24; color: #d7e4f0; padding: 14px 16px; border-radius: 8px; overflow: auto; font-size: .82rem; line-height: 1.45; font-family: "Cascadia Mono", Consolas, monospace; }
+code { font-family: "Cascadia Mono", Consolas, monospace; }
+.doc h2 { border-bottom: 1px solid #e2e6ec; }
+.doc table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 12px 0; }
+.doc th, .doc td { border: 1px solid #e2e6ec; padding: 6px 8px; text-align: left; vertical-align: top; }
+.doc th { background: #f6f8fa; }
+.doc blockquote { border-left: 4px solid #e2e6ec; margin: 12px 0; padding: 4px 14px; color: #59626f; }
+.ff { font-family: var(--mono); background: #fdf1ee; color: #b23a1c; border: 1px solid #ecb7a6; border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body class="leaf">
+<main>
+<p class="small">The session summary for the GLM 5.3 Flash cross-model workspace.</p><div class="doc"><h1>🧾 Session Summary</h1>
+<ul>
+<li>🆔 <strong>Session</strong>: <code>session-fffd7c81-766c-4294-bcbd-b99cdc7959e0</code></li>
+<li>🧠 <strong>Model</strong>: <code>zhipu/glm-5.3-flash</code></li>
+<li>
+<p>🗂️ <strong>Workspace</strong>: <code>dsh-glm-workspace-20261215-3</code></p>
+</li>
+<li>
+<p>🎯 <strong>Goal</strong>: Complete <code>prompt-20261215-1-tuned.md</code> for 24 <code>calculus-*</code> directories.</p>
+</li>
+<li>📚 <strong>Coverage</strong>: 13 <code>12.6</code> surface problems and 11 <code>15.7</code>/<code>15.8</code> integral problems.</li>
+<li>
+<p>📦 <strong>Required outputs</strong>: Standalone <code>attempt.html</code>, verification scripts, plotting scripts, PNG figures, and Base64 sidecars.</p>
+</li>
+<li>
+<p>✅ <strong>Final result</strong>: 24 of 24 directories passed the structural validator.</p>
+</li>
+<li>🧪 <strong>Validation</strong>: <code>validate_all.py</code> returned <code>PASS</code>.</li>
+<li>🧹 <strong>Cleanup</strong>: Removed scratch directories, <code>__pycache__</code>, and <code>.audit_tmp</code> entries.</li>
+<li>🗃️ <strong>Retained tooling</strong>: Kept <code>.katex-cache/</code> with KaTeX assets and <code>validate_all.py</code>.</li>
+<li>📝 <strong>Follow-up</strong>: Added <code>.katex-cache/extract_answers.py</code> to inspect boxed answers.</li>
+<li>
+<p>⚠️ <strong>Bookkeeping</strong>: Goal stayed <code>paused</code> because <code>update_goal</code> rejected <code>complete</code> and <code>resume</code>.</p>
+</li>
+<li>
+<p>🧵 <strong>Workflows and jobs</strong>:</p>
+</li>
+<li>❌ <code>workflow-830bbe508f024481</code> (<code>calculus-batch-solve</code>): Started for 24 directories.<ul>
+<li>🐛 <strong>Failure mode</strong>: Solver children ended their first turn after reading.</li>
+<li>🛑 <strong>Action</strong>: Killed after premature audits started on empty directories.</li>
+<li>🧍 <strong>Survivor</strong>: Child <code>agent-1</code> continued <code>calculus-12.6.19</code>.</li>
+</ul>
+</li>
+<li>✅ <code>workflow-25d0b461915b44f8</code> (<code>calculus-batch-solve-v2</code>): Processed 23 directories with 50 agents.<ul>
+<li>🔁 <strong>Pipeline</strong>: Solve, independent audit, and audit-driven fix.</li>
+<li>💳 <strong>Interruption</strong>: Credit exhaustion stopped wave 4.</li>
+<li>📊 <strong>Output</strong>: 16 complete directories, 2 partial directories, and 5 empty directories.</li>
+<li>🩹 <strong>Fixes</strong>: Repaired defects in <code>12.6.32</code>, <code>12.6.36</code>, <code>15.7.18</code>, and <code>15.7.22</code>.</li>
+</ul>
+</li>
+<li>⚠️ <code>workflow-20100f6835cd4347</code> (<code>calculus-batch-finish-v3</code>): Targeted 7 remaining directories with 14 children.<ul>
+<li>🙅 <strong>Steering</strong>: User said, "Do not audit. Just solve the problems or repair broken solution attempts."</li>
+<li>🛑 <strong>Action</strong>: Kill request found the job already finished or cancelled.</li>
+<li>📊 <strong>Output</strong>: 6 of 7 directories received <code>attempt.html</code>.</li>
+</ul>
+</li>
+<li>🧰 <code>bash-e3934b8a48c441cc</code>: Background directory inventory.<ul>
+<li>✅ <strong>Status</strong>: Completed with exit code 0.</li>
+</ul>
+</li>
+<li>
+<p>🧰 <code>bash-881f91ace80847f1</code>: Baseline structural validation.</p>
+<ul>
+<li>📊 <strong>Result</strong>: Reported 17 passing directories and 7 pending directories.</li>
+</ul>
+</li>
+<li>
+<p>👥 <strong>Standalone subagents</strong>:</p>
+</li>
+<li>🧮 <code>agent-1</code>: Completed <code>calculus-12.6.19</code>.<ul>
+<li>✅ <strong>Result</strong>: Hyperbolic paraboloid with saddle point at the origin.</li>
+<li>🧪 <strong>Audit</strong>: <code>audit-12619</code> reported <code>PASS</code> with zero issues.</li>
+</ul>
+</li>
+<li>
+<p>🩹 <code>repair-15826</code>: Completed <code>calculus-15.8.26</code>.</p>
+<ul>
+<li>🧱 <strong>Build</strong>: Created <code>attempt/build_html.py</code> and standalone <code>attempt.html</code>.</li>
+<li>🎨 <strong>Figure fixes</strong>: Corrected vertex-label offsets and cylinder-to-sphere z-order.</li>
+<li>✅ <strong>Result</strong>: Volume <code>2a^3(3π - 4)/9</code> and Viviani curve parametrization.</li>
+</ul>
+</li>
+<li>
+<p>🔎 <strong>Final checks</strong>:</p>
+</li>
+<li>🖼️ <strong>Figures</strong>: Confirmed PNG and Base64 sidecar counts and decoding.</li>
+<li>🔗 <strong>Standalone HTML</strong>: Confirmed no external references and inlined KaTeX.</li>
+<li>📐 <strong>Boxed answers</strong>: Confirmed visible boxing; five pages use <code>\fbox</code> instead of <code>\boxed</code>.</li>
+<li>🧾 <strong>Report</strong>: Delivered per-directory answer table and process summary.</li>
+</ul></div>
+</main>
+</body>
+</html>
