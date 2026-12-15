@@ -1,0 +1,84 @@
+{
+  "session_id": "session-4da189f6-9f2e-4289-9ed1-4c90698d655e",
+  "problem_count": 24,
+  "duration": {
+    "clock_time": 14505.124,
+    "cpu_time": 15919.875
+  },
+  "total_tokens": 262615997,
+  "average_duration_per_problem": {
+    "clock_time": 604.38,
+    "cpu_time": 663.328
+  },
+  "average_tokens_per_problem": {
+    "input_no_cache_hit": 137986.33,
+    "input_cache_hit": 10722746.67,
+    "output": 81600.21,
+    "cache_write": 0.0,
+    "total": 10942333.21
+  },
+  "average_tokens_per_second": {
+    "input_no_cache_hit": 228.31,
+    "input_cache_hit": 17741.72,
+    "output": 135.01,
+    "cache_write": 0.0,
+    "total": 18105.05
+  },
+  "tokens": {
+    "input_no_cache_hit": 3311672,
+    "input_cache_hit": 257345920,
+    "output": 1958405,
+    "cache_write": 0,
+    "total": 262615997
+  },
+  "breakdown": {
+    "sessions": {
+      "parent": 1,
+      "subagents": 41,
+      "total": 42
+    },
+    "turns": {
+      "parent": 6,
+      "subagents": 41,
+      "total": 47
+    },
+    "steps": {
+      "parent": 236,
+      "subagents": 2037,
+      "total": 2273
+    },
+    "background_jobs": {
+      "total": 1283,
+      "bash": 1283,
+      "completed": 1280,
+      "killed": 3,
+      "duration_seconds": 4002.898
+    },
+    "time_ms": {
+      "parent_llm": 971534,
+      "subagent_llm": 8739213,
+      "parent_tool": 2284991,
+      "subagent_tool": 3924137,
+      "decode": 7344259
+    },
+    "wall_clock_first_turn_start_to_last_turn_end_seconds": 13762.225,
+    "session_span_seconds": 14736.415,
+    "parent_tokens": {
+      "input_no_cache_hit": 640587,
+      "input_cache_hit": 36354560,
+      "output": 160475,
+      "cache_write": 0,
+      "total": 37155622
+    },
+    "subagent_tokens": {
+      "input_no_cache_hit": 2671085,
+      "input_cache_hit": 220991360,
+      "output": 1797930,
+      "cache_write": 0,
+      "total": 225460375
+    },
+    "main_session_completion_time_seconds": 14505.124,
+    "output_decode_tokens_per_second": 266.66
+  },
+  "notes": "Includes parent session, all 41 subagent sessions, and all 1283 background jobs across the session tree. duration.clock_time is the main session's completion time from session creation to the end of its final turn (14505.124 s). duration.cpu_time is the sum of active agent time (llmMs + toolMs) across parent and subagent sessions (15919.875 s), including background job time in toolMs; it can exceed clock_time because subagents and jobs run in parallel. average_tokens_per_second uses clock_time (main session completion time) as its duration basis. Tokens are summed from all assistant message usage across the session tree: input_no_cache_hit = inputTokens, input_cache_hit = cacheReadTokens, output = outputTokens, total = sum."
+}

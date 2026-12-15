@@ -1,0 +1,61 @@
+{
+  "session_id": "session-fffd7c81-766c-4294-bcbd-b99cdc7959e0",
+  "problem_count": 24,
+  "duration": {
+    "clock_time": 22355.154,
+    "cpu_time": 74529.791
+  },
+  "total_tokens": 234111021,
+  "average_duration_per_problem_seconds": 3105.408,
+  "average_tokens_per_problem": {
+    "input_no_cache_hit": 598296.42,
+    "input_cache_hit": 9013386.67,
+    "output": 142942.79,
+    "cache_write": 0.0,
+    "total": 9754625.88
+  },
+  "average_tokens_per_second": {
+    "input_no_cache_hit": 192.66,
+    "input_cache_hit": 2902.48,
+    "output": 46.03,
+    "cache_write": 0.0,
+    "total": 3141.17
+  },
+  "tokens": {
+    "input_no_cache_hit": 14359114,
+    "input_cache_hit": 216321280,
+    "output": 3430627,
+    "cache_write": 0,
+    "total": 234111021
+  },
+  "breakdown": {
+    "turns": 91,
+    "steps": 2272,
+    "llm_time_ms": 64751265,
+    "tool_time_ms": 9778526,
+    "decode_time_ms": 56556530,
+    "output_decode_tokens_per_second": 60.66,
+    "wall_clock_first_turn_start_to_last_turn_end_seconds": 22355.154,
+    "session_span_seconds": 23597.849,
+    "subagent_sessions": 79,
+    "background_jobs": 1094,
+    "background_jobs_completed": 1079,
+    "background_jobs_killed": 15,
+    "subagent_tokens": {
+      "input_no_cache_hit": 13610920,
+      "input_cache_hit": 209107328,
+      "output": 3369833,
+      "cache_write": 0,
+      "total": 226088081
+    },
+    "combined_session_tree_tokens": {
+      "input_no_cache_hit": 14359114,
+      "input_cache_hit": 216321280,
+      "output": 3430627,
+      "cache_write": 0,
+      "total": 234111021
+    },
+    "combined_output_decode_tokens_per_second": 60.66
+  },
+  "notes": "All statistics cover the full session tree for session-fffd7c81-766c-4294-bcbd-b99cdc7959e0: the parent session, all 79 subagent sessions, and all 1,094 background jobs (1,091 bash, 3 workflow). duration.clock_time is the main session completion time (first turn start to last turn end) in seconds; duration.cpu_time is active session time summed across all sessions (llmMs + toolMs) in seconds, which exceeds clock time because subagents ran in parallel. Average duration per problem and average token throughput use duration.cpu_time. Tokens are split by usage fields: input_no_cache_hit = inputTokens, input_cache_hit = cacheReadTokens, output = outputTokens, total = sum. Parent-only and subagent-only token splits are retained in the breakdown for reference."
+}

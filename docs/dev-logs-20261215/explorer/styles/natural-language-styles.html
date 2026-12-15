@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#128218; natural-language-styles.md</title>
+<style>
+body { margin: 0; background: #f9f9f9; color: #1c2128; font-family: Cambria, Georgia, serif; line-height: 1.6; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 30px 60px; background: #fff; }
+h1 { font-size: 1.55rem; margin: 0 0 6px; }
+h2 { font-size: 1.18rem; margin: 28px 0 10px; border-bottom: 2px solid #0f52b0; padding-bottom: 4px; }
+.small { color: #59626f; font-size: .88rem; }
+img { max-width: 100%; height: auto; display: block; border: 1px solid #e2e6ec; border-radius: 6px; }
+pre { background: #0f1a24; color: #d7e4f0; padding: 14px 16px; border-radius: 8px; overflow: auto; font-size: .82rem; line-height: 1.45; font-family: "Cascadia Mono", Consolas, monospace; }
+code { font-family: "Cascadia Mono", Consolas, monospace; }
+.doc h2 { border-bottom: 1px solid #e2e6ec; }
+.doc table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 12px 0; }
+.doc th, .doc td { border: 1px solid #e2e6ec; padding: 6px 8px; text-align: left; vertical-align: top; }
+.doc th { background: #f6f8fa; }
+.doc blockquote { border-left: 4px solid #e2e6ec; margin: 12px 0; padding: 4px 14px; color: #59626f; }
+.ff { font-family: var(--mono); background: #fdf1ee; color: #b23a1c; border: 1px solid #ecb7a6; border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body class="leaf">
+<main>
+<p class="small">The natural language style guide, version 0.1.1.</p><div class="doc"><hr />
+<p>name: lycs-text-styles
+version: 0.1.1</p>
+<hr />
+<h1>Natural Language Styles</h1>
+<p>These styles apply to all natural language writing.</p>
+<h2>Language</h2>
+<ul>
+<li>English: ASD-STE100 non-strict mode with academic US English fallback.</li>
+<li>Use the US English dialect by default for ASD-STE100.
+  If ASD-STE100 requires a UK dialect word, convert it to the corresponding US dialect word and use that word.</li>
+<li>Chinese: Simplified Technical Chinese non-strict mode.</li>
+</ul>
+<h2>Markup Source Files</h2>
+<ul>
+<li>Follow the markup rules in <code>code-styles.md</code> for every markup language source file.</li>
+<li>End each complete sentence with one line break.</li>
+<li>Use a line break within a long sentence to improve readability.</li>
+<li>End each complete paragraph with two line breaks.</li>
+</ul>
+<h2>Rendered Texts</h2>
+<ul>
+<li>Render the text with regular linebreak patterns.</li>
+<li>End each complete sentence with one space after the terminal punctuation.</li>
+<li>End each complete paragraph with one paragraph break.</li>
+<li>If a markup rule contradicts a rendered text rule, enforce the rendered text style.</li>
+</ul>
+<h2>Formal Writing</h2>
+<ul>
+<li>Target human readers and AI agent readers.</li>
+<li>Assume a human reader reads the text under intense time pressure.</li>
+<li>Assume an AI agent reader inspects and checks every detail automatically.</li>
+<li>Prefer an open-source and free serif font.</li>
+</ul>
+<h2>Informal Writing</h2>
+<ul>
+<li>Use the most concise language possible.</li>
+<li>Prefer a bullet-point list over a complete natural language paragraph.</li>
+<li>Prefer an emoji-prefixed short term over a long textual term.</li>
+<li>Use emoji-prefixed, colorized, bold, italicized, monospaced, underscored, and strike-through text
+  to emphasize important content and to improve visual expression.</li>
+<li>Prefer an open-source and free sans font.</li>
+</ul></div>
+</main>
+</body>
+</html>

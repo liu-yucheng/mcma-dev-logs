@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prompt diff for 2026-12-15: how prompt-20261215-1-raw.md became prompt-20261215-1-tuned.md, 1,470 to 1,188 lines, and how prompt-20261215-2-tuned.md adds a 30-line verification discipline.">
+<title>DSH 2026-12-15 &mdash; Prompt Diff</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="assets/chart.umd.min.js"></script>
+<style>
+.stat-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.stat-win { background: #eaf6ee; border-color: #b9dcc4; }
+.stat-win .num { color: #2f6f4f; }
+.stat-cut { background: #fdf1ee; border-color: #ecb7a6; }
+.stat-cut .num { color: #b23a1c; }
+.stat-vis { background: #f2eefb; border-color: #d6cdec; }
+.stat-vis .num { color: #4c3a7a; }
+.chart-canvas { position: relative; height: 360px; }
+.chart-note { font-size: .84rem; color: var(--muted); margin: 8px 0 0; }
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 900px) { .chart-grid { grid-template-columns: 1fr; } }
+.chart-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.callout { background: #fff8e6; border: 1px solid #eddcae; border-radius: 10px; padding: 16px 20px; margin: 18px 0; }
+.callout h3 { margin-top: 0; }
+.callout.hard { background: #fdf1ee; border-color: #ecb7a6; }
+.callout.win { background: #eaf6ee; border-color: #b9dcc4; }
+.callout.note { background: #eef4fc; border-color: #bdd4ef; }
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+@media (max-width: 900px) { .diff-grid { grid-template-columns: 1fr; } }
+.diff-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; min-width: 0; }
+.diff-card.before { border-top: 4px solid #9ec0f0; }
+.diff-card.after { border-top: 4px solid #2f6f4f; }
+.diff-card h3 { margin-top: 0; }
+.diff-card pre { margin: 0; font-size: .78rem; white-space: pre-wrap; word-break: break-word; }
+.diff-card .tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #eef1f5; color: #4a5563; margin-bottom: 8px; }
+.diff-card .tag.plus { background: #eaf6ee; color: #2f6f4f; }
+.diff-card .tag.minus { background: #fdf1ee; color: #b23a1c; }
+.grow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+@media (max-width: 900px) { .grow { grid-template-columns: 1fr; } }
+.grow .cell { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #fff; }
+.grow .cell h4 { margin: 0 0 6px; font-size: .98rem; }
+.grow .cell p { margin: 4px 0; font-size: .9rem; }
+.grow .cell .n { font-size: 1.5rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.badge-new { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #eee9fb; color: #4c3a7a; }
+.badge-cut { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #fbe4de; color: #b23a1c; }
+.badge-same { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #e8f4ea; color: #2f6f4f; }
+.badge-add { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #fff1d6; color: #9a5b00; }
+.ff { font-family: var(--mono); background: #fdf1ee; color: #b23a1c; border: 1px solid #ecb7a6; border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Experiment Report &middot; 2026-12-15</div>
+    <h1>&#128256; Prompt Diff: A Tighter Plotting Manual</h1>
+    <p class="lede">&#128220; The raw prompt is 1,470 lines and 72,091 characters. The tuned v1 prompt is 1,188 lines and 62,467 characters. The rewrite cuts 282 lines and 9,624 characters while keeping the three fixed reference sections identical. &#127912; The Figure Program changes from an archetype catalog to a figure-job table. &#129518; The plotting module falls from 610 lines and 32 functions to 395 lines and 19 functions. &#128260; A post-run v2 prompt adds 30 lines and a verification discipline section; none of the three workspaces used it.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Dev log home" aria-label="Dev log home">&#8962;</a>
+    <a href="index.html">&#128300; Overview</a>
+    <a href="agents.html">&#128736; Harness</a>
+    <a href="prompt-diff.html" aria-current="page">&#128256; Prompt Diff</a>
+    <a href="briefing.html">&#128202; Results Briefing</a>
+    <a href="comparison.html">&#128444; Result Comparison</a>
+    <a href="explorer.html">&#128269; Results Explorer</a>
+    <a href="plans.html">&#128506; Future Plans</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="glance">
+  <h2>&#9889; Read this in 60 seconds</h2>
+  <div class="stat-grid">
+    <div class="stat"><div class="num">1,470</div><div class="lbl">&#128220; Raw lines (v0)</div></div>
+    <div class="stat stat-win"><div class="num">1,188</div><div class="lbl">&#128220; Tuned v1 lines</div></div>
+    <div class="stat stat-cut"><div class="num">&minus;282</div><div class="lbl">&#9986; Line change, raw to v1</div></div>
+    <div class="stat"><div class="num">62,467</div><div class="lbl">&#128203; Tuned v1 characters (raw: 72,091)</div></div>
+    <div class="stat stat-vis"><div class="num">388</div><div class="lbl">&#128218; Fixed style lines left unchanged</div></div>
+    <div class="stat"><div class="num">1,218</div><div class="lbl">&#128220; Post-run v2 lines</div></div>
+  </div>
+
+  <p>&#128204; The change has two clear shapes. The first is compression: the raw prompt repeats several ideas that the tuned prompt states once. The second is operational: the tuned prompt adds a working method, mathematical standards, a figure-job table, and concrete layout rectangles.</p>
+  <p class="small">&#128204; Naming: the raw prompt is <code>prompt-20261215-1-raw.md</code> (v0). The tuned prompt used by all three workspaces is <code>prompt-20261215-1-tuned.md</code> (v1). The post-run prompt is <code>prompt-20261215-2-tuned.md</code> (v2). The previous log's prompt is <code>prompt-20261208-1-tuned.md</code>.</p>
+  <ul>
+    <li>&#128220; <strong>The raw baseline is already large.</strong> The 2026-12-08 tuned prompt has 1,147 lines and 59,942 characters. The 2026-12-15 raw prompt adds 190 lines of language skill descriptions and expands Code Styles to the full v0.1.1 guide. It reaches 1,470 lines and 72,091 characters.</li>
+    <li>&#129518; <strong>The fixed reference is untouched.</strong> Language Skill Descriptions (190 lines), Natural Language Styles (41 lines), and Code Styles (157 lines) are identical in raw, v1, and v2. The tuning works only on the task, figure, build, and workflow sections.</li>
+    <li>&#127912; <strong>The Figure Program is rewritten.</strong> It falls from 299 to 246 lines. The old archetype list becomes a table of seven figure jobs, with 84 lines of refinements. It adds a 2&times;2 explanatory composite, projection rays, a construction panel, and a CAS deepening rule.</li>
+    <li>&#129518; <strong>The plotting module is much smaller.</strong> It falls from 610 lines and 32 functions to 395 lines and 19 functions. It keeps the main helpers, adds <code>projection_rays</code>, <code>figure_cas</code>, and <code>cas_surface</code>, and moves usage examples into a separate subsection.</li>
+    <li>&#128260; <strong>v2 is a response to the test run.</strong> It adds <code>Tool Results and Verification Discipline</code> (19 lines) and changes the checklist to run once. The change is designed to stop self-audit loops and repeated checks. It is 1,218 lines and 64,170 characters.</li>
+  </ul>
+</section>
+
+<section id="map">
+  <h2>&#128203; Where the lines sit</h2>
+  <p>&#128204; The table counts section body lines including the section headings. The raw count uses <code>splitlines()</code>, so two literal form feeds make it report 1,472 instead of 1,470 newline lines. The v1 and v2 files have no form feeds and use LF after line normalization. Character counts use the decoded UTF-8 text from raw bytes.</p>
+  <table>
+    <thead><tr><th>Section</th><th class="num">Raw v0</th><th class="num">Tuned v1</th><th class="num">Post-run v2</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>&#128220; Role</td><td class="num">13</td><td class="num">10</td><td class="num">10</td><td><span class="badge-cut">Cut</span> Shorter role statement</td></tr>
+      <tr><td>&#128218; Math Domains</td><td class="num">21</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td><span class="badge-cut">Removed</span> Domain list dropped</td></tr>
+      <tr><td>&#128196; Task</td><td class="num">44</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td><span class="badge-cut">Replaced</span> See Inputs, Method, Standards</td></tr>
+      <tr><td>&#128230; Inputs and Outputs</td><td class="num">&mdash;</td><td class="num">26</td><td class="num">26</td><td><span class="badge-new">New</span> File contract and blind rule</td></tr>
+      <tr><td>&#129517; Working Method</td><td class="num">&mdash;</td><td class="num">19</td><td class="num">20</td><td><span class="badge-new">New</span> Six-step loop</td></tr>
+      <tr><td>&#128295; Tool Results and Verification Discipline</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">19</td><td><span class="badge-add">v2 only</span> Stop self-audit loops</td></tr>
+      <tr><td>&#129513; Mathematical Standards</td><td class="num">&mdash;</td><td class="num">25</td><td class="num">25</td><td><span class="badge-new">New</span> Quadric and integral rules</td></tr>
+      <tr><td>&#128172; Language Skill Descriptions</td><td class="num">190</td><td class="num">190</td><td class="num">190</td><td><span class="badge-same">Same</span> Fixed reference</td></tr>
+      <tr><td>&#128172; Natural Language Styles</td><td class="num">41</td><td class="num">41</td><td class="num">41</td><td><span class="badge-same">Same</span> Fixed reference</td></tr>
+      <tr><td>&#128295; Code Styles</td><td class="num">157</td><td class="num">157</td><td class="num">157</td><td><span class="badge-same">Same</span> Fixed reference</td></tr>
+      <tr><td>&#9989; Problem-Solving and Verification</td><td class="num">14</td><td class="num">15</td><td class="num">18</td><td><span class="badge-add">Tuned</span> One exact and one numeric check</td></tr>
+      <tr><td>&#127912; <strong>Figure Program</strong></td><td class="num">299</td><td class="num">246</td><td class="num">247</td><td><span class="badge-add">Rewritten</span> Figure-job table</td></tr>
+      <tr><td>&#128196; Standalone HTML Build</td><td class="num">17</td><td class="num">35</td><td class="num">35</td><td><span class="badge-add">Grew</span> Offline build details</td></tr>
+      <tr><td>&#128203; Final Solution Rules</td><td class="num">30</td><td class="num">11</td><td class="num">13</td><td><span class="badge-cut">Cut</span> Replaces Final Solution Procedure</td></tr>
+      <tr><td>&#128260; Example Workflow</td><td class="num">16</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td><span class="badge-cut">Removed</span> Covered by Working Method</td></tr>
+      <tr><td>&#128421; Page Shell</td><td class="num">18</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td><span class="badge-cut">Removed</span> No fixed page chrome</td></tr>
+      <tr><td>&#129518; <strong>Reference Plotting Module</strong></td><td class="num">610</td><td class="num">396</td><td class="num">396</td><td><span class="badge-cut">Cut</span> 32 to 19 functions</td></tr>
+      <tr><td>&#9989; Final Checklist</td><td class="num">&mdash;</td><td class="num">15</td><td class="num">19</td><td><span class="badge-new">New</span> Run once</td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; The section rows sum to 1,470 lines for raw from the Role heading to the end. Two preamble lines bring <code>splitlines()</code> to 1,472; the newline count is 1,470 because two literal form feeds add breaks. The tuned v1 file has 1,188 lines and the v2 file has 1,218 lines. The v1 character count is 62,467 and the v2 character count is 64,170.</p>
+
+  <div class="chart-grid">
+    <div class="chart-box">
+      <div class="chart-canvas"><canvas id="chartPrompt"></canvas></div>
+      <p class="chart-note">&#128200; Chart 1 &mdash; Prompt size in characters across the prior prompt, the raw prompt, tuned v1, and post-run v2.</p>
+    </div>
+    <div class="chart-box">
+      <div class="chart-canvas"><canvas id="chartComposition"></canvas></div>
+      <p class="chart-note">&#127912; Chart 2 &mdash; Composition of tuned v1 by body lines. The plotting module and Figure Program are still more than half the file.</p>
+    </div>
+  </div>
+</section>
+
+<section id="five">
+  <h2>&#128256; The five changes that matter</h2>
+
+  <h3>&#128220; 1. The task contract becomes explicit</h3>
+  <p>&#128204; The raw Task lists the directory and the per-part output. The tuned prompt replaces it with Inputs and Outputs, Working Method, and Mathematical Standards. One sentence makes the blind rule explicit: &ldquo;Solve only from <code>./problem.png</code>. Do not look for solution files, answer keys, or cached answers.&rdquo;</p>
+  <div class="diff-grid">
+    <div class="diff-card before">
+      <span class="tag">Raw v0, 44 lines</span>
+      <pre>This directory consists of:
+- A `./problem.png` with the problem statement.
+- A `./attempt/` directory for solution attempt assets.
+- A `./attempt.html` file for the solution attempt.
+- This `instructions.md`.
+
+Write a step-by-step solution in a standalone HTML file at `./attempt.html`.
+Verify all math deductions by writing and running Python script files.
+Draw all explicitly and implicitly required figures.</pre>
+    </div>
+    <div class="diff-card after">
+      <span class="tag plus">Tuned v1, new sections</span>
+      <pre>The working directory contains:
+- `./problem.png`: the complete problem statement.
+- `./prompt-20261215-1-tuned.md`: this instruction file.
+
+Solve only from `./problem.png`.
+Do not look for solution files, answer keys, or cached answers.
+
+Working Method:
+1. Read problem.png twice and transcribe the full statement.
+2. Classify the task and write a short plan.
+3. Solve in small steps and run a Python check after each major step.
+4. Plot each figure with the reference module and inspect the PNG.
+5. Build attempt.html and inspect the rendered page.
+6. Remove scratch files and run the final checklist.</pre>
+    </div>
+  </div>
+  <p>&#128161; The new Mathematical Standards section carries the domain rules that the old prompt left to the model: complete the square for a quadric, recover the projection before the triple-integral bounds, write the Jacobian for cylindrical or spherical coordinates, and list all six orders for the six-order family.</p>
+
+  <h3>&#127912; 2. The Figure Program becomes a job table</h3>
+  <p>&#128204; The raw Figure Program is built from five archetypes and a panel-layout table. The tuned program starts from the mathematical job in the statement. It has seven rows, including &ldquo;No geometry&rdquo;, and 84 lines of refinements that follow the table.</p>
+  <table>
+    <thead><tr><th>Figure job</th><th class="num">Panels</th><th>Geometry</th></tr></thead>
+    <tbody>
+      <tr><td>Trace-based surface identification</td><td class="num">1</td><td>3D pale wireframe with two or three colored trace curves and axes through the origin.</td></tr>
+      <tr><td>Plain surface sketch or classification</td><td class="num">1</td><td>3D filled blue-violet surface with a fine dark mesh and axes through the origin.</td></tr>
+      <tr><td>Triple-integral solid</td><td class="num">2 or 3</td><td>Left 2D projection in orange; right 3D solid with translucent tan faces and blue-violet boundary curves or edges.</td></tr>
+      <tr><td>Six iterated integrals</td><td class="num">4</td><td>One 3D solid on top and three 2D projections D1, D2, D3 below.</td></tr>
+      <tr><td>Graphing device or CAS</td><td class="num">1</td><td>Boxed 3D frame, tick labels, thin gray edges, and a smooth multi-hue surface.</td></tr>
+      <tr><td>Pure 2D geometry</td><td class="num">1</td><td>Orange filled region with clean crossed axes and boundary labels.</td></tr>
+      <tr><td>No geometry</td><td class="num">0</td><td>Prose and equations only.</td></tr>
+    </tbody>
+  </table>
+  <p>&#128204; The refinements add rules that the raw program did not state:</p>
+  <ul>
+    <li>&#128208; A trace-based figure is a wireframe, not a filled body. Show at most one curve from each trace family.</li>
+    <li>&#129513; A plain quadric sketch is a filled surface. Do not add colored traces unless they carry an argument.</li>
+    <li>&#129517; For triple integrals, draw dashed rays from rim points to the projection plane, respect occlusion, and show one construction panel when several boundary surfaces cut each other.</li>
+    <li>&#127760; For a surface that misses one coordinate, draw the generating cross-section as a wireframe slice at the symmetric mid-plane.</li>
+    <li>&#129518; For a quadric classification, a 2&times;2 explanatory composite may show the surface, a generating cross-section, parallel slices, and the rulings.</li>
+    <li>&#128421; For a CAS problem, keep the CAS rendering as panel (a) and add two or three panels that deepen the geometry.</li>
+  </ul>
+  <p>&#127912; The measured style tokens also change. The surface face moves from <code>#4d5fc0</code> at alpha 0.50 to <code>#4650ff</code> or <code>#5058ff</code> at alpha 0.52 to 0.60. The trace colors move to <code>#e02020</code>, <code>#2048ee</code>, and <code>#1f8f8f</code> with thicker strokes. The 2D region moves to <code>#fee6cc</code> fill with <code>#ff8a1f</code> boundary.</p>
+
+  <h3>&#129518; 3. The plotting module falls from 610 to 395 lines</h3>
+  <p>&#128204; The raw module has 32 functions and a long docstring style. The tuned module has 19 functions, shorter docs, and a usage subsection. It keeps the shared palette, camera, fit, labels, and save path. It adds <code>projection_rays</code>, <code>figure_cas</code>, and <code>cas_surface</code>.</p>
+  <div class="diff-grid">
+    <div class="diff-card before">
+      <span class="tag">Raw v0 module, 610 lines</span>
+      <ul>
+        <li>32 functions for color identity, depth grading, camera scoring, wireframes, surfaces, silhouettes, planes, notes, points, axes, projections, layout checks, and save.</li>
+        <li>Carries a camera guard and a separate projection panel helper.</li>
+        <li>Six-color hue ramp and depth palette.</li>
+      </ul>
+    </div>
+    <div class="diff-card after">
+      <span class="tag plus">Tuned v1 module, 395 lines</span>
+      <ul>
+        <li>19 functions: <code>color_for</code> is gone; <code>figure_3d</code>, <code>fit_3d</code>, <code>_lighting</code>, <code>surface</code>, <code>wireframe</code>, <code>curve</code>, <code>projection_rays</code>, <code>plane</code>, <code>axes_3d</code>, <code>label_3d</code>, <code>point</code>, <code>region_2d</code>, <code>axes_2d</code>, <code>region_label</code>, <code>save</code>, <code>figure_cas</code>, <code>cas_surface</code>.</li>
+        <li>Adds a trimmed PNG save path with Pillow.</li>
+        <li>Adds three usage patterns: trace figure, filled surface with projection, and CAS figure.</li>
+      </ul>
+    </div>
+  </div>
+  <p>&#128161; The shorter module is easier to copy into <code>attempt/plot_style.py</code> as a whole file. Every training and test folder carries a copy of it.</p>
+
+  <h3>&#128203; 4. The page shell and example workflow disappear</h3>
+  <p>&#128204; The raw prompt spends 18 lines on a Page Shell and 16 lines on an Example Workflow. The tuned prompt removes both. The page is now a clean standalone page, and the six-step Working Method covers the order of work. The Standalone HTML Build section grows from 17 to 35 lines and states the offline build requirements directly.</p>
+
+  <h3>&#128260; 5. v2 adds verification discipline</h3>
+  <p>&#128204; The post-run v2 prompt keeps the whole v1 body and adds 30 lines. The main addition is a 19-line section that tells the agent to trust a correct tool result, check the input before calling a tool, and stop when the checklist passes.</p>
+  <div class="diff-grid">
+    <div class="diff-card before">
+      <span class="tag">Tuned v1, 1,188 lines</span>
+      <pre>4. Write each plotting script with the reference module, save the PNG, and open the PNG to inspect it.
+   Revise until the geometry, proportions, labels, and depth are clear.
+5. Build attempt.html with all CSS, scripts, fonts, and images embedded.
+6. Remove scratch files and run the final checklist.
+
+Before you embed each figure, check every item and revise the script when a check fails.</pre>
+    </div>
+    <div class="diff-card after">
+      <span class="tag plus">Post-run v2, +30 lines</span>
+      <pre>## Tool Results and Verification Discipline
+- Trust the result that a tool returns.
+- Make sure that the information that you give to a tool is correct before you call it.
+- Do not audit yourself by yourself back and forth.
+  Do not add a separate audit pass, an auditor subagent, or a second review stage.
+- Run each required verification once.
+- Do not rerun a passing script, rerun a passing build, rerender a passing figure,
+  or repeat a passed checklist item without a concrete defect.
+- Stop when the final checklist passes.
+
+Working Method step 4 adds: Inspect the PNG after each change and stop when the figure passes the quality checks.
+Problem-Solving changes: Use one exact check and one independent numerical check.
+Final Checklist adds: Run this checklist once after all work is complete.</pre>
+    </div>
+  </div>
+  <div class="callout hard">
+    <h3>&#9888; v2 was not tested by these workspaces</h3>
+    <p>&#128204; The file hash of <code>prompt-20261215-1-tuned.md</code> is identical in all 24 folders of all three workspaces. The v2 file was written after the workspaces finished. It is a proposed fix for the GLM workflow overhead: 79 subagents, 91 turns, and repeated audits. The next run must compare v1 and v2 on the same test split before this log can claim an effect.</p>
+  </div>
+</section>
+
+<section id="same">
+  <h2>&#9989; What stayed the same</h2>
+  <p>&#128204; The tuning does not touch the fixed style reference. The three sections are identical in raw, v1, and v2:</p>
+  <ul>
+    <li>&#128172; <strong>Language Skill Descriptions, 190 lines.</strong> Both ASD-STE100 and Simplified Technical Chinese descriptions survive.</li>
+    <li>&#128172; <strong>Natural Language Styles, 41 lines.</strong> The formal and informal writing rules survive.</li>
+    <li>&#128295; <strong>Code Styles, 157 lines.</strong> The full v0.1.1 guide survives, including the C, C++, R, MATLAB, Fortran, TypeScript, JavaScript, and SQL sections.</li>
+    <li>&#129513; <strong>The core math contract.</strong> Solve step by step, verify with Python, trust computation, and use exact values.</li>
+    <li>&#128196; <strong>The offline page contract.</strong> One self-contained <code>attempt.html</code> with inline KaTeX, fonts, scripts, and Base64 images.</li>
+    <li>&#128203; <strong>The prompt contains no problem-specific information.</strong> The same tuned file ran on 24 training problems and 24 test problems.</li>
+  </ul>
+</section>
+
+<section id="archaeology">
+  <h2>&#128269; Diff archaeology</h2>
+  <p>&#128204; A raw diff also exposes format details that change how the files compare.</p>
+  <table>
+    <thead><tr><th>Detail</th><th>Raw v0</th><th>Tuned v1</th><th>Post-run v2</th></tr></thead>
+    <tbody>
+      <tr><td>&#128203; Line endings</td><td>CRLF on all 1,470 newlines.</td><td>LF on all 1,188 lines.</td><td>CRLF on all 1,218 lines.</td></tr>
+      <tr><td>&#128269; Form feeds</td><td>Two literal form feeds (0x0C). They display as <span class="ff">^L</span> in the prompt page.</td><td>None.</td><td>None.</td></tr>
+      <tr><td>&#128207; Bytes / characters</td><td>75,119 bytes, 72,091 characters.</td><td>65,492 bytes, 62,467 characters.</td><td>67,195 bytes, 64,170 characters.</td></tr>
+      <tr><td>&#128220; <code>splitlines()</code></td><td>1,472 lines because of the two form feeds.</td><td>1,188 lines.</td><td>1,218 lines.</td></tr>
+      <tr><td>&#128295; Read the diff</td><td colspan="3"><code>git diff --no-index --ignore-cr-at-eol prompt-20261215-1-raw.md prompt-20261215-1-tuned.md</code></td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; The raw prompt has two form feeds in the Standalone Page Build warning. The tuned prompt removes them while keeping the warning in plain words. The v2 file uses CRLF because it was written on Windows; the content change is the 30-line discipline block.</p>
+</section>
+
+<section id="read">
+  <h2>&#128218; Read the full diff yourself</h2>
+  <p>&#128204; The explorer holds all four rendered prompts. The raw files are in <code>.raw_data/dev-logs-20261215/prompt-preparation/</code>. Three commands give the shape without the whole text.</p>
+  <table>
+    <thead><tr><th>Goal</th><th>Command</th></tr></thead>
+    <tbody>
+      <tr><td>&#128203; Only the new headings</td><td><code>diff -u prompt-20261215-1-raw.md prompt-20261215-1-tuned.md | grep '^+##'</code></td></tr>
+      <tr><td>&#128200; A line-count summary</td><td><code>git diff --no-index --stat prompt-20261215-1-raw.md prompt-20261215-1-tuned.md</code></td></tr>
+      <tr><td>&#128269; A word-level diff, ignoring line endings</td><td><code>git diff --no-index --word-diff --ignore-cr-at-eol prompt-20261215-1-raw.md prompt-20261215-1-tuned.md</code></td></tr>
+    </tbody>
+  </table>
+  <p>&#128204; Rendered versions: <a href="explorer/prompts/prompt-20261215-1-raw.html">prompt-20261215-1-raw.html</a>, <a href="explorer/prompts/prompt-20261215-1-tuned.html">prompt-20261215-1-tuned.html</a>, <a href="explorer/prompts/prompt-20261215-2-tuned.html">prompt-20261215-2-tuned.html</a>, and <a href="explorer/prompts/prompt-20261208-1-tuned.html">prompt-20261208-1-tuned.html</a>.</p>
+</section>
+
+<section id="bottom-line">
+  <h2>&#128204; Bottom line</h2>
+  <ul>
+    <li>&#128220; <strong>The tuning shrinks the prompt and keeps the contract.</strong> 282 lines and 9,624 characters leave the file, while the 388 fixed style lines stay identical.
+      <ul>
+        <li>&#127912; The Figure Program is smaller but more specific: a job table plus 84 lines of refinements.</li>
+        <li>&#129518; The plotting module is smaller and adds the projection-ray and CAS helpers.</li>
+      </ul>
+    </li>
+    <li>&#128683; <strong>The blind rule is stronger.</strong> The tuned prompt names only <code>problem.png</code> as input and forbids answer-key access.
+      <ul>
+        <li>&#9989; The two test workspaces have no <code>solution.png</code>.</li>
+      </ul>
+    </li>
+    <li>&#128260; <strong>v2 targets process overhead, not math.</strong> It adds 30 lines of verification discipline after the GLM run.
+      <ul>
+        <li>&#9888; It is untested. The next run must compare it with v1 on the same 24 problems.</li>
+      </ul>
+    </li>
+    <li>&#128269; <strong>The next diff should include answers.</strong> The prompt diff shows what changed in the instruction. The answer check shows whether the change helps. See <a href="briefing.html">Results Briefing</a> and <a href="plans.html">Future Plans</a>.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+<script>
+Chart.defaults.font.family = "Arial, sans-serif";
+Chart.defaults.color = "#1c2128";
+
+const BLUE = "#2f446f";
+const AMBER = "#e8a33d";
+const RED = "#b23a1c";
+const GREEN = "#2f6f4f";
+const GREY = "#5b6b7e";
+const LIGHT = "#9ec0f0";
+const PURPLE = "#6f5bb5";
+
+new Chart(document.getElementById("chartPrompt"), {
+  type: "bar",
+  data: {
+    labels: ["2026-12-08 tuned", "2026-12-15 raw v0", "2026-12-15 tuned v1", "2026-12-15 post-run v2"],
+    datasets: [{
+      label: "Characters",
+      data: [59942, 72091, 62467, 64170],
+      backgroundColor: [LIGHT, AMBER, GREEN, PURPLE],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      title: { display: true, text: "Prompt size in characters" },
+      legend: { display: false }
+    },
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: "Characters" }, ticks: { callback: function (v) { return v.toLocaleString(); } } }
+    }
+  }
+});
+
+new Chart(document.getElementById("chartComposition"), {
+  type: "doughnut",
+  data: {
+    labels: ["Reference Plotting Module", "Figure Program", "Fixed style sections", "Workflow, math, build, and checks"],
+    datasets: [{
+      data: [396, 246, 388, 158],
+      backgroundColor: [GREEN, PURPLE, BLUE, AMBER],
+      borderColor: "#ffffff",
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      title: { display: true, text: "Tuned v1 composition (1,188 lines)" },
+      legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
+    }
+  }
+});
+</script>
+
+</body>
+</html>

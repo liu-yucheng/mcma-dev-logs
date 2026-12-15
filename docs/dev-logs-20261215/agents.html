@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Harness and runs for 2026-12-15: a 24-problem DeepSeek Flash training workspace, a 24-problem blind test, a second root session that repairs 15.7.40 against the canonical scan, and a 24-problem GLM 5.3 Flash cross-model test.">
+<title>DSH 2026-12-15 &mdash; Harness and Runs</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 18px 0; }
+.recipe { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; }
+.recipe.ok { border-left: 5px solid #2f6f4f; }
+.recipe.mid { border-left: 5px solid #e8a33d; }
+.recipe.warn { border-left: 5px solid #b23a1c; }
+.recipe h3 { margin: 0 0 8px; font-size: 1rem; }
+.recipe table { margin: 8px 0 0; font-size: .86rem; }
+.recipe td, .recipe th { padding: 5px 6px; }
+.recipe th { width: 40%; background: #f6f8fa; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+.step { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.step .step-n { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: .78rem; margin-right: 8px; }
+.callout { background: #fff8e6; border: 1px solid #eddcae; border-radius: 10px; padding: 16px 20px; margin: 18px 0; }
+.callout h3 { margin-top: 0; }
+.callout.hard { background: #fdf1ee; border-color: #ecb7a6; }
+.callout.win { background: #eaf6ee; border-color: #b9dcc4; }
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+@media (max-width: 860px) { .diff-grid { grid-template-columns: 1fr; } }
+.diff-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; }
+.diff-card.before { border-top: 4px solid #9ec0f0; }
+.diff-card.after { border-top: 4px solid #2f6f4f; }
+.diff-card h3 { margin-top: 0; }
+.diff-card ul { padding-left: 20px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+.two figure { margin: 0; }
+.two img { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.two figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="kicker">Experiment Report &middot; 2026-12-15</div>
+    <h1>&#128736; Harness and Runs</h1>
+    <p class="lede">&#128295; Three workspaces run on one 48-problem bank. &#129302; DeepSeek Flash trains the prompt on 24 problems, then tests it blind on the other 24 in one root session. &#128295; A second root session repairs 15.7.40 against the canonical scan. &#127918; GLM 5.3 Flash runs the same frozen prompt on the same 24 test problems with a large subagent tree and several workflow interruptions. &#128269; This chapter shows what each workspace did, what it produced, and where the evidence is weak.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../index.html" title="Back to docs index" aria-label="Back to docs index">&#8592;</a>
+    <a href="index.html" title="Dev log home" aria-label="Dev log home">&#8962;</a>
+    <a href="index.html">&#128300; Overview</a>
+    <a href="agents.html" aria-current="page">&#128736; Harness</a>
+    <a href="prompt-diff.html">&#128256; Prompt Diff</a>
+    <a href="briefing.html">&#128202; Results Briefing</a>
+    <a href="comparison.html">&#128444; Result Comparison</a>
+    <a href="explorer.html">&#128269; Results Explorer</a>
+    <a href="plans.html">&#128506; Future Plans</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<section id="framework">
+  <h2>&#128295; The three workspaces</h2>
+  <p>&#128204; The run has three workspaces and one dataset. The training workspace and the DeepSeek test workspace use the same model. The GLM workspace uses the same frozen prompt and the same 24 test problems as the DeepSeek test.</p>
+  <table>
+    <thead><tr><th>Part</th><th>Folder</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>&#129302; Training</td><td><code>dsh-ds-flash-workspace-20261215-1</code></td><td>24 training problems. Carries <code>problem.png</code>, <code>solution.png</code>, the raw prompt, and the tuned prompt. DeepSeek Flash with 41 subagents produces 24 pages.</td></tr>
+      <tr><td>&#129514; DeepSeek blind test and repair</td><td><code>dsh-ds-flash-workspace-20261215-2</code></td><td>24 unseen problems. Carries <code>problem.png</code> and the frozen tuned prompt. Session 1 solves all 24 in one turn. Session 2 repairs 15.7.40 against the canonical scan.</td></tr>
+      <tr><td>&#127918; GLM blind test</td><td><code>dsh-glm-workspace-20261215-3</code></td><td>The same 24 unseen problems and frozen prompt. <code>zhipu/glm-5.3-flash</code> runs with workflows and 79 subagents.</td></tr>
+      <tr><td>&#128451; Dataset</td><td><code>mcma-dataset-20261215-1/</code></td><td>24 training scans and 24 testing scans. Each problem has <code>problem.png</code> and <code>solution.png</code>.</td></tr>
+      <tr><td>&#128220; Prompt preparation</td><td><code>prompt-preparation/</code></td><td>The 2026-12-08 tuned prompt, the 2026-12-15 raw prompt, the tuned v1 prompt, the post-run v2 prompt, the two style guides, and the two language skill descriptions.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; The blind test contains only <code>problem.png</code>. The training workspace contains <code>solution.png</code> beside each problem, and its summary records visual comparison with the canonical figures. The tuned prompt tells the agent to solve only from <code>problem.png</code> and not to look for answer files or cached answers. The repair session reads the canonical scan in <code>mcma-dataset-20261215-1/testing/calculus-15.7.40/</code>; that repair is outside the blind protocol.</p>
+</section>
+
+<section id="protocol">
+  <h2>&#128260; The training protocol</h2>
+  <p>&#128204; The training workspace does not run one blind pass. It runs a parent agent with subagents and several feedback loops. The operator and the parent inspect pages and figures, then revise the prompt and pages. Turns 3 and 4 were aborted by the user; turns 5 and 6 finish the work.</p>
+  <div class="steps">
+    <div class="step"><span class="step-n">1</span>&#128269; <strong>Survey 24 pairs.</strong> Turn 1 reads 24 problem images and 24 reference solution images. It prototypes plots and builds the tuned prompt.</div>
+    <div class="step"><span class="step-n">2</span>&#129514; <strong>Test two fixtures.</strong> <code>test-quadric</code> and <code>test-triple</code> run without <code>solution.png</code>. They find clipped labels, first-octant axes, plane colors, white border, and KaTeX namespace issues.</div>
+    <div class="step"><span class="step-n">3</span>&#129302; <strong>Solve 24 problems.</strong> Turn 2 spawns 24 solve subagents and audits the pages. Each subagent reports answers, plots, SymPy checks, numeric checks, and rendered HTML checks.</div>
+    <div class="step"><span class="step-n">4</span>&#127912; <strong>Refine round 1.</strong> Turn 5 uses 8 subagents to refine 19 pages and updates the prompt.</div>
+    <div class="step"><span class="step-n">5</span>&#127912; <strong>Refine round 2.</strong> Turn 6 uses 7 subagents to fix 3 pages and deepen 6 quadric pages.</div>
+    <div class="step"><span class="step-n">6</span>&#9989; <strong>Audit and clean.</strong> The parent checks one figure per page, Base64 match, no external URLs, and no solution image reference. Scratch directories and caches are removed.</div>
+  </div>
+  <div class="callout">
+    <h3>&#129518; The recorded prompt changes</h3>
+    <ul>
+      <li>&#129517; Select the figure type from the mathematics of the task, not from the problem number or a fixed template.</li>
+      <li>&#128247; Tune the camera, axis direction, palette, grid density, and panel layout.</li>
+      <li>&#127760; Separate trace wireframes, filled quadrics, triple-integral solids, and CAS-style plots.</li>
+      <li>&#128208; Add four-panel layouts for the six integral orders and first-octant axis rules.</li>
+      <li>&#129513; Embed plotting helpers, output tight white-bordered PNGs, and inline KaTeX and Base64 images.</li>
+      <li>&#128269; Add alpha defaults, interior slices, projection rays, construction panels, and perspective checks.</li>
+      <li>&#9989; Check PNG byte match, forbid external URLs, and forbid <code>solution.png</code> references.</li>
+    </ul>
+  </div>
+  <p>&#128204; The training workspace records 42 sessions: one parent and 41 subagents. It has 47 turns, 2,273 steps, and 1,283 background bash jobs. The job record shows 1,280 completed and 3 killed. Three jobs were killed in <code>solve-12-6-30</code>, <code>deepen-12-6-31</code>, and <code>solve-15-8-14</code>.</p>
+</section>
+
+<section id="training">
+  <h2>&#129302; Workspace 1: DeepSeek Flash training</h2>
+  <div class="recipe-grid">
+    <div class="recipe ok">
+      <h3>&#9989; Training record</h3>
+      <table>
+        <tbody>
+          <tr><th>&#128193; Workspace</th><td><code>dsh-ds-flash-workspace-20261215-1</code></td></tr>
+          <tr><th>&#129302; Model</th><td><code>deepseek-flash</code> on DeepSeek Harness, <code>standard</code> preset.</td></tr>
+          <tr><th>&#129514; Problems</th><td>24: 11 from 12.6, 10 from 15.7, and 3 from 15.8/15.9.</td></tr>
+          <tr><th>&#129302; Sessions</th><td>42: 1 parent, 41 subagents.</td></tr>
+          <tr><th>&#128260; Turns / steps</th><td>47 turns: 6 parent and 41 subagent. 2,273 steps: 236 parent and 2,037 subagent.</td></tr>
+          <tr><th>&#9201; Clock / CPU</th><td>14,505.1 s (4 h 02 m) clock; 15,919.9 s CPU.</td></tr>
+          <tr><th>&#128200; Tokens</th><td>262,615,997 total: 3.31 M fresh input, 257.35 M cached input, 1.96 M output.</td></tr>
+          <tr><th>&#9889; Decode</th><td>266.66 output tokens/s.</td></tr>
+          <tr><th>&#128203; Parent tools</th><td>read_image 103, bash 83, subagent 49, wait_agent 48, edit 31.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="recipe">
+      <h3>&#128230; Deliverables</h3>
+      <ul>
+        <li>&#128196; 24 of 24 <code>attempt.html</code> pages exist. Total HTML size is 24.1 MB; mean 1.0 MB; range 726 KB to 1.52 MB.</li>
+        <li>&#127912; 24 figures: one <code>part1_figure1.png</code> per problem. Every embedded image matches its PNG by SHA-256 prefix.</li>
+        <li>&#129518; 24 figure scripts and 51 step scripts: 24 step1, 20 step2, 6 step3, and 1 step4.</li>
+        <li>&#129513; 24 <code>plot_style.py</code> copies and 24 <code>build_html.py</code> scripts.</li>
+        <li>&#128221; 17 <code>plan.md</code> files and 17 <code>statement.md</code> files.</li>
+        <li>&#128220; The tuned prompt is identical in all 24 folders and matches <code>prompt-20261215-1-tuned.md</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout win">
+    <h3>&#128161; What the training actually changes</h3>
+    <p>&#128204; The summary lists 24 solves, 2 unseen tests, and 15 refine subagents. The visible output is a rewriting of the Figure Program and the plotting module. The new prompt adds a figure-job table, a 2&times;2 explanatory composite option, projection rays, a construction panel, and a CAS deepening rule.</p>
+    <p>&#128295; The training also tests prompts on two unseen fixtures without <code>solution.png</code>. That is a small transfer check before the full blind test.</p>
+  </div>
+</section>
+
+<section id="blind">
+  <h2>&#129514; Workspace 2: DeepSeek Flash blind test and repair</h2>
+  <p>&#128204; The test workspace runs the frozen <code>prompt-20261215-1-tuned.md</code> on 24 unseen problems. It has no <code>solution.png</code> and no reference scans during session 1. Session 1 has one turn and no subagents. Session 2 repairs 15.7.40 against the canonical scan.</p>
+  <div class="recipe-grid">
+    <div class="recipe mid">
+      <h3>&#127919; Test record</h3>
+      <table>
+        <tbody>
+          <tr><th>&#128193; Workspace</th><td><code>dsh-ds-flash-workspace-20261215-2</code></td></tr>
+          <tr><th>&#129302; Model</th><td><code>deepseek-flash</code> on DeepSeek Harness, <code>standard</code> preset.</td></tr>
+          <tr><th>&#129514; Problems</th><td>24 unseen: 13 from 12.6 and 11 from 15.7/15.8.</td></tr>
+          <tr><th>&#129302; Sessions</th><td>2 root sessions, no subagents. Session 1: <code>session-750de3f8-ce61-4e79-86d1-13920aa304f9</code>, title <code>20261215-testing</code>. Session 2: <code>session-db195007-1b6d-4af8-be13-ba013c29fea6</code>, title <code>20261215-2-fixing</code>.</td></tr>
+          <tr><th>&#128260; Turns / steps</th><td>2 turns, 173 steps, 251 tool calls. Session 1: 146 steps, 216 tool calls. Session 2: 27 steps, 35 tool calls.</td></tr>
+          <tr><th>&#9201; Clock / CPU</th><td>Combined 2,177.7 s (36.3 min) clock; 2,095.9 s CPU. Session 1 turn: 13:27:48 to 14:00:09 Asia/Shanghai. Session 2 turn: 22:47:09 to 22:49:49 Asia/Shanghai.</td></tr>
+          <tr><th>&#128200; Tokens</th><td>Combined 23,935,430 total: 392,274 fresh input, 23.35 M cached input, 198,004 output. Session 1: 21,378,821. Session 2: 2,556,609.</td></tr>
+          <tr><th>&#9889; Decode</th><td>330.13 output tokens/s.</td></tr>
+          <tr><th>&#129518; Tool mix</th><td>Combined: bash 132, read_image 96, write 9, read 4, compress 3, job_kill 3, job_output 2, glob 1, grep 1.</td></tr>
+          <tr><th>&#9881; Background jobs</th><td>131 bash jobs: 128 completed, 3 killed. Total duration 1,187.1 s. Session 1: 107 jobs, 1,148.3 s. Session 2: 24 jobs, 38.8 s.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="recipe mid">
+      <h3>&#128230; Deliverables and repairs</h3>
+      <ul>
+        <li>&#128196; 24 of 24 <code>attempt.html</code> pages exist. Total HTML size is 21.2 MB; mean 882 KB; range 713 KB to 1.16 MB.</li>
+        <li>&#127912; 24 figures, one per page; 24 figure scripts and 24 step scripts.</li>
+        <li>&#129513; 24 <code>plot_style.py</code>, 24 <code>build_html.py</code>, and 24 <code>solution_body.html</code> files.</li>
+        <li>&#128269; Session 1 fixes: 15.7.22 cylinder parametrization and overlapping labels; duplicate zero ticks; panel margins; 15.7.29 projection wording; split long six-order displays.</li>
+        <li>&#9881; Three slow SymPy jobs were killed in session 1: 15.7.50 moments (125.5 s), 15.7.29 six-order bounds (184.3 s), and 15.7.55 triple integral (153.7 s). The agent used faster checks.</li>
+        <li>&#128295; Session 2 rewrites <code>solution_body.html</code>, <code>part1_step1.py</code>, and <code>part1_figure1.py</code>, adjusts <code>build_html.py</code> width to 680 px, regenerates the PNG, and rebuilds <code>attempt.html</code> at 882,432 bytes. It passes SymPy and SciPy assertions and PNG byte match.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout hard">
+    <h3>&#128295; The 15.7.40 blind miss and the repair session</h3>
+    <p>&#128204; The problem asks for mass and centre of mass of the solid bounded by <code>z = 1 &minus; y&sup2;</code>, <code>x + z = 1</code>, <code>x = 0</code>, and <code>z = 0</code>, with density 4. The correct solid has <code>0 &le; x &le; 1 &minus; z</code>.</p>
+    <p>&#10060; The blind page writes <code>E = { &minus;1 &le; y &le; 1, 0 &le; z &le; 1 &minus; y&sup2;, 0 &le; x &le; y&sup2; }</code>. Its step script asserts mass 16/15 and <code>x&#772; = 3/14</code>. The canonical scan gives mass 16/5 and centre <code>(5/14, 0, 2/7)</code>.</p>
+    <p>&#128295; Session 2 treats <code>x + z = 1</code> as the x upper bound, <code>x = 0</code> as the lower bound, and <code>x = y&sup2;</code> only as the curve where the plane meets the cylinder. The repaired page gives <code>E = { &minus;1 &le; y &le; 1, 0 &le; z &le; 1 &minus; y&sup2;, 0 &le; x &le; 1 &minus; z }</code>, mass 16/5, <code>M<sub>yz</sub> = 8/7</code>, <code>M<sub>xz</sub> = 0</code>, <code>M<sub>xy</sub> = 32/35</code>, and centre <code>(5/14, 0, 2/7)</code>. The rebuilt figure marks the red edge <code>(y&sup2;, y, 1 &minus; y&sup2;)</code> and the blue edge <code>(0, y, 1 &minus; y&sup2;)</code>.</p>
+    <p>&#128209; The problem image is identical to the 2026-12-08 test image for 15.7.40. The 2026-12-08 log records the canonical mass 16/5 and centre <code>(5/14, 0, 2/7)</code>. The repair session is a correction against the reference, not a blind result.</p>
+  </div>
+</section>
+
+<section id="glm">
+  <h2>&#127918; Workspace 3: GLM 5.3 Flash cross-model test</h2>
+  <p>&#128204; The GLM workspace uses the same 24 test problems and the same frozen <code>prompt-20261215-1-tuned.md</code>. It runs on <code>zhipu/glm-5.3-flash</code>. The session record is much larger than the DeepSeek test.</p>
+  <div class="recipe-grid">
+    <div class="recipe warn">
+      <h3>&#9201; GLM record</h3>
+      <table>
+        <tbody>
+          <tr><th>&#128193; Workspace</th><td><code>dsh-glm-workspace-20261215-3</code></td></tr>
+          <tr><th>&#129302; Model</th><td><code>zhipu/glm-5.3-flash</code>.</td></tr>
+          <tr><th>&#129514; Problems</th><td>Same 24 unseen problems as the DeepSeek test.</td></tr>
+          <tr><th>&#129302; Sessions</th><td>Parent plus 79 subagent sessions.</td></tr>
+          <tr><th>&#128260; Turns / steps</th><td>91 turns, 2,272 steps.</td></tr>
+          <tr><th>&#9201; Clock / CPU</th><td>22,355.2 s (6 h 13 m) clock; 74,529.8 s (20 h 42 m) CPU.</td></tr>
+          <tr><th>&#128200; Tokens</th><td>234,111,021 total: 14.36 M fresh input, 216.32 M cached input, 3.43 M output. Subagents hold 226.09 M tokens.</td></tr>
+          <tr><th>&#9889; Decode</th><td>60.66 output tokens/s.</td></tr>
+          <tr><th>&#9881; Background jobs</th><td>1,094 total: 1,091 bash and 3 workflow. 1,079 completed and 15 killed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="recipe warn">
+      <h3>&#128230; Deliverables and workflow record</h3>
+      <ul>
+        <li>&#128196; 24 of 24 <code>attempt.html</code> pages exist. Total HTML size is 24.1 MB; mean 1.0 MB; range 726 KB to 1.64 MB.</li>
+        <li>&#127912; 27 figures: 24 pages with one figure and 3 pages with two figures (15.7.22, 15.7.47, 15.8.26).</li>
+        <li>&#129518; 65 step scripts and 27 figure scripts. The step files include <code>part2_*</code> and <code>part3_*</code> scripts on multi-part problems.</li>
+        <li>&#129513; 24 <code>plot_style.py</code> and 24 <code>build_html.py</code> files. The workspace keeps <code>.katex-cache/</code> with <code>validate_all.py</code> and <code>extract_answers.py</code>.</li>
+        <li>&#9989; <code>validate_all.py</code> returns PASS for all 24 directories. The summary says it is a structural validator, not a canonical math check.</li>
+        <li>&#128221; Five pages use <code>\fbox</code> instead of <code>\boxed</code>; the summary records that each page shows a visible boxed answer.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>&#127917; Workflow history and interruptions</h3>
+  <table>
+    <thead><tr><th>Event</th><th>What happened</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><code>workflow-830bbe508f024481</code></td><td>The first batch workflow starts on all 24 directories. Solver children end their first turn after reading, and audits start on empty directories.</td><td>Killed by the operator. One child, <code>agent-1</code>, continues 12.6.19 and finishes it.</td></tr>
+      <tr><td><code>workflow-25d0b461915b44f8</code></td><td>A second workflow runs 50 agents through solve, audit, and fix. Credit exhaustion stops wave 4.</td><td>16 complete directories, 2 partial, and 5 empty at the stop. Defects in 12.6.32, 12.6.36, 15.7.18, and 15.7.22 are repaired.</td></tr>
+      <tr><td><code>workflow-20100f6835cd4347</code></td><td>A third workflow targets the 7 remaining directories with 14 children. The user says, &ldquo;Do not audit. Just solve the problems or repair broken solution attempts.&rdquo;</td><td>6 of 7 receive <code>attempt.html</code>. The kill request finds the job already finished or cancelled.</td></tr>
+      <tr><td>&#129302; <code>repair-15826</code></td><td>A standalone repair agent builds 15.8.26 and fixes vertex labels and z-order.</td><td>15.8.26 reports volume <code>2a&sup3;(3&pi; &minus; 4)/9</code> and the Viviani curve parametrization.</td></tr>
+      <tr><td>&#128221; Goal bookkeeping</td><td><code>update_goal</code> rejects <code>complete</code> and <code>resume</code>.</td><td>The goal stays <code>paused</code> even though the work completes.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <h3>&#128161; What the GLM comparison adds</h3>
+    <p>&#128204; GLM gives the canonical 15.7.40 answer: mass 16/5 and centre <code>(5/14, 0, 2/7)</code>. It also writes longer pages: mean 1.0 MB and more step scripts. The structural validator passes all 24 pages.</p>
+    <p>&#9888; The comparison is not only model quality. GLM spends 6 h 13 m of clock time, uses 79 subagents, and needs a third workflow to finish. The tool-mix and workflow failures show why the next prompt v2 adds a verification-discipline section and tells the agent not to audit itself back and forth.</p>
+  </div>
+</section>
+
+<section id="compare">
+  <h2>&#128203; Side-by-side metrics</h2>
+  <table>
+    <thead><tr><th>Metric</th><th class="num">DeepSeek training</th><th class="num">DeepSeek test</th><th class="num">GLM test</th></tr></thead>
+    <tbody>
+      <tr><td>&#129514; Problems</td><td class="num">24</td><td class="num">24</td><td class="num">24</td></tr>
+      <tr><td>&#128196; Pages</td><td class="num">24</td><td class="num">24</td><td class="num">24</td></tr>
+      <tr><td>&#127912; Figures</td><td class="num">24</td><td class="num">24</td><td class="num">27</td></tr>
+      <tr><td>&#129518; Step scripts</td><td class="num">51</td><td class="num">24</td><td class="num">65</td></tr>
+      <tr><td>&#129302; Sessions</td><td class="num">42</td><td class="num">2</td><td class="num">80</td></tr>
+      <tr><td>&#128260; Turns</td><td class="num">47</td><td class="num">2</td><td class="num">91</td></tr>
+      <tr><td>&#128204; Steps</td><td class="num">2,273</td><td class="num">173</td><td class="num">2,272</td></tr>
+      <tr><td>&#9201; Clock time</td><td class="num">4 h 02 m</td><td class="num">36 min 18 s</td><td class="num">6 h 13 m</td></tr>
+      <tr><td>&#128200; Total tokens</td><td class="num">262.6 M</td><td class="num">23.9 M</td><td class="num">234.1 M</td></tr>
+      <tr><td>&#9889; Output decode rate</td><td class="num">266.7 tok/s</td><td class="num">330.1 tok/s</td><td class="num">60.7 tok/s</td></tr>
+      <tr><td>&#9881; Background jobs</td><td class="num">1,283 (3 killed)</td><td class="num">131 (3 killed)</td><td class="num">1,094 (15 killed)</td></tr>
+      <tr><td>&#128295; Math verdict</td><td class="num">not checked here</td><td class="num">blind pass missed 15.7.40; session 2 repaired it</td><td class="num">canonical 15.7.40; structural validator PASS</td></tr>
+    </tbody>
+  </table>
+  <p class="small">&#128204; The GLM session count is 80 = 1 parent plus 79 subagents. The DeepSeek test has two root sessions and no subagents. The token totals come from <code>stats.json</code> and include the full session tree. The DeepSeek test rows combine session 1 and session 2.</p>
+</section>
+
+<section id="transfer">
+  <h2>&#128260; What is verified and what is not</h2>
+  <div class="recipe-grid">
+    <div class="recipe ok">
+      <h3>&#9989; Measured and checked</h3>
+      <ul>
+        <li>All 72 attempt pages exist and open without network.</li>
+        <li>Every embedded figure matches its <code>attempt/*.png</code> by SHA-256 prefix.</li>
+        <li>All 24 DeepSeek test pages carry one figure and one step script.</li>
+        <li>The 15.7.40 blind miss is documented; session 2 repairs it to mass 16/5 and centre <code>(5/14, 0, 2/7)</code>, matching the canonical scan.</li>
+        <li>All eight 2026-12-08 test anchors pass on the repaired DeepSeek pages.</li>
+        <li>GLM gives the canonical 15.7.40 answer and passes its structural validator on 24 of 24 pages.</li>
+      </ul>
+    </div>
+    <div class="recipe warn">
+      <h3>&#9888; Not measured here</h3>
+      <ul>
+        <li>No independent canonical check of every one of the 24 pages in each workspace. The log reports the repaired 15.7.40 failure and the eight shared anchors.</li>
+        <li>The 15.7.40 repair session reads the reference scan. Only the first session is blind.</li>
+        <li>No per-figure numeric score. Figure quality is still a human judgment.</li>
+        <li>GLM's structural validator checks page structure, not mathematical correctness.</li>
+        <li>The v2 prompt is a post-run artifact. None of the workspaces tested it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <p>MCMA-Dev-Logs. Copyright (C) 2026 Yucheng Liu. Supervised by Prof. HU Jishan. Co-supervised by Prof. ZHOU Jinni. Released under the GNU AGPL 3.0 License.</p>
+  </div>
+</footer>
+
+</body>
+</html>
