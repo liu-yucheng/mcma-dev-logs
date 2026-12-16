@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Harness and runs for 2026-12-15: a 24-problem DeepSeek Flash training workspace, a 24-problem blind test, a second root session that repairs 15.7.40 against the canonical scan, and a 24-problem GLM 5.3 Flash cross-model test.">
+<meta name="description" content="Harness and runs for 2026-12-15: a 24-problem DeepSeek Flash training workspace, a 24-problem blind test, two repair turns that fix 15.7.40 and 15.7.22 against the canonical scans, and a 24-problem GLM 5.3 Flash cross-model test.">
 <title>DSH 2026-12-15 &mdash; Harness and Runs</title>
 <link rel="stylesheet" href="../styles.css">
 <style>
@@ -44,7 +44,7 @@
   <div class="container">
     <div class="kicker">Experiment Report &middot; 2026-12-15</div>
     <h1>&#128736; Harness and Runs</h1>
-    <p class="lede">&#128295; Three workspaces run on one 48-problem bank. &#129302; DeepSeek Flash trains the prompt on 24 problems, then tests it blind on the other 24 in one root session. &#128295; A second root session repairs 15.7.40 against the canonical scan. &#127918; GLM 5.3 Flash runs the same frozen prompt on the same 24 test problems with a large subagent tree and several workflow interruptions. &#128269; This chapter shows what each workspace did, what it produced, and where the evidence is weak.</p>
+    <p class="lede">&#128295; Three workspaces run on one 48-problem bank. &#129302; DeepSeek Flash trains the prompt on 24 problems, then tests it blind on the other 24 in one root session. &#128295; A second root session repairs two pages in two turns: the 15.7.40 math error and the 15.7.22 figure defect. &#127918; GLM 5.3 Flash runs the same frozen prompt on the same 24 test problems with a large subagent tree and several workflow interruptions. &#128269; This chapter shows what each workspace did, what it produced, and where the evidence is weak.</p>
   </div>
 </header>
 
@@ -71,13 +71,13 @@
     <thead><tr><th>Part</th><th>Folder</th><th>Role</th></tr></thead>
     <tbody>
       <tr><td>&#129302; Training</td><td><code>dsh-ds-flash-workspace-20261215-1</code></td><td>24 training problems. Carries <code>problem.png</code>, <code>solution.png</code>, the raw prompt, and the tuned prompt. DeepSeek Flash with 41 subagents produces 24 pages.</td></tr>
-      <tr><td>&#129514; DeepSeek blind test and repair</td><td><code>dsh-ds-flash-workspace-20261215-2</code></td><td>24 unseen problems. Carries <code>problem.png</code> and the frozen tuned prompt. Session 1 solves all 24 in one turn. Session 2 repairs 15.7.40 against the canonical scan.</td></tr>
+      <tr><td>&#129514; DeepSeek blind test and repairs</td><td><code>dsh-ds-flash-workspace-20261215-2</code></td><td>24 unseen problems. Carries <code>problem.png</code> and the frozen tuned prompt. Session 1 solves all 24 in one turn. Session 2 repairs 15.7.40 in turn 1 and 15.7.22 in turn 2 against the canonical scans.</td></tr>
       <tr><td>&#127918; GLM blind test</td><td><code>dsh-glm-workspace-20261215-3</code></td><td>The same 24 unseen problems and frozen prompt. <code>zhipu/glm-5.3-flash</code> runs with workflows and 79 subagents.</td></tr>
       <tr><td>&#128451; Dataset</td><td><code>mcma-dataset-20261215-1/</code></td><td>24 training scans and 24 testing scans. Each problem has <code>problem.png</code> and <code>solution.png</code>.</td></tr>
-      <tr><td>&#128220; Prompt preparation</td><td><code>prompt-preparation/</code></td><td>The 2026-12-08 tuned prompt, the 2026-12-15 raw prompt, the tuned v1 prompt, the post-run v2 prompt, the two style guides, and the two language skill descriptions.</td></tr>
+      <tr><td>&#128220; Prompt preparation</td><td><code>prompt-preparation/</code></td><td>The 2026-12-08 tuned prompt, the 2026-12-15 raw prompt, the tuned v1 prompt, the updated post-run v2 prompt, the two style guides, and the two language skill descriptions.</td></tr>
     </tbody>
   </table>
-  <p class="small">&#128204; The blind test contains only <code>problem.png</code>. The training workspace contains <code>solution.png</code> beside each problem, and its summary records visual comparison with the canonical figures. The tuned prompt tells the agent to solve only from <code>problem.png</code> and not to look for answer files or cached answers. The repair session reads the canonical scan in <code>mcma-dataset-20261215-1/testing/calculus-15.7.40/</code>; that repair is outside the blind protocol.</p>
+  <p class="small">&#128204; The blind test contains only <code>problem.png</code>. The training workspace contains <code>solution.png</code> beside each problem, and its summary records visual comparison with the canonical figures. The tuned prompt tells the agent to solve only from <code>problem.png</code> and not to look for answer files or cached answers. Session 2 reads the canonical scans in <code>mcma-dataset-20261215-1/testing/</code> to repair 15.7.40 and 15.7.22; those repairs are outside the blind protocol.</p>
 </section>
 
 <section id="protocol">
@@ -145,8 +145,8 @@
 </section>
 
 <section id="blind">
-  <h2>&#129514; Workspace 2: DeepSeek Flash blind test and repair</h2>
-  <p>&#128204; The test workspace runs the frozen <code>prompt-20261215-1-tuned.md</code> on 24 unseen problems. It has no <code>solution.png</code> and no reference scans during session 1. Session 1 has one turn and no subagents. Session 2 repairs 15.7.40 against the canonical scan.</p>
+  <h2>&#129514; Workspace 2: DeepSeek Flash blind test and repairs</h2>
+  <p>&#128204; The test workspace runs the frozen <code>prompt-20261215-1-tuned.md</code> on 24 unseen problems. It has no <code>solution.png</code> and no reference scans during session 1. Session 1 has one turn and no subagents. Session 2 has two repair turns: turn 1 fixes 15.7.40, and turn 2 fixes 15.7.22. Both use the canonical scan in <code>mcma-dataset-20261215-1/testing/</code>.</p>
   <div class="recipe-grid">
     <div class="recipe mid">
       <h3>&#127919; Test record</h3>
@@ -156,33 +156,39 @@
           <tr><th>&#129302; Model</th><td><code>deepseek-flash</code> on DeepSeek Harness, <code>standard</code> preset.</td></tr>
           <tr><th>&#129514; Problems</th><td>24 unseen: 13 from 12.6 and 11 from 15.7/15.8.</td></tr>
           <tr><th>&#129302; Sessions</th><td>2 root sessions, no subagents. Session 1: <code>session-750de3f8-ce61-4e79-86d1-13920aa304f9</code>, title <code>20261215-testing</code>. Session 2: <code>session-db195007-1b6d-4af8-be13-ba013c29fea6</code>, title <code>20261215-2-fixing</code>.</td></tr>
-          <tr><th>&#128260; Turns / steps</th><td>2 turns, 173 steps, 251 tool calls. Session 1: 146 steps, 216 tool calls. Session 2: 27 steps, 35 tool calls.</td></tr>
-          <tr><th>&#9201; Clock / CPU</th><td>Combined 2,177.7 s (36.3 min) clock; 2,095.9 s CPU. Session 1 turn: 13:27:48 to 14:00:09 Asia/Shanghai. Session 2 turn: 22:47:09 to 22:49:49 Asia/Shanghai.</td></tr>
-          <tr><th>&#128200; Tokens</th><td>Combined 23,935,430 total: 392,274 fresh input, 23.35 M cached input, 198,004 output. Session 1: 21,378,821. Session 2: 2,556,609.</td></tr>
-          <tr><th>&#9889; Decode</th><td>330.13 output tokens/s.</td></tr>
-          <tr><th>&#129518; Tool mix</th><td>Combined: bash 132, read_image 96, write 9, read 4, compress 3, job_kill 3, job_output 2, glob 1, grep 1.</td></tr>
-          <tr><th>&#9881; Background jobs</th><td>131 bash jobs: 128 completed, 3 killed. Total duration 1,187.1 s. Session 1: 107 jobs, 1,148.3 s. Session 2: 24 jobs, 38.8 s.</td></tr>
+          <tr><th>&#128260; Turns / steps</th><td>3 turns, 186 steps, 268 tool calls. Session 1: 146 steps, 216 tool calls. Session 2: 2 turns, 40 steps, 52 tool calls. Turn 1: 27 steps, 35 calls. Turn 2: 13 steps, 17 calls.</td></tr>
+          <tr><th>&#9201; Clock / CPU</th><td>Combined CPU 2,174.3 s (36 min 14 s). The stats clock is 54,442.0 s (15 h 07 m) because a 14.5 h gap separates session 2 turn 1 and turn 2. Active turns: session 1 on 2026-12-15 13:27:48&ndash;14:00:09; session 2 turn 1 on 2026-12-15 22:47:09&ndash;22:49:49; session 2 turn 2 on 2026-12-16 13:19:32&ndash;13:20:53.</td></tr>
+          <tr><th>&#128200; Tokens</th><td>Combined 25,609,821 total: 403,255 fresh input, 24.99 M cached input, 212,262 output. Session 1: 21,378,821. Session 2: 4,231,000 (turn 1: 2,556,609; turn 2: 1,674,391).</td></tr>
+          <tr><th>&#9889; Decode</th><td>327.58 output tokens/s.</td></tr>
+          <tr><th>&#129518; Tool mix</th><td>Combined: bash 139, read_image 103, write 12, read 4, compress 3, job_kill 3, job_output 2, glob 1, grep 1.</td></tr>
+          <tr><th>&#9881; Background jobs</th><td>138 bash jobs: 135 completed, 3 killed. Total duration 1,201.2 s. Session 1: 107 jobs, 1,148.3 s. Session 2: 31 jobs, 52.9 s. Turn 1 used 24 jobs for 38.8 s; turn 2 used 7 jobs for 14.1 s.</td></tr>
         </tbody>
       </table>
     </div>
     <div class="recipe mid">
       <h3>&#128230; Deliverables and repairs</h3>
       <ul>
-        <li>&#128196; 24 of 24 <code>attempt.html</code> pages exist. Total HTML size is 21.2 MB; mean 882 KB; range 713 KB to 1.16 MB.</li>
+        <li>&#128196; 24 of 24 <code>attempt.html</code> pages exist. Total HTML size is 21.1 MB; mean 878 KB; range 713 KB to 1.16 MB.</li>
         <li>&#127912; 24 figures, one per page; 24 figure scripts and 24 step scripts.</li>
         <li>&#129513; 24 <code>plot_style.py</code>, 24 <code>build_html.py</code>, and 24 <code>solution_body.html</code> files.</li>
         <li>&#128269; Session 1 fixes: 15.7.22 cylinder parametrization and overlapping labels; duplicate zero ticks; panel margins; 15.7.29 projection wording; split long six-order displays.</li>
         <li>&#9881; Three slow SymPy jobs were killed in session 1: 15.7.50 moments (125.5 s), 15.7.29 six-order bounds (184.3 s), and 15.7.55 triple integral (153.7 s). The agent used faster checks.</li>
-        <li>&#128295; Session 2 rewrites <code>solution_body.html</code>, <code>part1_step1.py</code>, and <code>part1_figure1.py</code>, adjusts <code>build_html.py</code> width to 680 px, regenerates the PNG, and rebuilds <code>attempt.html</code> at 882,432 bytes. It passes SymPy and SciPy assertions and PNG byte match.</li>
+        <li>&#128295; Session 2 rewrites <code>solution_body.html</code>, <code>part1_step1.py</code>, and <code>part1_figure1.py</code> for two problems, sets <code>build_html.py</code> width to 680 px, regenerates the PNGs, and rebuilds the pages. Turn 1 produces a 171,952 byte PNG and an 882,432 byte page for 15.7.40. Turn 2 produces a 202,377 byte PNG and a 921,748 byte page for 15.7.22. Both turns pass exact symbolic checks, independent numerical checks, PNG byte match, and headless Chrome rendering.</li>
       </ul>
     </div>
   </div>
   <div class="callout hard">
-    <h3>&#128295; The 15.7.40 blind miss and the repair session</h3>
+    <h3>&#128295; Repair turn 1: the 15.7.40 blind miss</h3>
     <p>&#128204; The problem asks for mass and centre of mass of the solid bounded by <code>z = 1 &minus; y&sup2;</code>, <code>x + z = 1</code>, <code>x = 0</code>, and <code>z = 0</code>, with density 4. The correct solid has <code>0 &le; x &le; 1 &minus; z</code>.</p>
     <p>&#10060; The blind page writes <code>E = { &minus;1 &le; y &le; 1, 0 &le; z &le; 1 &minus; y&sup2;, 0 &le; x &le; y&sup2; }</code>. Its step script asserts mass 16/15 and <code>x&#772; = 3/14</code>. The canonical scan gives mass 16/5 and centre <code>(5/14, 0, 2/7)</code>.</p>
-    <p>&#128295; Session 2 treats <code>x + z = 1</code> as the x upper bound, <code>x = 0</code> as the lower bound, and <code>x = y&sup2;</code> only as the curve where the plane meets the cylinder. The repaired page gives <code>E = { &minus;1 &le; y &le; 1, 0 &le; z &le; 1 &minus; y&sup2;, 0 &le; x &le; 1 &minus; z }</code>, mass 16/5, <code>M<sub>yz</sub> = 8/7</code>, <code>M<sub>xz</sub> = 0</code>, <code>M<sub>xy</sub> = 32/35</code>, and centre <code>(5/14, 0, 2/7)</code>. The rebuilt figure marks the red edge <code>(y&sup2;, y, 1 &minus; y&sup2;)</code> and the blue edge <code>(0, y, 1 &minus; y&sup2;)</code>.</p>
-    <p>&#128209; The problem image is identical to the 2026-12-08 test image for 15.7.40. The 2026-12-08 log records the canonical mass 16/5 and centre <code>(5/14, 0, 2/7)</code>. The repair session is a correction against the reference, not a blind result.</p>
+    <p>&#128295; Turn 1 treats <code>x + z = 1</code> as the x upper bound, <code>x = 0</code> as the lower bound, and <code>x = y&sup2;</code> only as the curve where the plane meets the cylinder. The repaired page gives <code>E = { &minus;1 &le; y &le; 1, 0 &le; z &le; 1 &minus; y&sup2;, 0 &le; x &le; 1 &minus; z }</code>, mass 16/5, <code>M<sub>yz</sub> = 8/7</code>, <code>M<sub>xz</sub> = 0</code>, <code>M<sub>xy</sub> = 32/35</code>, and centre <code>(5/14, 0, 2/7)</code>. The rebuilt figure marks the red edge <code>(y&sup2;, y, 1 &minus; y&sup2;)</code> and the blue edge <code>(0, y, 1 &minus; y&sup2;)</code>.</p>
+    <p>&#128209; The problem image is identical to the 2026-12-08 test image for 15.7.40. The 2026-12-08 log records the canonical mass 16/5 and centre <code>(5/14, 0, 2/7)</code>.</p>
+  </div>
+  <div class="callout">
+    <h3>&#127912; Repair turn 2: the 15.7.22 figure defect</h3>
+    <p>&#128204; The volume in 15.7.22 is <code>V = 20&pi;</code>, and the blind math already reached that value. The failure was visual. The old 3D figure built its mesh only over <code>y &isin; [2, 6]</code>, so <code>fit_3d</code> clipped the solid. The old figure also had a forbidden in-plot legend and used a less natural yz projection; the reference uses the xz disk and polar coordinates.</p>
+    <p>&#128295; Turn 2 rewrites <code>solution_body.html</code>, <code>part1_step1.py</code>, and <code>part1_figure1.py</code> against the reference scan in <code>mcma-dataset-20261215-1/testing/calculus-15.7.22/</code>. The corrected page states the solid over the disk <code>x&sup2; + z&sup2; &le; 4</code> with <code>&minus;1 &le; y &le; 4 &minus; z</code>, evaluates the volume in Cartesian and polar coordinates, and gets <code>20&pi;</code>. The new figure pairs the orange xz-disk projection labeled <code>x&sup2; + z&sup2; = 4</code> with the full oblique cylinder between <code>y = &minus;1</code> in blue and <code>y + z = 4</code> in red. The legend is gone and no part of the solid is clipped.</p>
+    <p>&#9989; The turn passes exact Cartesian and polar SymPy integration plus an independent mpmath check. It also matches the embedded PNG byte-for-byte and leaves no external resources.</p>
   </div>
 </section>
 
@@ -247,16 +253,18 @@
       <tr><td>&#127912; Figures</td><td class="num">24</td><td class="num">24</td><td class="num">27</td></tr>
       <tr><td>&#129518; Step scripts</td><td class="num">51</td><td class="num">24</td><td class="num">65</td></tr>
       <tr><td>&#129302; Sessions</td><td class="num">42</td><td class="num">2</td><td class="num">80</td></tr>
-      <tr><td>&#128260; Turns</td><td class="num">47</td><td class="num">2</td><td class="num">91</td></tr>
-      <tr><td>&#128204; Steps</td><td class="num">2,273</td><td class="num">173</td><td class="num">2,272</td></tr>
-      <tr><td>&#9201; Clock time</td><td class="num">4 h 02 m</td><td class="num">36 min 18 s</td><td class="num">6 h 13 m</td></tr>
-      <tr><td>&#128200; Total tokens</td><td class="num">262.6 M</td><td class="num">23.9 M</td><td class="num">234.1 M</td></tr>
-      <tr><td>&#9889; Output decode rate</td><td class="num">266.7 tok/s</td><td class="num">330.1 tok/s</td><td class="num">60.7 tok/s</td></tr>
-      <tr><td>&#9881; Background jobs</td><td class="num">1,283 (3 killed)</td><td class="num">131 (3 killed)</td><td class="num">1,094 (15 killed)</td></tr>
-      <tr><td>&#128295; Math verdict</td><td class="num">not checked here</td><td class="num">blind pass missed 15.7.40; session 2 repaired it</td><td class="num">canonical 15.7.40; structural validator PASS</td></tr>
+      <tr><td>&#128260; Turns</td><td class="num">47</td><td class="num">3</td><td class="num">91</td></tr>
+      <tr><td>&#128204; Steps</td><td class="num">2,273</td><td class="num">186</td><td class="num">2,272</td></tr>
+      <tr><td>&#9201; Clock time</td><td class="num">4 h 02 m</td><td class="num">15 h 07 m stat; 36 min active</td><td class="num">6 h 13 m</td></tr>
+      <tr><td>&#129513; CPU time</td><td class="num">4 h 25 m</td><td class="num">36 min 14 s</td><td class="num">20 h 42 m</td></tr>
+      <tr><td>&#128200; Total tokens</td><td class="num">262.6 M</td><td class="num">25.6 M</td><td class="num">234.1 M</td></tr>
+      <tr><td>&#9889; Output decode rate</td><td class="num">266.7 tok/s</td><td class="num">327.6 tok/s</td><td class="num">60.7 tok/s</td></tr>
+      <tr><td>&#9881; Background jobs</td><td class="num">1,283 (3 killed)</td><td class="num">138 (3 killed)</td><td class="num">1,094 (15 killed)</td></tr>
+      <tr><td>&#128295; Math verdict</td><td class="num">not checked here</td><td class="num">blind pass missed 15.7.40; turn 1 repaired it</td><td class="num">canonical 15.7.40; structural validator PASS</td></tr>
+      <tr><td>&#127912; Figure verdict</td><td class="num">not checked here</td><td class="num">15.7.22 clipped with a legend; turn 2 repaired it</td><td class="num">27 figures; structural validator PASS</td></tr>
     </tbody>
   </table>
-  <p class="small">&#128204; The GLM session count is 80 = 1 parent plus 79 subagents. The DeepSeek test has two root sessions and no subagents. The token totals come from <code>stats.json</code> and include the full session tree. The DeepSeek test rows combine session 1 and session 2.</p>
+  <p class="small">&#128204; The GLM session count is 80 = 1 parent plus 79 subagents. The DeepSeek test has two root sessions, three turns, and no subagents. The token totals come from <code>stats.json</code> and include the full session tree. The DeepSeek test rows combine session 1 and session 2. Its 15 h 07 m stats clock includes a 14.5 h gap between session 2 turns; the active CPU time is 36 min 14 s.</p>
 </section>
 
 <section id="transfer">
@@ -268,7 +276,8 @@
         <li>All 72 attempt pages exist and open without network.</li>
         <li>Every embedded figure matches its <code>attempt/*.png</code> by SHA-256 prefix.</li>
         <li>All 24 DeepSeek test pages carry one figure and one step script.</li>
-        <li>The 15.7.40 blind miss is documented; session 2 repairs it to mass 16/5 and centre <code>(5/14, 0, 2/7)</code>, matching the canonical scan.</li>
+        <li>The 15.7.40 blind miss is documented; session 2 turn 1 repairs it to mass 16/5 and centre <code>(5/14, 0, 2/7)</code>, matching the canonical scan.</li>
+        <li>The 15.7.22 figure defect is documented; session 2 turn 2 repairs the bounds, projection, and legend while keeping <code>V = 20&pi;</code>.</li>
         <li>All eight 2026-12-08 test anchors pass on the repaired DeepSeek pages.</li>
         <li>GLM gives the canonical 15.7.40 answer and passes its structural validator on 24 of 24 pages.</li>
       </ul>
@@ -276,11 +285,11 @@
     <div class="recipe warn">
       <h3>&#9888; Not measured here</h3>
       <ul>
-        <li>No independent canonical check of every one of the 24 pages in each workspace. The log reports the repaired 15.7.40 failure and the eight shared anchors.</li>
-        <li>The 15.7.40 repair session reads the reference scan. Only the first session is blind.</li>
+        <li>No independent canonical check of every one of the 24 pages in each workspace. The log reports the repaired 15.7.40 failure, the 15.7.22 figure defect, and the eight shared anchors.</li>
+        <li>The session 2 repair turns read the reference scans. Only session 1 is blind.</li>
         <li>No per-figure numeric score. Figure quality is still a human judgment.</li>
-        <li>GLM's structural validator checks page structure, not mathematical correctness.</li>
-        <li>The v2 prompt is a post-run artifact. None of the workspaces tested it.</li>
+        <li>GLM's structural validator checks page structure, not mathematical correctness or figure quality.</li>
+        <li>The v2 prompt is a post-run artifact updated on 2026-12-16. None of the workspaces tested it.</li>
       </ul>
     </div>
   </div>

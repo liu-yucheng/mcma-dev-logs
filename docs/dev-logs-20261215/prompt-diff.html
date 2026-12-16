@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Prompt diff for 2026-12-15: how prompt-20261215-1-raw.md became prompt-20261215-1-tuned.md, 1,470 to 1,188 lines, and how prompt-20261215-2-tuned.md adds a 30-line verification discipline.">
+<meta name="description" content="Prompt diff for 2026-12-15: how prompt-20261215-1-raw.md became prompt-20261215-1-tuned.md, 1,470 to 1,188 lines, and how the updated prompt-20261215-2-tuned.md adds Solution Attempt Passes and verification discipline.">
 <title>DSH 2026-12-15 &mdash; Prompt Diff</title>
 <link rel="stylesheet" href="../styles.css">
 <script src="assets/chart.umd.min.js"></script>
@@ -54,7 +54,7 @@
   <div class="container">
     <div class="kicker">Experiment Report &middot; 2026-12-15</div>
     <h1>&#128256; Prompt Diff: A Tighter Plotting Manual</h1>
-    <p class="lede">&#128220; The raw prompt is 1,470 lines and 72,091 characters. The tuned v1 prompt is 1,188 lines and 62,467 characters. The rewrite cuts 282 lines and 9,624 characters while keeping the three fixed reference sections identical. &#127912; The Figure Program changes from an archetype catalog to a figure-job table. &#129518; The plotting module falls from 610 lines and 32 functions to 395 lines and 19 functions. &#128260; A post-run v2 prompt adds 30 lines and a verification discipline section; none of the three workspaces used it.</p>
+    <p class="lede">&#128220; The raw prompt is 1,470 lines and 72,091 characters. The tuned v1 prompt is 1,188 lines and 62,467 characters. The rewrite cuts 282 lines and 9,624 characters while keeping the three fixed reference sections identical. &#127912; The Figure Program changes from an archetype catalog to a figure-job table. &#129518; The plotting module falls from 610 lines and 32 functions to 395 lines and 19 functions. &#128260; The updated post-run v2 prompt adds 48 lines, with Solution Attempt Passes and Tool Results and Verification Discipline; none of the three workspaces used it.</p>
   </div>
 </header>
 
@@ -82,7 +82,7 @@
     <div class="stat stat-cut"><div class="num">&minus;282</div><div class="lbl">&#9986; Line change, raw to v1</div></div>
     <div class="stat"><div class="num">62,467</div><div class="lbl">&#128203; Tuned v1 characters (raw: 72,091)</div></div>
     <div class="stat stat-vis"><div class="num">388</div><div class="lbl">&#128218; Fixed style lines left unchanged</div></div>
-    <div class="stat"><div class="num">1,218</div><div class="lbl">&#128220; Post-run v2 lines</div></div>
+    <div class="stat"><div class="num">1,236</div><div class="lbl">&#128220; Updated post-run v2 lines</div></div>
   </div>
 
   <p>&#128204; The change has two clear shapes. The first is compression: the raw prompt repeats several ideas that the tuned prompt states once. The second is operational: the tuned prompt adds a working method, mathematical standards, a figure-job table, and concrete layout rectangles.</p>
@@ -92,13 +92,13 @@
     <li>&#129518; <strong>The fixed reference is untouched.</strong> Language Skill Descriptions (190 lines), Natural Language Styles (41 lines), and Code Styles (157 lines) are identical in raw, v1, and v2. The tuning works only on the task, figure, build, and workflow sections.</li>
     <li>&#127912; <strong>The Figure Program is rewritten.</strong> It falls from 299 to 246 lines. The old archetype list becomes a table of seven figure jobs, with 84 lines of refinements. It adds a 2&times;2 explanatory composite, projection rays, a construction panel, and a CAS deepening rule.</li>
     <li>&#129518; <strong>The plotting module is much smaller.</strong> It falls from 610 lines and 32 functions to 395 lines and 19 functions. It keeps the main helpers, adds <code>projection_rays</code>, <code>figure_cas</code>, and <code>cas_surface</code>, and moves usage examples into a separate subsection.</li>
-    <li>&#128260; <strong>v2 is a response to the test run.</strong> It adds <code>Tool Results and Verification Discipline</code> (19 lines) and changes the checklist to run once. The change is designed to stop self-audit loops and repeated checks. It is 1,218 lines and 64,170 characters.</li>
+    <li>&#128260; <strong>v2 is a response to the test run.</strong> It adds <code>Solution Attempt Passes</code> (17 lines) and <code>Tool Results and Verification Discipline</code> (19 lines) and changes the checklist to run once. The passes section limits the work to one write pass, one check pass, and one fix pass while still allowing local corrections. The updated v2 is 1,236 lines and 65,168 characters.</li>
   </ul>
 </section>
 
 <section id="map">
   <h2>&#128203; Where the lines sit</h2>
-  <p>&#128204; The table counts section body lines including the section headings. The raw count uses <code>splitlines()</code>, so two literal form feeds make it report 1,472 instead of 1,470 newline lines. The v1 and v2 files have no form feeds and use LF after line normalization. Character counts use the decoded UTF-8 text from raw bytes.</p>
+  <p>&#128204; The table counts section body lines including the section headings. The raw count uses <code>splitlines()</code>, so two literal form feeds make it report 1,472 instead of 1,470 newline lines. The v1 file has no form feeds and uses LF; the v2 file has no form feeds and uses CRLF. Character counts use the decoded UTF-8 text from raw bytes.</p>
   <table>
     <thead><tr><th>Section</th><th class="num">Raw v0</th><th class="num">Tuned v1</th><th class="num">Post-run v2</th><th>Verdict</th></tr></thead>
     <tbody>
@@ -107,6 +107,7 @@
       <tr><td>&#128196; Task</td><td class="num">44</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td><span class="badge-cut">Replaced</span> See Inputs, Method, Standards</td></tr>
       <tr><td>&#128230; Inputs and Outputs</td><td class="num">&mdash;</td><td class="num">26</td><td class="num">26</td><td><span class="badge-new">New</span> File contract and blind rule</td></tr>
       <tr><td>&#129517; Working Method</td><td class="num">&mdash;</td><td class="num">19</td><td class="num">20</td><td><span class="badge-new">New</span> Six-step loop</td></tr>
+      <tr><td>&#129517; Solution Attempt Passes</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">17</td><td><span class="badge-add">v2 only</span> One write, one check, one fix pass</td></tr>
       <tr><td>&#128295; Tool Results and Verification Discipline</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">19</td><td><span class="badge-add">v2 only</span> Stop self-audit loops</td></tr>
       <tr><td>&#129513; Mathematical Standards</td><td class="num">&mdash;</td><td class="num">25</td><td class="num">25</td><td><span class="badge-new">New</span> Quadric and integral rules</td></tr>
       <tr><td>&#128172; Language Skill Descriptions</td><td class="num">190</td><td class="num">190</td><td class="num">190</td><td><span class="badge-same">Same</span> Fixed reference</td></tr>
@@ -119,10 +120,10 @@
       <tr><td>&#128260; Example Workflow</td><td class="num">16</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td><span class="badge-cut">Removed</span> Covered by Working Method</td></tr>
       <tr><td>&#128421; Page Shell</td><td class="num">18</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td><span class="badge-cut">Removed</span> No fixed page chrome</td></tr>
       <tr><td>&#129518; <strong>Reference Plotting Module</strong></td><td class="num">610</td><td class="num">396</td><td class="num">396</td><td><span class="badge-cut">Cut</span> 32 to 19 functions</td></tr>
-      <tr><td>&#9989; Final Checklist</td><td class="num">&mdash;</td><td class="num">15</td><td class="num">19</td><td><span class="badge-new">New</span> Run once</td></tr>
+      <tr><td>&#9989; Final Checklist</td><td class="num">&mdash;</td><td class="num">15</td><td class="num">20</td><td><span class="badge-new">New</span> Run once after the fix pass</td></tr>
     </tbody>
   </table>
-  <p class="small">&#128204; The section rows sum to 1,470 lines for raw from the Role heading to the end. Two preamble lines bring <code>splitlines()</code> to 1,472; the newline count is 1,470 because two literal form feeds add breaks. The tuned v1 file has 1,188 lines and the v2 file has 1,218 lines. The v1 character count is 62,467 and the v2 character count is 64,170.</p>
+  <p class="small">&#128204; The section rows sum to 1,470 lines for raw from the Role heading to the end. Two preamble lines bring <code>splitlines()</code> to 1,472; the newline count is 1,470 because two literal form feeds add breaks. The tuned v1 file has 1,188 lines and the updated v2 file has 1,236 lines. The v1 character count is 62,467 and the v2 character count is 65,168.</p>
 
   <div class="chart-grid">
     <div class="chart-box">
@@ -224,8 +225,8 @@ Working Method:
   <h3>&#128203; 4. The page shell and example workflow disappear</h3>
   <p>&#128204; The raw prompt spends 18 lines on a Page Shell and 16 lines on an Example Workflow. The tuned prompt removes both. The page is now a clean standalone page, and the six-step Working Method covers the order of work. The Standalone HTML Build section grows from 17 to 35 lines and states the offline build requirements directly.</p>
 
-  <h3>&#128260; 5. v2 adds verification discipline</h3>
-  <p>&#128204; The post-run v2 prompt keeps the whole v1 body and adds 30 lines. The main addition is a 19-line section that tells the agent to trust a correct tool result, check the input before calling a tool, and stop when the checklist passes.</p>
+  <h3>&#128260; 5. v2 adds the pass structure and verification discipline</h3>
+  <p>&#128204; The updated post-run v2 prompt keeps the whole v1 body and adds 48 lines. It adds two sections. <code>Solution Attempt Passes</code> sets one complete write pass, one complete check pass, and one complete fix pass, while local corrections remain unlimited inside the write or fix pass. <code>Tool Results and Verification Discipline</code> tells the agent to trust a correct tool result, check the input before calling a tool, and stop when the checklist passes.</p>
   <div class="diff-grid">
     <div class="diff-card before">
       <span class="tag">Tuned v1, 1,188 lines</span>
@@ -237,8 +238,17 @@ Working Method:
 Before you embed each figure, check every item and revise the script when a check fails.</pre>
     </div>
     <div class="diff-card after">
-      <span class="tag plus">Post-run v2, +30 lines</span>
-      <pre>## Tool Results and Verification Discipline
+      <span class="tag plus">Updated post-run v2, +48 lines</span>
+      <pre>## Solution Attempt Passes
+- The work has three complete passes: write, check, and fix.
+- Write the solution attempt at most once.
+- Check the solution attempt at most once.
+- Fix the solution attempt at most once.
+- During the write pass or the fix pass, run a script, regenerate a figure,
+  or correct a local error as many times as needed.
+- Stop after the fix pass and run the final checklist once.
+
+## Tool Results and Verification Discipline
 - Trust the result that a tool returns.
 - Make sure that the information that you give to a tool is correct before you call it.
 - Do not audit yourself by yourself back and forth.
@@ -255,7 +265,7 @@ Final Checklist adds: Run this checklist once after all work is complete.</pre>
   </div>
   <div class="callout hard">
     <h3>&#9888; v2 was not tested by these workspaces</h3>
-    <p>&#128204; The file hash of <code>prompt-20261215-1-tuned.md</code> is identical in all 24 folders of all three workspaces. The v2 file was written after the workspaces finished. It is a proposed fix for the GLM workflow overhead: 79 subagents, 91 turns, and repeated audits. The next run must compare v1 and v2 on the same test split before this log can claim an effect.</p>
+    <p>&#128204; The file hash of <code>prompt-20261215-1-tuned.md</code> is identical in all 24 folders of all three workspaces. The updated v2 file was written on 2026-12-16 and none of the workspaces use it. It is a proposed fix for the GLM workflow overhead (79 subagents, 91 turns, repeated audits) and for the two repair turns in the DeepSeek test. The next run must compare v1 and v2 on the same test split before this log can claim an effect.</p>
   </div>
 </section>
 
@@ -278,14 +288,14 @@ Final Checklist adds: Run this checklist once after all work is complete.</pre>
   <table>
     <thead><tr><th>Detail</th><th>Raw v0</th><th>Tuned v1</th><th>Post-run v2</th></tr></thead>
     <tbody>
-      <tr><td>&#128203; Line endings</td><td>CRLF on all 1,470 newlines.</td><td>LF on all 1,188 lines.</td><td>CRLF on all 1,218 lines.</td></tr>
+      <tr><td>&#128203; Line endings</td><td>CRLF on all 1,470 newlines.</td><td>LF on all 1,188 lines.</td><td>CRLF on all 1,236 lines.</td></tr>
       <tr><td>&#128269; Form feeds</td><td>Two literal form feeds (0x0C). They display as <span class="ff">^L</span> in the prompt page.</td><td>None.</td><td>None.</td></tr>
-      <tr><td>&#128207; Bytes / characters</td><td>75,119 bytes, 72,091 characters.</td><td>65,492 bytes, 62,467 characters.</td><td>67,195 bytes, 64,170 characters.</td></tr>
-      <tr><td>&#128220; <code>splitlines()</code></td><td>1,472 lines because of the two form feeds.</td><td>1,188 lines.</td><td>1,218 lines.</td></tr>
+      <tr><td>&#128207; Bytes / characters</td><td>75,119 bytes, 72,091 characters.</td><td>65,492 bytes, 62,467 characters.</td><td>68,193 bytes, 65,168 characters.</td></tr>
+      <tr><td>&#128220; <code>splitlines()</code></td><td>1,472 lines because of the two form feeds.</td><td>1,188 lines.</td><td>1,236 lines.</td></tr>
       <tr><td>&#128295; Read the diff</td><td colspan="3"><code>git diff --no-index --ignore-cr-at-eol prompt-20261215-1-raw.md prompt-20261215-1-tuned.md</code></td></tr>
     </tbody>
   </table>
-  <p class="small">&#128204; The raw prompt has two form feeds in the Standalone Page Build warning. The tuned prompt removes them while keeping the warning in plain words. The v2 file uses CRLF because it was written on Windows; the content change is the 30-line discipline block.</p>
+  <p class="small">&#128204; The raw prompt has two form feeds in the Standalone Page Build warning. The tuned prompt removes them while keeping the warning in plain words. The v2 file uses CRLF because it was written on Windows; the 2026-12-16 update adds the pass structure and extends the verification discipline.</p>
 </section>
 
 <section id="read">
@@ -316,7 +326,7 @@ Final Checklist adds: Run this checklist once after all work is complete.</pre>
         <li>&#9989; The two test workspaces have no <code>solution.png</code>.</li>
       </ul>
     </li>
-    <li>&#128260; <strong>v2 targets process overhead, not math.</strong> It adds 30 lines of verification discipline after the GLM run.
+    <li>&#128260; <strong>v2 targets process overhead, not math.</strong> It adds 48 lines of pass structure and verification discipline after the GLM run and the DeepSeek repair turns.
       <ul>
         <li>&#9888; It is untested. The next run must compare it with v1 on the same 24 problems.</li>
       </ul>
@@ -348,10 +358,10 @@ const PURPLE = "#6f5bb5";
 new Chart(document.getElementById("chartPrompt"), {
   type: "bar",
   data: {
-    labels: ["2026-12-08 tuned", "2026-12-15 raw v0", "2026-12-15 tuned v1", "2026-12-15 post-run v2"],
+    labels: ["2026-12-08 tuned", "2026-12-15 raw v0", "2026-12-15 tuned v1", "2026-12-16 post-run v2"],
     datasets: [{
       label: "Characters",
-      data: [59942, 72091, 62467, 64170],
+      data: [59942, 72091, 62467, 65168],
       backgroundColor: [LIGHT, AMBER, GREEN, PURPLE],
       borderRadius: 6
     }]
