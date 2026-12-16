@@ -3,23 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Plans after the 2026-12-15 run: add a math-answer gate, test prompt v2 against v1, separate structural and math checks, grow the blind test, run DeepSeek Flash comparisons against OpenAI Codex subscription (GPT 6.1 Terra) in 1 week and Qwen4-35B-A3B on HPC2 in 2 weeks, and measure product cost.">
+<meta name="description" content="Future plans for 2026-12-15: run DeepSeek Flash against OpenAI Codex subscription (GPT 6.1 Terra) in 1 week and against Qwen4-35B-A3B on HPC2 in 2 weeks; improve the prompt between experiments and freeze it only for each individual experiment.">
 <title>DSH 2026-12-15 &mdash; Future Plans</title>
 <link rel="stylesheet" href="../styles.css">
-<style>
-.callout { background: #fff8e6; border: 1px solid #eddcae; border-radius: 10px; padding: 16px 20px; margin: 18px 0; }
-.callout h3 { margin-top: 0; }
-.callout.hard { background: #fdf1ee; border-color: #ecb7a6; }
-.plan-tag { display: inline-block; font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; background: #e3f0fc; color: #0f52b0; margin-left: 8px; vertical-align: middle; }
-.plan-tag.week { background: #eee9fb; color: #4c3a7a; }
-.plan-tag.hard { background: #fbe4de; color: #b23a1c; }
-.plan-tag.top { background: #ffe9d6; color: #a23c00; }
-.plan-tag.long { background: #e8f4ea; color: #2f6f4f; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
-.card ul { margin: 6px 0 6px 0; padding-left: 20px; }
-.card li { margin: 4px 0; }
-</style>
 </head>
 <body>
 
@@ -27,7 +13,7 @@
   <div class="container">
     <div class="kicker">Experiment Report &middot; 2026-12-15</div>
     <h1>&#128506; Future Plans</h1>
-    <p class="lede">&#128204; The 2026-12-15 run gives a shorter prompt, a fast blind test with one verified math error and one figure defect, both repaired in second root session turns, and a slower second-model test that also gives the canonical 15.7.40 values. &#127919; The next work adds a math-answer gate and a figure gate, compares v2 with v1 on the same 24 problems, and grows the blind set. &#128295; Then it runs a DeepSeek Flash vs. OpenAI Codex subscription (GPT 6.1 Terra) experiment in 1 week, followed by a DeepSeek Flash vs. Qwen4-35B-A3B (deployed on HPC2) experiment in 2 weeks, and measures the cost of a real tutor page.</p>
+    <p class="lede">&#128204; I will do a DeepSeek Flash vs. OpenAI Codex subscription (GPT 6.1 Terra) experiment in 1 week. Then, I will do a DeepSeek Flash vs. Qwen4-35B-A3B (deployed on HPC2) experiment in 2 weeks. I will not freeze the prompt from time to time while doing these experiments. The prompt needs improvements. I will only freeze the prompt for each individual experiment.</p>
   </div>
 </header>
 
@@ -47,209 +33,9 @@
 
 <main class="container">
 
-<section id="priority">
-  <h2>&#127919; Highest priority</h2>
-  <p>&#128204; Two tasks come first. One closes the gap that let the blind 15.7.40 page pass: the page had a passing step script, but the script asserted the wrong bounds. It also catches the 15.7.22 figure defect: the math was right, but the mesh bounds clipped the solid and a legend violated the style. Two repair turns fixed both pages against the reference scans. The other measures whether prompt v2 reduces the GLM process overhead without hurting answers.</p>
-  <div class="grid2">
-    <div class="card">
-      <h3>&#128203; 1. Add a math-answer gate <span class="plan-tag top">Top priority</span></h3>
-      <p>&#128295; <strong>Check the answer, not only the page.</strong> The structural validator does not read a bound or compare a value. Add a small answer table for the 24 test problems and a checker that reads the final answer from the page.</p>
-      <ul>
-        <li>&#129514; <strong>Canonical answer table.</strong> Record one exact expected value or expression per problem, with the problem image hash.</li>
-        <li>&#128269; <strong>Answer extraction.</strong> Read the boxed formula or the final answer block. Normalize fractions, radicals, and &pi;.</li>
-        <li>&#9989; <strong>Fail on mismatch.</strong> The original blind DeepSeek 15.7.40 page must fail the gate: mass 16/15 against expected 16/5, x-center 3/14 against 5/14.</li>
-        <li>&#128207; <strong>Check the bounds too.</strong> Compare the solid description for 15.7.40 and similar problems, because two wrong bounds can still yield a self-consistent number.</li>
-        <li>&#128200; <strong>Report two verdicts.</strong> Keep the structural verdict and the math verdict separate. Do not merge them into one pass.</li>
-      </ul>
-      <p class="small">&#128204; First check: one command prints the math verdict for all 24 DeepSeek test pages, catches the original blind 15.7.40 page, and passes the repaired page.</p>
-    </div>
-    <div class="card">
-      <h3>&#128260; 2. Test prompt v2 against v1 <span class="plan-tag top">Top priority</span></h3>
-      <p>&#129302; <strong>Run the same 24 problems twice.</strong> The updated v2 adds Solution Attempt Passes and Tool Results and Verification Discipline to stop repeated passes and self-audit loops. The GLM run suggests the cost of those loops: 79 subagents, 91 turns, and 6 h 13 m clock time. The DeepSeek blind pass uses one turn and 146 steps; its two repair turns add 40 steps.</p>
-      <ul>
-        <li>&#128203; <strong>Use the same split and model.</strong> Run v1 and v2 on the 24 test problems with fresh workspaces.</li>
-        <li>&#9201; <strong>Measure turns and tokens.</strong> Compare parent turns, subagent count, steps, tokens, and clock time.</li>
-        <li>&#129514; <strong>Keep the math gate.</strong> No v2 gain counts if the math verdict drops.</li>
-        <li>&#127912; <strong>Keep a figure review.</strong> The operator rates a fixed sample of figures blind to the prompt version.</li>
-        <li>&#9989; <strong>Accept v2 only on a clear win.</strong> A lower turn count with worse answers is not a win.</li>
-      </ul>
-      <p class="small">&#128204; First check: one table shows v1 and v2 side by side for 24 pages: math pass, figure review, turns, steps, tokens, and clock time.</p>
-    </div>
-  </div>
-  <div class="callout">
-    <h3>&#128161; Why these two come first</h3>
-    <p>&#128204; The 2026-12-15 blind pass has one verified math failure and one figure defect that the page validator missed. Two session 2 turns repair them against the reference scans. The GLM blind run gives the canonical answer at about 10 times the active DeepSeek test time: 6 h 13 m against about 36 minutes. The two first tasks address both facts directly: verify the answer and the figure, and reduce the process cost without losing the answer.</p>
-    <p>&#9888; <strong>Do not judge the prompt by length.</strong> The tuned v1 prompt is shorter than the raw prompt, but that alone says nothing about quality. The answer gate and the figure review must decide.</p>
-  </div>
-</section>
-
-<section id="upcoming">
-  <h2>&#129514; Upcoming model comparison experiments</h2>
-  <p>&#128204; Two cross-model comparisons are scheduled after this log. Each comparison uses the same problem set and the same gates for both models, so the model is the only variable inside each experiment.</p>
-  <div class="grid2">
-    <div class="card">
-      <h3>&#128197; In 1 week <span class="plan-tag week">1 week</span></h3>
-      <p><strong>DeepSeek Flash vs. OpenAI Codex subscription (GPT 6.1 Terra) experiment.</strong></p>
-      <p>&#129302; Run DeepSeek Flash and the OpenAI Codex subscription with GPT 6.1 Terra on the same 24-problem blind-test split. Compare the math verdict, the figure verdict, turns, steps, tokens, and clock time.</p>
-      <p class="small">&#128204; First check: one side-by-side table for the 24 test pages with the prompt frozen for this experiment.</p>
-    </div>
-    <div class="card">
-      <h3>&#128197; In 2 weeks <span class="plan-tag week">2 weeks</span></h3>
-      <p><strong>DeepSeek Flash vs. Qwen4-35B-A3B (deployed on HPC2) experiment.</strong></p>
-      <p>&#129302; Run DeepSeek Flash and Qwen4-35B-A3B deployed on HPC2 on the same 24-problem blind-test split. Record HPC2 deployment cost, wall clock, tokens, and the same math and figure verdicts.</p>
-      <p class="small">&#128204; First check: one side-by-side table for the 24 test pages with the prompt frozen for this experiment.</p>
-    </div>
-  </div>
-  <div class="callout">
-    <h3>&#128275; Prompt freeze policy</h3>
-    <p>&#128204; I will not freeze the prompt from time to time while doing these experiments. The prompt needs improvements. I will only freeze the prompt for each individual experiment.</p>
-    <p>&#128295; &#128203; Record the prompt version and hash for every run. Unfreeze and improve the prompt between experiments when a defect or a rule gap appears, then freeze the improved prompt for the next individual experiment. Do not treat one frozen prompt as permanent across the whole series.</p>
-  </div>
-</section>
-
-<section id="test">
-  <h2>&#129514; Plan 3. Separate structure, math, and figure checks <span class="plan-tag week">Next</span></h2>
-  <p>&#128204; GLM's <code>validate_all.py</code> passes 24 of 24 pages. It checks structure. It cannot catch 15.7.40 or the clipped 15.7.22 figure. Split the checks into three named gates and report each one.</p>
-  <div class="grid2">
-    <div class="card">
-      <h3>&#127919; Goal</h3>
-      <p>One report per workspace with three columns: structure, math, and figure quality. A page can pass structure and fail math, as 15.7.40 does, or pass math and fail figure quality, as 15.7.22 does.</p>
-    </div>
-    <div class="card">
-      <h3>&#128295; Actions</h3>
-      <ul>
-        <li>&#128196; <strong>Structure gate.</strong> Keep the existing checks: standalone page, inline KaTeX, embedded PNG, no external URLs, boxed answer, matching bytes.</li>
-        <li>&#129514; <strong>Math gate.</strong> Compare the final answer and the key bounds with the canonical table.</li>
-        <li>&#127912; <strong>Figure gate.</strong> Check figure presence, panel count, labels, legends, clipping, and projection rules against the figure-job table. The blind 15.7.22 figure must fail this gate.</li>
-        <li>&#128203; <strong>Keep a human anchor.</strong> The operator reviews the eight shared anchors and the new failure mode on every run.</li>
-        <li>&#129518; <strong>Save the result as JSON.</strong> Use one schema across workspaces so a run comparison is mechanical.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout">
-    <p>&#128161; <strong>Two pages are the test cases.</strong> The structure gate must PASS the blind and repaired pages. The math gate must FAIL the blind 15.7.40 page and PASS the repaired page. The figure gate must FAIL the blind 15.7.22 figure and PASS the repaired figure. If either gate passes the blind page, the gate is too shallow.</p>
-  </div>
-</section>
-
-<section id="grow">
-  <h2>&#128200; Plan 4. Grow the blind test <span class="plan-tag week">Next</span></h2>
-  <p>&#128204; Twenty-four test problems catch a gross error. They do not measure a small prompt change. Grow the set and keep the eight 2026-12-08 anchors fixed.</p>
-  <div class="grid2">
-    <div class="card">
-      <h3>&#127919; Goal</h3>
-      <p>A test set large enough to separate a model change from a prompt change, with one math verdict and one figure verdict per problem.</p>
-    </div>
-    <div class="card">
-      <h3>&#128295; Actions</h3>
-      <ul>
-        <li>&#128218; <strong>Add unseen problems from the same sections.</strong> Keep surface, projection, solid, six-order, and CAS families.</li>
-        <li>&#127942; <strong>Keep the regression anchors.</strong> 12.6.8, 12.6.20, 12.6.35, 12.6.36, 15.7.18, 15.7.23, 15.7.32, and 15.7.40 stay in every test.</li>
-        <li>&#128209; <strong>Add a bound-reading family.</strong> Include problems such as 15.7.40 where a wrong surface or wrong bound gives a plausible wrong integral.</li>
-        <li>&#128200; <strong>Record both verdicts.</strong> Do not average math and figure quality into one number.</li>
-        <li>&#129514; <strong>Run both models on the same split.</strong> Model comparison needs identical problems, prompt, and checks.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="transfer">
-  <h2>&#128260; Plan 5. Transfer and process cost <span class="plan-tag week">Next</span></h2>
-  <p>&#128204; The 2026-12-15 GLM run shows that the trained prompt transfers to a second model well enough to solve 15.7.40 with the canonical values and pass the structural validator. It also shows a process cost: 79 subagents and 3 workflow jobs.</p>
-  <div class="grid2">
-    <div class="card">
-      <h3>&#127919; Goal</h3>
-      <p>A second model follows the prompt with the same answer quality, fewer restarts, and a predictable cost per problem.</p>
-    </div>
-    <div class="card">
-      <h3>&#128295; Actions</h3>
-      <ul>
-        <li>&#129302; <strong>Run v1 and v2 on GLM.</strong> Measure whether the verification discipline cuts subagents, turns, and killed jobs.</li>
-        <li>&#129514; <strong>Count workflow restarts.</strong> Record every workflow failure, credit stop, and repair pass in the comparison table.</li>
-        <li>&#128295; <strong>Fix the harness before the model.</strong> The first GLM workflow started audits on empty folders; guard the pipeline against empty outputs.</li>
-        <li>&#128203; <strong>Report math and figure separately.</strong> Use the same gates as Plan 3.</li>
-        <li>&#128176; <strong>Record cost per page.</strong> Keep input, cached input, output tokens, and wall clock for each problem.</li>
-      </ul>
-    </div>
-  </div>
-  <p class="small">&#128204; The DeepSeek blind pass took 33.5 minutes for 24 problems, the two repair turns add 4 minutes of active turn time, and GLM took 6 h 13 m for the same 24 problems. The DeepSeek stats clock is 15 h 07 m because a 14.5 h gap separates the repair turns; active CPU is 36 minutes 14 seconds. The gap is large enough that process overhead is a first-class result, not a footnote.</p>
-</section>
-
-<section id="publish">
-  <h2>&#128218; Plan 6. Publish the plotting manual and gate <span class="plan-tag long">Long</span></h2>
-  <p>&#128204; The tuned prompt and the plotting module are useful documents on their own. Add the answer-gate schema so another team can repeat the check.</p>
-  <div class="grid2">
-    <div class="card">
-      <h3>&#127919; Goal</h3>
-      <p>A short spec with the figure-job table, the measured tokens, the module usage, the verification discipline, and the three-gate schema.</p>
-    </div>
-    <div class="card">
-      <h3>&#128295; Actions</h3>
-      <ul>
-        <li>&#128220; <strong>Split the prompt from the code.</strong> Keep the rules in Markdown and the helpers in one importable Python file.</li>
-        <li>&#129514; <strong>Add a smoke test.</strong> One script renders a trace figure, a solid with projection, and a CAS panel, then checks tokens and labels.</li>
-        <li>&#128203; <strong>Add a before-and-after gallery.</strong> Show a raw-style figure and a tuned-style figure for the same surface.</li>
-        <li>&#127760; <strong>License for reuse.</strong> Use the same AGPL and CC BY-NC-SA split as this log.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="product">
-  <h2>&#128421; Plan 7. The product path <span class="plan-tag hard">Hard</span></h2>
-  <p>&#128204; A tutor product needs a measured latency and cost budget. This run gives some numbers, but not per-problem timings or a full cost table.</p>
-  <table>
-    <thead><tr><th>Question</th><th>Why it matters</th><th>First measurement</th></tr></thead>
-    <tbody>
-      <tr><td>&#9201; Time per problem</td><td>A tutor must answer inside one study session.</td><td>Wall clock per problem, split into read, solve, verify, draw, and build.</td></tr>
-      <tr><td>&#129518; Total tokens per page</td><td>Cached input dominates the token count.</td><td>Fresh input, cached input, and output per problem for both models.</td></tr>
-      <tr><td>&#128176; Cost per page</td><td>A free tutor needs a sustainable cost.</td><td>Provider price applied to the per-problem token table.</td></tr>
-      <tr><td>&#128230; Page size</td><td>Every page embeds KaTeX and the figure.</td><td>Mean and maximum HTML size over the 72 pages.</td></tr>
-      <tr><td>&#128268; Offline path</td><td>A learner may have no network.</td><td>Open every page with the network off and count failures.</td></tr>
-      <tr><td>&#127912; Figure quality</td><td>A fast page with a bad figure is not a solution.</td><td>Operator review of a fixed sample, blind to model and prompt version.</td></tr>
-    </tbody>
-  </table>
-  <div class="callout hard">
-    <p>&#9888; <strong>Do not ship on page count alone.</strong> A page can pass the structural validator and still give the wrong mass. Ship only after the math gate and a human figure review pass.</p>
-  </div>
-</section>
-
-<section id="status">
-  <h2>&#128203; Plan status</h2>
-  <table>
-    <thead><tr><th>Plan</th><th>Owner</th><th>First check</th></tr></thead>
-    <tbody>
-      <tr><td>&#128203; Math and figure gates</td><td>Experiment</td><td>One command catches the original blind 15.7.40 mismatch and the original blind 15.7.22 figure defect, passes both repaired pages, and prints math and figure verdicts for all 24 pages.</td></tr>
-      <tr><td>&#128260; Prompt v2 test</td><td>Experiment</td><td>A v1/v2 table for 24 pages shows math pass, figure review, turns, steps, tokens, and clock time.</td></tr>
-      <tr><td>&#129514; Three-gate report</td><td>Experiment</td><td>Structure PASS and math FAIL appear for the blind 15.7.40 page; structure PASS and figure FAIL appear for the blind 15.7.22 figure; both repaired pages PASS.</td></tr>
-      <tr><td>&#128200; Larger blind test</td><td>Experiment</td><td>The test reports separate math and figure verdicts for every problem and includes a bound-reading family.</td></tr>
-      <tr><td>&#128260; Transfer and cost</td><td>Experiment</td><td>Both models run the same split with the same prompt and gates, and workflow restarts are counted.</td></tr>
-      <tr><td>&#128197; 1-week comparison: DeepSeek Flash vs. OpenAI Codex subscription (GPT 6.1 Terra)</td><td>Experiment</td><td>Both models run the same 24-problem split with the prompt frozen for this experiment, and math, figure, turn, step, token, and clock results appear in one table.</td></tr>
-      <tr><td>&#128197; 2-week comparison: DeepSeek Flash vs. Qwen4-35B-A3B (HPC2)</td><td>Experiment</td><td>Both models run the same 24-problem split with the prompt frozen for this experiment, and HPC2 deployment cost, clock, tokens, math, and figure results appear in one table.</td></tr>
-      <tr><td>&#128275; Prompt improvements and per-experiment freeze</td><td>Experiment</td><td>The prompt is unfrozen between experiments, improved when needed, and recorded with a version and hash for each experiment; it is frozen only inside each individual experiment.</td></tr>
-      <tr><td>&#128218; Published spec</td><td>Documentation</td><td>A reader applies the spec to one new surface and passes the smoke test.</td></tr>
-      <tr><td>&#128421; Product measurements</td><td>Platform</td><td>A latency, token, cost, and page-size table for the 24 test problems.</td></tr>
-    </tbody>
-  </table>
-  <p>&#128204; These are plans, not results. This chapter will change when a plan has a measured result.</p>
-</section>
-
-<section id="risks">
-  <h2>&#9888; Risks and controls</h2>
-  <table>
-    <thead><tr><th>Risk</th><th>Effect</th><th>Control</th></tr></thead>
-    <tbody>
-      <tr><td>&#128203; The math gate accepts a self-consistent wrong answer</td><td>A page with wrong bounds passes.</td><td>Compare the final value and the key bounds against the canonical table. Add 15.7.40 as a regression case.</td></tr>
-      <tr><td>&#129302; Prompt v2 hides work instead of removing it</td><td>Fewer turns and a worse answer.</td><td>Require the math gate to pass before any v2 speedup counts.</td></tr>
-      <tr><td>&#128260; GLM workflow restarts repeat</td><td>Credit loss and incomplete folders.</td><td>Guard the pipeline against empty folders and record every restart.</td></tr>
-      <tr><td>&#129514; The test set is too small</td><td>A lucky pass looks like a skill.</td><td>Grow the set and keep the anchors fixed.</td></tr>
-      <tr><td>&#127912; Figure quality is unmeasured</td><td>Accurate pages with poor figures look equal to good pages; the blind 15.7.22 figure clipped the solid and kept a forbidden legend.</td><td>Add a named figure gate and a blind human review of a fixed sample.</td></tr>
-      <tr><td>&#9889; The speed claim ignores the slow model</td><td>One model is fast and the other is about 11 times slower in clock time.</td><td>Report clock, CPU, tokens, and subagent count for each model.</td></tr>
-      <tr><td>&#128275; Prompt changes between experiments confound the comparison</td><td>A model difference is attributed to the wrong prompt version.</td><td>Freeze the prompt only inside each individual experiment; record its version and hash for every run; improve the prompt only between experiments.</td></tr>
-      <tr><td>&#129302; The prompt is frozen permanently and stops improving</td><td>Known defects and rule gaps persist across the comparison series.</td><td>Review the repair turns and failed checks after each experiment; unfreeze the prompt to improve it before the next experiment, then freeze the new version for that run.</td></tr>
-      <tr><td>&#128230; Pages grow too large</td><td>Slow loading and a heavy repository.</td><td>Track the mean page size, keep figures trimmed, and watch the GLM pages that reach 1.64 MB.</td></tr>
-      <tr><td>&#128268; A page needs the network</td><td>An offline learner sees broken math.</td><td>Keep KaTeX and the fonts inline. The structural gate already checks external references.</td></tr>
-    </tbody>
-  </table>
+<section id="plans">
+  <h2>&#128506; Future Plans</h2>
+  <p>&#128204; I will do a DeepSeek Flash vs. OpenAI Codex subscription (GPT 6.1 Terra) experiment in 1 week. Then, I will do a DeepSeek Flash vs. Qwen4-35B-A3B (deployed on HPC2) experiment in 2 weeks. I will not freeze the prompt from time to time while doing these experiments. The prompt needs improvements. I will only freeze the prompt for each individual experiment.</p>
 </section>
 
 </main>
