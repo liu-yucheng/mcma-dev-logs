@@ -47,7 +47,7 @@ p {{ margin: 0 0 10px 0; }}
 .display {{ margin: 12px 0 14px 0; overflow-x: auto; }}
 figure {{ margin: 8px auto 16px auto; text-align: center; }}
 img.fig {{ display: block; max-width: 360px; width: 100%; height: auto; margin: 8px auto 8px auto; }}
-img.fig-wide {{ display: block; max-width: 760px; width: 100%; height: auto; margin: 8px auto 8px auto; }}
+img.fig-wide {{ display: block; max-width: 680px; width: 100%; height: auto; margin: 8px auto 8px auto; }}
 figcaption {{ font-size: 0.94rem; color: #333333; margin: 0 auto 4px auto; max-width: 760px; }}
 .box {{ border: 0; background: transparent; padding: 0; }}
 .answer {{ margin: 14px 0 16px 0; padding: 10px 14px; border-left: 3px solid #4650ff;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Results briefing for 2026-12-15: 24 training pages, 24 DeepSeek Flash blind-test pages with the 15.7.40 blind miss repaired in session 2, 24 GLM 5.3 Flash pages, and the figure galleries.">
+<meta name="description" content="Results briefing for 2026-12-15: 24 training pages, 24 DeepSeek Flash blind-test pages with the 15.7.40 and 15.7.22 repairs in session 2, 24 GLM 5.3 Flash pages, and the figure galleries.">
 <title>DSH 2026-12-15 &mdash; Results Briefing</title>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../lightbox.css">
@@ -42,7 +42,7 @@ td.good-num { color: #2f6f4f; font-weight: 600; }
   <div class="container">
     <div class="kicker">Experiment Report &middot; 2026-12-15</div>
     <h1>&#128202; Results Briefing</h1>
-    <p class="lede">&#129302; DeepSeek Flash trained the prompt on 24 problems and tested it on 24 unseen problems in 33.5 minutes. &#128220; The tuned prompt is 1,188 lines, 282 lines shorter than the raw prompt. &#10060; The blind pass missed 15.7.40: it used <code>x &le; y&sup2;</code> instead of <code>x &le; 1 &minus; z</code>. &#128295; A second root session repaired the page, scripts, and figure to the canonical mass 16/5 and centre <code>(5/14, 0, 2/7)</code>. &#127918; GLM 5.3 Flash also gives the canonical 15.7.40 values and passes its structural validator on all 24 pages, at much higher time and token cost.</p>
+    <p class="lede">&#129302; DeepSeek Flash trained the prompt on 24 problems and tested it on 24 unseen problems in 33.5 minutes. &#128220; The tuned prompt is 1,188 lines, 282 lines shorter than the raw prompt. &#10060; The blind pass missed 15.7.40: it used <code>x &le; y&sup2;</code> instead of <code>x &le; 1 &minus; z</code>. &#128295; A second root session repaired 15.7.40 to the canonical mass 16/5 and centre <code>(5/14, 0, 2/7)</code>, and repaired the clipped 15.7.22 figure in a second turn. &#127918; GLM 5.3 Flash also gives the canonical 15.7.40 values and passes its structural validator on all 24 pages, at much higher time and token cost.</p>
   </div>
 </header>
 
@@ -69,12 +69,12 @@ td.good-num { color: #2f6f4f; font-weight: 600; }
     <div class="stat"><div class="num">24</div><div class="lbl">&#129514; DeepSeek blind-test pages</div></div>
     <div class="stat"><div class="num">24</div><div class="lbl">&#127918; GLM cross-model pages</div></div>
     <div class="stat stat-win"><div class="num">8 / 8</div><div class="lbl">&#9989; Canonical anchors correct after repair</div></div>
-    <div class="stat stat-fix"><div class="num">2</div><div class="lbl">&#128295; DeepSeek test root sessions (blind pass + repair)</div></div>
+    <div class="stat stat-fix"><div class="num">2</div><div class="lbl">&#128295; Pages repaired in session 2: 15.7.40 and 15.7.22</div></div>
     <div class="stat stat-win"><div class="num">24 / 24</div><div class="lbl">&#9989; GLM structural validator PASS</div></div>
     <div class="stat stat-fig"><div class="num">75</div><div class="lbl">&#127912; Generated figures in all three workspaces</div></div>
   </div>
   <p>&#128204; The run writes 24 pages in the training workspace, 24 pages in the DeepSeek test workspace, and 24 pages in the GLM test workspace. Every page is a standalone HTML file with inline KaTeX and an embedded PNG. The bank has 48 exercises: 24 training and 24 testing.</p>
-  <p>&#128203; The log has no numeric figure score. The measurable checks in this chapter are page counts, figure counts, script counts, the structural validator, the shared canonical anchors, and the 15.7.40 blind miss and repair. The figure galleries let a reader judge the visual quality directly.</p>
+  <p>&#128203; The log has no numeric figure score. The measurable checks in this chapter are page counts, figure counts, script counts, the structural validator, the shared canonical anchors, and the 15.7.40 and 15.7.22 repairs. The figure galleries let a reader judge the visual quality directly.</p>
 </section>
 
 <section id="workload">
@@ -82,7 +82,7 @@ td.good-num { color: #2f6f4f; font-weight: 600; }
   <div class="chart-grid">
     <div class="chart-box">
       <div class="chart-canvas"><canvas id="chartClock"></canvas></div>
-      <p class="chart-note">&#128200; Chart 1 &mdash; Clock time and CPU time in hours. The DeepSeek test includes both the blind pass and the repair session. The GLM CPU time is 20.7 hours because subagents run in parallel.</p>
+      <p class="chart-note">&#128200; Chart 1 &mdash; Clock and CPU time in hours. The DeepSeek test uses active turn time (36.4 minutes); its stats clock is 15.1 hours because of a 14.5 hour gap between the two repair turns. The GLM CPU time is 20.7 hours because subagents run in parallel.</p>
     </div>
     <div class="chart-box">
       <div class="chart-canvas"><canvas id="chartTokens"></canvas></div>
@@ -98,16 +98,16 @@ td.good-num { color: #2f6f4f; font-weight: 600; }
       <tr><td>&#127912; Figures</td><td class="num">24</td><td class="num">24</td><td class="num">27</td></tr>
       <tr><td>&#129518; Step scripts</td><td class="num">51</td><td class="num">24</td><td class="num">65</td></tr>
       <tr><td>&#129302; Sessions</td><td class="num">42</td><td class="num">2</td><td class="num">80</td></tr>
-      <tr><td>&#128260; Turns</td><td class="num">47</td><td class="num">2</td><td class="num">91</td></tr>
-      <tr><td>&#128204; Steps</td><td class="num">2,273</td><td class="num">173</td><td class="num">2,272</td></tr>
-      <tr><td>&#9201; Clock time</td><td class="num">4.03 h</td><td class="num">0.60 h</td><td class="num">6.21 h</td></tr>
-      <tr><td>&#128200; CPU time</td><td class="num">4.42 h</td><td class="num">0.58 h</td><td class="num">20.70 h</td></tr>
-      <tr><td>&#129518; Total tokens</td><td class="num">262.6 M</td><td class="num">23.9 M</td><td class="num">234.1 M</td></tr>
-      <tr><td>&#9889; Output decode</td><td class="num">266.7 tok/s</td><td class="num">330.1 tok/s</td><td class="num">60.7 tok/s</td></tr>
-      <tr><td>&#128230; HTML size</td><td class="num">24.1 MB</td><td class="num">21.2 MB</td><td class="num">24.1 MB</td></tr>
+      <tr><td>&#128260; Turns</td><td class="num">47</td><td class="num">3</td><td class="num">91</td></tr>
+      <tr><td>&#128204; Steps</td><td class="num">2,273</td><td class="num">186</td><td class="num">2,272</td></tr>
+      <tr><td>&#9201; Clock time</td><td class="num">4.03 h</td><td class="num">15.12 h stat; 36.4 min active</td><td class="num">6.21 h</td></tr>
+      <tr><td>&#128200; CPU time</td><td class="num">4.42 h</td><td class="num">0.60 h</td><td class="num">20.70 h</td></tr>
+      <tr><td>&#129518; Total tokens</td><td class="num">262.6 M</td><td class="num">25.6 M</td><td class="num">234.1 M</td></tr>
+      <tr><td>&#9889; Output decode</td><td class="num">266.7 tok/s</td><td class="num">327.6 tok/s</td><td class="num">60.7 tok/s</td></tr>
+      <tr><td>&#128230; HTML size</td><td class="num">24.1 MB</td><td class="num">21.1 MB</td><td class="num">24.1 MB</td></tr>
     </tbody>
   </table>
-  <p class="small">&#128204; The DeepSeek training workspace carries 41 subagents and 1,283 background jobs. The DeepSeek test workspace has two root sessions, no subagents, and 131 background jobs. Its blind pass is 33.5 minutes; its repair session adds 27 steps and about 2.8 minutes. The GLM workspace has 79 subagents and 1,094 background jobs, including 3 workflow jobs.</p>
+  <p class="small">&#128204; The DeepSeek training workspace carries 41 subagents and 1,283 background jobs. The DeepSeek test workspace has two root sessions, no subagents, and 138 background jobs. Its blind pass is 33.5 minutes; its repair session adds two turns and 40 steps. Turn 1 fixes 15.7.40 on 2026-12-15 from 22:47 to 22:49; turn 2 fixes 15.7.22 on 2026-12-16 from 13:19 to 13:20. Active CPU time is 36 minutes 14 seconds; the stats clock is 15 hours 07 minutes because of a 14.5 hour gap between repair turns. The GLM workspace has 79 subagents and 1,094 background jobs, including 3 workflow jobs.</p>
 </section>
 
 <section id="training">
@@ -166,7 +166,7 @@ td.good-num { color: #2f6f4f; font-weight: 600; }
 
 <section id="test">
   <h2>&#129514; The 24 blind-test problems</h2>
-  <p>&#128204; The test workspace has the same tuned prompt and the other 24 problems. Session 1 is a blind pass. Session 2 repairs 15.7.40 against the canonical scan. Eight of these problems come from the 2026-12-08 test split and act as regression anchors: 12.6.8, 12.6.20, 12.6.35, 12.6.36, 15.7.18, 15.7.23, 15.7.32, and 15.7.40.</p>
+  <p>&#128204; The test workspace has the same tuned prompt and the other 24 problems. Session 1 is a blind pass. Session 2 repairs 15.7.40 in turn 1 and 15.7.22 in turn 2 against the canonical scans. Eight of these problems come from the 2026-12-08 test split and act as regression anchors: 12.6.8, 12.6.20, 12.6.35, 12.6.36, 15.7.18, 15.7.23, 15.7.32, and 15.7.40.</p>
   <table>
     <thead><tr><th>Problem</th><th>Type</th><th>DeepSeek Flash page (final)</th><th>Check</th></tr></thead>
     <tbody>
@@ -184,7 +184,7 @@ td.good-num { color: #2f6f4f; font-weight: 600; }
       <tr><td>12.6.35</td><td>&#127760; Surface</td><td>Double cone <code>(y + 1)&sup2; = (x &minus; 2)&sup2; + (z &minus; 1)&sup2;</code>, vertex <code>(2, &minus;1, 1)</code>.</td><td><span class="good-num">&#9989; Canonical anchor.</span></td></tr>
       <tr><td>12.6.36</td><td>&#127760; Surface</td><td>Hyperboloid of one sheet, centre <code>(1, 1, &minus;2)</code>, axis parallel to y.</td><td><span class="good-num">&#9989; Canonical anchor.</span></td></tr>
       <tr><td>15.7.18</td><td>&#128230; Integral</td><td><code>&iiint_E z dV = 27/8</code>.</td><td><span class="good-num">&#9989; Canonical anchor.</span></td></tr>
-      <tr><td>15.7.22</td><td>&#128230; Integral</td><td><code>V = 20&pi;</code>.</td><td>Same value on GLM page.</td></tr>
+      <tr><td>15.7.22</td><td>&#128230; Integral</td><td><code>V = 20&pi;</code>.</td><td>Same value on GLM page. Figure repaired in session 2 turn 2.</td></tr>
       <tr><td>15.7.23</td><td>&#128230; Integral</td><td>First-octant wedge; <code>V = &pi;/4 &minus; 1/3</code>.</td><td><span class="good-num">&#9989; Canonical anchor.</span></td></tr>
       <tr><td>15.7.29</td><td>&#128230; Integral</td><td>Six orders; <code>V = 4&pi;</code>.</td><td>Same value on GLM page.</td></tr>
       <tr><td>15.7.30</td><td>&#128230; Integral</td><td>Six orders; <code>V = 36&pi;</code>.</td><td>Same value on GLM page.</td></tr>
@@ -205,6 +205,12 @@ td.good-num { color: #2f6f4f; font-weight: 600; }
     <p>&#10060; The blind page uses <code>0 &le; x &le; y&sup2;</code>. That swaps the plane <code>x + z = 1</code> for the cylinder <code>x = y&sup2;</code>. The resulting volume is <code>4/15</code>, mass <code>16/15</code>, and x-center <code>3/14</code>. The page does report the correct z-center <code>2/7</code>.</p>
     <p>&#128295; Session 2 reads the canonical scan and fixes the region bounds, mass, three moments, symmetry argument, boxed answer, figure faces, projection panel, and page assets. The repaired page gives volume <code>4/5</code>, mass <code>16/5</code>, moments <code>M<sub>yz</sub> = 8/7</code>, <code>M<sub>xz</sub> = 0</code>, <code>M<sub>xy</sub> = 32/35</code>, and centre <code>(5/14, 0, 2/7)</code>.</p>
     <p>&#9989; The GLM blind run also gives <code>0 &le; x &le; 1 &minus; z</code>, mass <code>16/5</code>, and centre <code>(5/14, 0, 2/7)</code>. These match the canonical scan and the repaired DeepSeek page.</p>
+  </div>
+
+  <div class="callout">
+    <h3>&#127912; The 15.7.22 figure repair in session 2 turn 2</h3>
+    <p>&#128204; The blind math already reaches <code>V = 20&pi;</code>. The failure is visual: the old figure builds its mesh only over <code>y &isin; [2, 6]</code>, so <code>fit_3d</code> clips the solid. It also adds a forbidden in-plot legend and uses a less natural yz projection; the reference uses the xz disk and polar coordinates.</p>
+    <p>&#128295; Turn 2 reads the reference scan and redraws the page. The left panel is the orange xz disk <code>x&sup2; + z&sup2; &le; 4</code>; the right panel is the full oblique cylinder between <code>y = &minus;1</code> in blue and <code>y + z = 4</code> in red. The legend is gone, and no part of the solid is clipped. The rebuilt PNG is 202,377 bytes and the page is 921,748 bytes.</p>
   </div>
 
   <div class="fail-grid">
@@ -301,7 +307,8 @@ td.good-num { color: #2f6f4f; font-weight: 600; }
     <li>&#129514; <strong>The DeepSeek blind pass is fast and has one math miss.</strong> 24 pages in 33.5 minutes with one turn and no subagents.
       <ul>
         <li>&#10060; 15.7.40 uses the wrong x bound: mass 16/15 instead of 16/5, x-center 3/14 instead of 5/14.</li>
-        <li>&#128295; Session 2 repairs 15.7.40 against the canonical scan. All eight 2026-12-08 anchors pass after repair.</li>
+        <li>&#127912; 15.7.22 has correct math <code>V = 20&pi;</code> but a clipped figure, a forbidden legend, and a weaker yz projection.</li>
+        <li>&#128295; Session 2 repairs both pages in two turns against the canonical scans. All eight 2026-12-08 anchors pass after the repairs.</li>
       </ul>
     </li>
     <li>&#127918; <strong>GLM also gives the canonical 15.7.40 values and costs much more.</strong> 24 pages, 27 figures, and a structural PASS on 24 of 24 pages.
@@ -310,7 +317,7 @@ td.good-num { color: #2f6f4f; font-weight: 600; }
         <li>&#9201; 6 h 13 m clock, 79 subagents, 91 turns, and 3 workflow jobs with credit interruptions.</li>
       </ul>
     </li>
-    <li>&#128260; <strong>The next test is prompt v2.</strong> The post-run v2 prompt adds a verification discipline section. It is not used in this log.
+    <li>&#128260; <strong>The next test is prompt v2.</strong> The updated post-run v2 prompt adds Solution Attempt Passes and verification discipline. It is not used in this log.
       <ul>
         <li>&#127919; Run v1 and v2 on the same 24 problems and compare math verdict, figure verdict, turns, tokens, and clock time.</li>
         <li>&#128295; Add a math-answer gate so a page such as the blind 15.7.40 fails automatically. See <a href="plans.html">Future Plans</a>.</li>
@@ -345,8 +352,8 @@ new Chart(document.getElementById("chartClock"), {
   data: {
     labels: ["DeepSeek training", "DeepSeek test", "GLM test"],
     datasets: [
-      { label: "Clock hours", data: [4.03, 0.60, 6.21], backgroundColor: BLUE, borderRadius: 5 },
-      { label: "CPU hours", data: [4.42, 0.58, 20.70], backgroundColor: AMBER, borderRadius: 5 }
+      { label: "Clock hours (active for test)", data: [4.03, 0.61, 6.21], backgroundColor: BLUE, borderRadius: 5 },
+      { label: "CPU hours", data: [4.42, 0.60, 20.70], backgroundColor: AMBER, borderRadius: 5 }
     ]
   },
   options: {
@@ -368,7 +375,7 @@ new Chart(document.getElementById("chartTokens"), {
     labels: ["DeepSeek training", "DeepSeek test", "GLM test"],
     datasets: [{
       label: "Total tokens (millions)",
-      data: [262.6, 23.9, 234.1],
+      data: [262.6, 25.6, 234.1],
       backgroundColor: [GREEN, LIGHT, RED],
       borderRadius: 6
     }]
