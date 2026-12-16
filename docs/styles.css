@@ -46,7 +46,7 @@ header.site .kicker {
 header.site h1 { font-size: 2.3rem; line-height: 1.15; margin: 10px 0 14px; }
 header.site p.lede {
   font-size: 1.12rem;
-  max-width: 760px;
+  max-width: none;
   color: #d4e3f7;
   margin: 0;
 }
@@ -180,7 +180,7 @@ figure.flow figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px
 /* ---- Single-pane explorer page (docs/index.html) ---- */
 .page-explorer header.site { padding: 40px 0 34px; }
 .page-explorer header.site h1 { font-size: 2rem; line-height: 1.15; margin: 10px 0 14px; }
-.page-explorer header.site p.lede { font-size: 1.06rem; max-width: 760px; color: #d4e3f7; margin: 0; }
+.page-explorer header.site p.lede { font-size: 1.06rem; max-width: none; color: #d4e3f7; margin: 0; }
 .page-explorer main { padding: 28px 0; }
 .explorer {
   display: flex;
