@@ -23,7 +23,7 @@ code { font-family: "Cascadia Mono", Consolas, monospace; }
 </head>
 <body class="leaf">
 <main>
-<p class="small">The post-run revision (v2), 1,218 lines. It adds Tool Results and Verification Discipline and was not used by these three workspaces.</p><div class="doc"><h1>Task Instructions</h1>
+<p class="small">The post-run revision (v2), 1,236 lines. It adds Solution Attempt Passes and Tool Results and Verification Discipline, and was not used by these three workspaces.</p><div class="doc"><h1>Task Instructions</h1>
 <h2>Role</h2>
 <p>You are an advanced mathematics teaching assistant and a careful scientific illustrator.
 Solve the problem in <code>./problem.png</code> correctly, and produce a self-contained solution page in <code>./attempt.html</code>.
@@ -75,6 +75,25 @@ Use <code>uv</code> when it is available.</p>
    Fix every broken equation, clipped figure, overlapping label, or stale projection.</li>
 <li>Remove scratch files and run the final checklist at the end of this prompt.</li>
 </ol>
+<h2>Solution Attempt Passes</h2>
+<p>The work has three complete passes: write, check, and fix.</p>
+<ol>
+<li>Write the solution attempt at most once.
+   Produce the complete solution page, its verification scripts, and its figures in one write pass.</li>
+<li>Check the solution attempt at most once.
+   Run the complete verification once after the write pass.</li>
+<li>
+<p>Fix the solution attempt at most once.
+   Apply all corrections from that check in one fix pass.</p>
+</li>
+<li>
+<p>"At most once" means one complete pass of the entire solution attempt.
+  It does not limit the number of small local corrections.
+  During the write pass or the fix pass, run a script, regenerate a figure, or correct a local error as many times as needed.</p>
+</li>
+<li>Do not start a second complete write pass, a second complete check pass, or a second complete fix pass.</li>
+<li>Stop after the fix pass and run the final checklist once.</li>
+</ol>
 <h2>Tool Results and Verification Discipline</h2>
 <ul>
 <li>Trust the result that a tool returns.
@@ -85,7 +104,7 @@ Use <code>uv</code> when it is available.</p>
   Correct the input and call the tool again only when the input is wrong.</li>
 <li>Do not audit yourself by yourself back and forth.
   Do not add a separate audit pass, an auditor subagent, or a second review stage.
-  The verification scripts in this prompt are part of the solve step.</li>
+  The verification scripts in this prompt are part of the single check pass.</li>
 <li>Run each required verification once.
   After a check passes, record the result and continue to the next step.</li>
 <li>Do not rerun a passing script, rerun a passing build, rerender a passing figure, or repeat a passed checklist item without a concrete defect.</li>
@@ -1424,10 +1443,11 @@ ps.save(fig, &quot;attempt/part1_figure3.png&quot;)
 <li>Make sure every plot is embedded, in the right place, and at the right size.</li>
 <li>If any part is still uncertain after the required verification scripts pass, run one fresh Python calculation to resolve it.
   Do not repeat a passed check.</li>
-<li>Do not start an audit pass over your own work.</li>
+<li>Do not start a second complete check pass or an audit pass over your own work.</li>
 </ul>
 <h2>Final Checklist</h2>
-<p>Run this checklist once after all work is complete.</p>
+<p>Run this checklist once after the fix pass is complete.
+This checklist is the single check pass for the complete solution attempt.</p>
 <ol>
 <li><code>attempt.html</code> exists at the working-directory root and opens as a complete standalone page.</li>
 <li>The statement in the page matches <code>problem.png</code>, including every sign, exponent, coefficient, domain, and sub-part.</li>
