@@ -36,7 +36,7 @@ header.site h1 {
 
 header.site p.lede {
   font-size: .98rem;
-  max-width: 720px;
+  max-width: none;
 }
 
 nav {
